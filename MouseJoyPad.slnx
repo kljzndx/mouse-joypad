@@ -1,6 +1,6 @@
 <Solution>
   <Folder Name="/Demos/">
-    <Project Path="Demos/TestLockMouse/TestLockMousePos.csproj" />
+    <Project Path="Demos/TestLockMousePos/TestLockMousePos.csproj" />
     <Project Path="Demos/TestNoneFocusWindow/TestNoneFocusWindow.csproj" Id="540e02de-91be-44a3-8b87-5a045bef4fcc" />
   </Folder>
 </Solution>
