@@ -5,8 +5,10 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:TestNoneFocusWindow"
         mc:Ignorable="d"
-        Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
-    </Grid>
+        Title="MainWindow" Height="450" Width="800" ShowActivated="False">
+    
+    <StackPanel>
+        <TextBlock x:Name="TbInfo"/>
+        <Button x:Name="BtnHello" Click="BtnHello_Click">按钮</Button>
+    </StackPanel>
 </Window>

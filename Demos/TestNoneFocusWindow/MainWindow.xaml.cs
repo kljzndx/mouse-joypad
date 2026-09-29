@@ -19,6 +19,17 @@ namespace TestNoneFocusWindow
         public MainWindow()
         {
             InitializeComponent();
+            Loaded += MainWindow_Loaded;
+        }
+
+        private void MainWindow_Loaded(object sender, RoutedEventArgs e)
+        {
+            WindowHelper.ApplyWindowState(this);
+        }
+
+        private void BtnHello_Click(object sender, RoutedEventArgs e)
+        {
+            TbInfo.Text = "gggggggggggggggg";
         }
     }
 }
