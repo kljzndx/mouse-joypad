@@ -1,0 +1,5 @@
+<Solution>
+  <Folder Name="/Demos/">
+    <Project Path="Demos/TestLockMouse/TestLockMousePos.csproj" />
+  </Folder>
+</Solution>
