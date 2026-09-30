@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using MouseJoyPad.Helpers;
+
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +21,11 @@ namespace MouseJoyPad
         public MainWindow()
         {
             InitializeComponent();
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            WindowHelper.ApplyNoFocusStyle(this);
         }
     }
 }
