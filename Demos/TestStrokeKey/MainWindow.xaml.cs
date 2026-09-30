@@ -1,4 +1,6 @@
-﻿using System.Text;
+﻿using SharpHook.Data;
+
+using System.Text;
 using System.Windows;
 using System.Windows.Controls;
 using System.Windows.Data;
@@ -19,6 +21,9 @@ namespace TestStrokeKey
         public MainWindow()
         {
             InitializeComponent();
+
+            KbtnD.DataContext = KeyCode.VcD;
+            KbtnG.DataContext = KeyCode.VcG;
         }
     }
 }

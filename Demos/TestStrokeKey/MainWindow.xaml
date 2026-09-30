@@ -6,7 +6,8 @@
         xmlns:local="clr-namespace:TestStrokeKey"
         mc:Ignorable="d"
         Title="MainWindow" Height="450" Width="800">
-    <Grid>
-
+    <Grid ColumnDefinitions="1* 1*">
+        <local:KeyButton x:Name="KbtnG" Margin="4,0"/>
+        <local:KeyButton x:Name="KbtnD" Grid.Column="1" Margin="4,0"/>
     </Grid>
 </Window>
