@@ -4,4 +4,5 @@
     <Project Path="Demos/TestLockMousePos/TestLockMousePos.csproj" />
     <Project Path="Demos/TestNoneFocusWindow/TestNoneFocusWindow.csproj" Id="540e02de-91be-44a3-8b87-5a045bef4fcc" />
   </Folder>
+  <Project Path="MouseJoyPad/MouseJoyPad.csproj" Id="df85faef-a02d-4a43-b005-9102795c2b74" />
 </Solution>
