@@ -3,11 +3,13 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
-             xmlns:local="clr-namespace:MouseJoyPad.Views.UserControls"
+             xmlns:models="clr-namespace:MouseJoyPad.Models"
              mc:Ignorable="d" 
-             d:DesignHeight="100" d:DesignWidth="100">
+             d:DesignHeight="100" d:DesignWidth="100"
+             d:DataContext="{d:DesignInstance Type=models:KeyInfo}"
+             DataContextChanged="UserControl_DataContextChanged">
     
-    <Grid Background="#FFDDDDDD" MouseLeftButtonDown="Grid_MouseLeftButtonDown" MouseEnter="Grid_MouseEnter" MouseLeftButtonUp="Grid_MouseLeftButtonUp" MouseLeave="Grid_MouseLeave">
-        <TextBlock x:Name="TbName" d:Text="GGG" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+    <Grid Background="#FFDDDDDD" MouseMove="Grid_MouseMove" MouseLeftButtonUp="Grid_MouseLeftButtonUp" MouseLeave="Grid_MouseLeave">
+        <TextBlock x:Name="TbName" d:Text="GGG" Text="{Binding FullName}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </UserControl>
