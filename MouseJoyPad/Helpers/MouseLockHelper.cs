@@ -10,7 +10,7 @@ namespace MouseJoyPad.Helpers
 {
     public class MouseLockHelper
     {
-        private const int GAP = 10;
+        private const int GAP = 30;
 
         public static MouseLockHelper CreateBind(UIElement container, FrameworkElement cross)
         {
@@ -58,8 +58,8 @@ namespace MouseJoyPad.Helpers
             int mouseX = (int)pos.X;
             int mouseY = (int)pos.Y;
 
-            bool isOwnerX = CheckRange(mouseX, _cross.Width);
-            bool isOwnerY = CheckRange(mouseY, _cross.Height);
+            bool isOwnerX = CheckRange(mouseX, _cross.ActualWidth);
+            bool isOwnerY = CheckRange(mouseY, _cross.ActualHeight);
 
             _isInRectAtMouseDown = isOwnerX && isOwnerY;
         }
@@ -78,8 +78,8 @@ namespace MouseJoyPad.Helpers
                 int mouseX = (int)pos.X;
                 int mouseY = (int)pos.Y;
 
-                bool isOverX = !CheckRange(mouseX, _cross.Width);
-                bool isOverY = !CheckRange(mouseY, _cross.Height);
+                bool isOverX = !CheckRange(mouseX, _cross.ActualWidth);
+                bool isOverY = !CheckRange(mouseY, _cross.ActualHeight);
 
                 if (!isOverX && !isOverY)
                 {
