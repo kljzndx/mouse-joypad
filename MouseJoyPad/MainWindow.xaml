@@ -10,6 +10,7 @@
         Width="300" Height="300"
         ResizeMode="CanMinimize"
         ShowActivated="False"
+        Topmost="True"
         Loaded="Window_Loaded">
     
     <Grid x:Name="Grid_KeysContaner" Background="White" RowDefinitions="* * *" ColumnDefinitions="* * *">
