@@ -13,7 +13,7 @@
         Topmost="True"
         Loaded="Window_Loaded">
     
-    <Grid x:Name="Grid_KeysContaner" Background="White" RowDefinitions="* * *" ColumnDefinitions="* * *">
+    <Grid x:Name="Grid_ArrowKeysContaner" Background="White" RowDefinitions="* * *" ColumnDefinitions="* * *">
         <uc:KeyButton Grid.Row="0" Grid.Column="0"/>
         <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
         <uc:KeyButton Grid.Row="0" Grid.Column="2"/>

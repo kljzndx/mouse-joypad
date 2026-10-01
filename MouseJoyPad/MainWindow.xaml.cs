@@ -28,9 +28,9 @@ namespace MouseJoyPad
         {
             InitializeComponent();
 
-            _lockHelper = MouseLockHelper.CreateBind(Grid_KeysContaner, Grid_KeysContaner);
+            _lockHelper = MouseLockHelper.CreateBind(Grid_ArrowKeysContaner, Grid_ArrowKeysContaner);
 
-            List<KeyInfo> keys = new()
+            List<KeyInfo> arrowKeys = new()
             {
                 new KeyInfo("A + W", [KeyCode.VcA, KeyCode.VcW]),
                 new KeyInfo("W", [KeyCode.VcW]),
@@ -44,8 +44,8 @@ namespace MouseJoyPad
                 new KeyInfo("S + D", [KeyCode.VcS, KeyCode.VcD]),
             };
 
-            for (int i = 0; i < keys.Count; i++)
-                ((KeyButton)Grid_KeysContaner.Children[i]).DataContext = keys[i];
+            for (int i = 0; i < arrowKeys.Count; i++)
+                ((KeyButton)Grid_ArrowKeysContaner.Children[i]).DataContext = arrowKeys[i];
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
