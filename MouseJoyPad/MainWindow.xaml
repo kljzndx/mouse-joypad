@@ -12,7 +12,7 @@
         ShowActivated="False"
         Loaded="Window_Loaded">
     
-    <Grid x:Name="Grid_Contaner" RowDefinitions="* * *" ColumnDefinitions="* * *">
+    <Grid x:Name="Grid_KeysContaner" RowDefinitions="* * *" ColumnDefinitions="* * *">
         <uc:KeyButton Grid.Row="0" Grid.Column="0"/>
         <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
         <uc:KeyButton Grid.Row="0" Grid.Column="2"/>
