@@ -22,9 +22,13 @@ namespace MouseJoyPad
     /// </summary>
     public partial class MainWindow : Window
     {
+        private MouseLockHelper _lockHelper;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            _lockHelper = MouseLockHelper.CreateBind(Grid_KeysContaner, Grid_KeysContaner);
 
             List<KeyInfo> keys = new()
             {
