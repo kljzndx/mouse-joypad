@@ -1,5 +1,4 @@
 GetWindowLong
 SetWindowLong
 WINDOW_EX_STYLE
-GetCursorPos
-SetCursorPos
+ClipCursor
