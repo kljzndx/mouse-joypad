@@ -12,20 +12,20 @@ namespace MouseJoyPad.Helpers
     {
         private const int GAP = 30;
 
-        public static MouseLockHelper CreateBind(UIElement container, FrameworkElement cross)
+        public static MouseLockHelper CreateBind(UIElement container, FrameworkElement movableArea)
         {
-            return new MouseLockHelper(container, cross);
+            return new MouseLockHelper(container, movableArea);
         }
 
         private UIElement _container;
-        private FrameworkElement _cross;
+        private FrameworkElement _movableArea;
 
         private System.Drawing.Point _mouseLockPos;
 
-        private MouseLockHelper(UIElement container, FrameworkElement cross)
+        private MouseLockHelper(UIElement container, FrameworkElement movableArea)
         {
             _container = container;
-            _cross = cross;
+            _movableArea = movableArea;
 
             _container.MouseDown += Container_MouseDown;
             _container.MouseMove += Container_MouseMove;
@@ -54,12 +54,12 @@ namespace MouseJoyPad.Helpers
 
         private void Container_MouseDown(object sender, MouseButtonEventArgs e)
         {
-            var pos = e.GetPosition(_cross);
+            var pos = e.GetPosition(_movableArea);
             int mouseX = (int)pos.X;
             int mouseY = (int)pos.Y;
 
-            bool isOwnerX = CheckRange(mouseX, _cross.ActualWidth);
-            bool isOwnerY = CheckRange(mouseY, _cross.ActualHeight);
+            bool isOwnerX = CheckRange(mouseX, _movableArea.ActualWidth);
+            bool isOwnerY = CheckRange(mouseY, _movableArea.ActualHeight);
 
             _isInRectAtMouseDown = isOwnerX && isOwnerY;
         }
@@ -74,12 +74,12 @@ namespace MouseJoyPad.Helpers
 
             if (e.LeftButton == MouseButtonState.Pressed)
             {
-                var pos = e.GetPosition(_cross);
+                var pos = e.GetPosition(_movableArea);
                 int mouseX = (int)pos.X;
                 int mouseY = (int)pos.Y;
 
-                bool isOverX = !CheckRange(mouseX, _cross.ActualWidth);
-                bool isOverY = !CheckRange(mouseY, _cross.ActualHeight);
+                bool isOverX = !CheckRange(mouseX, _movableArea.ActualWidth);
+                bool isOverY = !CheckRange(mouseY, _movableArea.ActualHeight);
 
                 if (!isOverX && !isOverY)
                 {
