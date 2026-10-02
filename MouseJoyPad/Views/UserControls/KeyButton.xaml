@@ -8,8 +8,8 @@
              d:DesignHeight="100" d:DesignWidth="100"
              d:DataContext="{d:DesignInstance Type=models:KeyInfo}"
              DataContextChanged="UserControl_DataContextChanged">
-    
-    <Grid Background="#FFDDDDDD" MouseLeftButtonDown="Grid_MouseLeftButtonDown" MouseEnter="Grid_MouseEnter" MouseLeftButtonUp="Grid_MouseLeftButtonUp" MouseLeave="Grid_MouseLeave">
+
+    <Grid Background="#FFDDDDDD" MouseEnter="Grid_MouseEnter" MouseLeave="Grid_MouseLeave" MouseLeftButtonDown="Grid_MouseLeftButtonDown" MouseLeftButtonUp="Grid_MouseLeftButtonUp" MouseRightButtonDown="Grid_MouseRightButtonDown">
         <TextBlock x:Name="TbName" d:Text="GGG" Text="{Binding FullName}" FontSize="15" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </UserControl>

@@ -25,6 +25,7 @@ namespace MouseJoyPad.Views.UserControls
     {
         private EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
 
+        private bool _isPersistence;
         private Timer? _timerShortPress;
         private Timer? _timerLongPress;
         private KeyInfo? _keyInfo;
@@ -86,14 +87,11 @@ namespace MouseJoyPad.Views.UserControls
                 _timerLongPress?.Dispose();
                 _timerLongPress = null;
 
+                _isPersistence = false;
+
                 foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
                     KeySimulator.SimulateKeyRelease(key);
             }
-        }
-
-        private void Grid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
-        {
-            ShortPressKey();
         }
 
         private void Grid_MouseEnter(object sender, MouseEventArgs e)
@@ -104,14 +102,33 @@ namespace MouseJoyPad.Views.UserControls
             }
         }
 
+        private void Grid_MouseLeave(object sender, MouseEventArgs e)
+        {
+            if (!_isPersistence)
+                ReleaseKey();
+        }
+
+        private void Grid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            ShortPressKey();
+        }
+
         private void Grid_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
             ReleaseKey();
         }
 
-        private void Grid_MouseLeave(object sender, MouseEventArgs e)
+        private void Grid_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            ReleaseKey();
+            if (_isPersistence)
+            {
+                ReleaseKey();
+            }
+            else
+            {
+                _isPersistence = true;
+                LongPressKey();
+            }
         }
     }
 }
