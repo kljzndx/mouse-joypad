@@ -65,7 +65,7 @@ namespace MouseJoyPad.Views.UserControls
                 foreach (var key in _keyInfo.Keys)
                     KeySimulator.SimulateKeyPress(key);
 
-                _timerShortPress = new(s => LongPressKey(), null, 500, Timeout.Infinite);
+                _timerShortPress = new(s => Dispatcher.BeginInvoke(() => LongPressKey()), null, 500, Timeout.Infinite);
             }
         }
 
