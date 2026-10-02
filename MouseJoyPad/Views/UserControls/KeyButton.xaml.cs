@@ -25,7 +25,8 @@ namespace MouseJoyPad.Views.UserControls
     {
         private EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
 
-        private Timer? _timer;
+        private Timer? _timerShortPress;
+        private Timer? _timerLongPress;
         private KeyInfo? _keyInfo;
 
         public KeyButton()
@@ -42,14 +43,28 @@ namespace MouseJoyPad.Views.UserControls
                 _keyInfo = keyInfo;
         }
 
-        public void PressKey()
+        public void ShortPressKey()
         {
             if (_keyInfo == null)
                 return;
 
-            if (_timer == null)
+            if (_timerShortPress == null)
             {
-                _timer = new Timer(s =>
+                foreach (var key in _keyInfo.Keys)
+                    KeySimulator.SimulateKeyPress(key);
+
+                _timerShortPress = new(s => LongPressKey(), null, 500, Timeout.Infinite);
+            }
+        }
+
+        public void LongPressKey()
+        {
+            if (_keyInfo == null)
+                return;
+
+            if (_timerLongPress == null)
+            {
+                _timerLongPress = new Timer(s =>
                 {
                     Dispatcher.BeginInvoke(() =>
                     {
@@ -64,10 +79,12 @@ namespace MouseJoyPad.Views.UserControls
         {
             if (_keyInfo == null) return;
 
-            if (_timer != null)
+            if (_timerShortPress != null || _timerLongPress != null)
             {
-                _timer.Dispose();
-                _timer = null;
+                _timerShortPress?.Dispose();
+                _timerShortPress = null;
+                _timerLongPress?.Dispose();
+                _timerLongPress = null;
 
                 foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
                     KeySimulator.SimulateKeyRelease(key);
@@ -76,14 +93,14 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            PressKey();
+            ShortPressKey();
         }
 
-        private void Grid_MouseMove(object sender, MouseEventArgs e)
+        private void Grid_MouseEnter(object sender, MouseEventArgs e)
         {
             if (e.LeftButton == MouseButtonState.Pressed)
             {
-                PressKey();
+                LongPressKey();
             }
         }
 
