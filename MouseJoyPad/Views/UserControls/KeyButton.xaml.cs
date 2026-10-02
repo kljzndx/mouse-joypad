@@ -44,6 +44,16 @@ namespace MouseJoyPad.Views.UserControls
                 _keyInfo = keyInfo;
         }
 
+        private void ChangeBackground_Normal()
+        {
+            Grid_Root.Background = new SolidColorBrush(Color.FromRgb(221, 221, 221));
+        }
+
+        private void ChangeBackground_Activity()
+        {
+            Grid_Root.Background = new SolidColorBrush(Colors.SkyBlue);
+        }
+
         public void ShortPressKey()
         {
             if (_keyInfo == null)
@@ -51,6 +61,7 @@ namespace MouseJoyPad.Views.UserControls
 
             if (_timerShortPress == null)
             {
+                ChangeBackground_Activity();
                 foreach (var key in _keyInfo.Keys)
                     KeySimulator.SimulateKeyPress(key);
 
@@ -65,6 +76,7 @@ namespace MouseJoyPad.Views.UserControls
 
             if (_timerLongPress == null)
             {
+                ChangeBackground_Activity();
                 _timerLongPress = new Timer(s =>
                 {
                     Dispatcher.BeginInvoke(() =>
@@ -82,6 +94,8 @@ namespace MouseJoyPad.Views.UserControls
 
             if (_timerShortPress != null || _timerLongPress != null)
             {
+                ChangeBackground_Normal();
+
                 _timerShortPress?.Dispose();
                 _timerShortPress = null;
                 _timerLongPress?.Dispose();
