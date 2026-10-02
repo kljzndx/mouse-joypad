@@ -46,6 +46,17 @@ namespace MouseJoyPad
 
             for (int i = 0; i < arrowKeys.Count; i++)
                 ((KeyButton)Grid_ArrowKeysContaner.Children[i]).DataContext = arrowKeys[i];
+
+            List<KeyInfo> mainFuncKeys = new()
+            {
+                new KeyInfo("A (J)", [KeyCode.VcJ]),
+                new KeyInfo("B (K)", [KeyCode.VcK]),
+                new KeyInfo("X (L)", [KeyCode.VcL]),
+                new KeyInfo("Y (O)", [KeyCode.VcO]),
+            };
+
+            for (int i = 0; i < mainFuncKeys.Count; i++)
+                ((KeyButton)Grid_MainFuncKeys.Children[i]).DataContext = mainFuncKeys[i];
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
