@@ -1,0 +1,66 @@
+﻿using MouseJoyPad.Helpers;
+using MouseJoyPad.Models;
+
+using System;
+using System.Collections.Generic;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Navigation;
+using System.Windows.Shapes;
+
+namespace MouseJoyPad.Views.UserControls
+{
+    /// <summary>
+    /// DpadZone.xaml 的交互逻辑
+    /// </summary>
+    public partial class DpadZone : UserControl
+    {
+        private MouseLockHelper _lockHelper;
+
+        public DpadZone()
+        {
+            InitializeComponent();
+
+            _lockHelper = MouseLockHelper.CreateBind(Grid_Root, Grid_Root);
+            BuildLayout();
+        }
+
+        private void BuildLayout()
+        {
+            if (DataContext is not List<KeyInfo> keys)
+                return;
+
+            if (keys.Count < 4)
+                return;
+
+            // keys 数组包含“上、下、左、右”四个键
+            var arrowKeys = new List<KeyInfo>()
+            {
+                new("", [keys[0].Keys[0], keys[2].Keys[0]]),
+                new(keys[0].FullName, [keys[0].Keys[0]]),
+                new("", [keys[0].Keys[0], keys[3].Keys[0]]),
+
+                new(keys[2].FullName, [keys[2].Keys[0]]),
+                new(keys[3].FullName, [keys[3].Keys[0]]),
+
+                new("", [keys[1].Keys[0], keys[2].Keys[0]]),
+                new(keys[1].FullName, [keys[1].Keys[0]]),
+                new("", [keys[1].Keys[0], keys[3].Keys[0]]),
+            };
+
+            for (int i = 0; i < arrowKeys.Count; i++)
+                ((KeyButton)Grid_Root.Children[i]).DataContext = arrowKeys[i];
+        }
+
+        private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            BuildLayout();
+        }
+    }
+}
