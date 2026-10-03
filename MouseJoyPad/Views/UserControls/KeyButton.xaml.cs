@@ -103,8 +103,12 @@ namespace MouseJoyPad.Views.UserControls
 
                 _isPersistence = false;
 
-                foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
-                    KeySimulator.SimulateKeyRelease(key);
+                new Timer(s => Dispatcher.BeginInvoke(() =>
+                {
+                    foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
+                        KeySimulator.SimulateKeyRelease(key);
+
+                }), null, 50, Timeout.Infinite);
             }
         }
 
