@@ -22,30 +22,18 @@ namespace MouseJoyPad
     /// </summary>
     public partial class MainWindow : Window
     {
-        private MouseLockHelper _lockHelper;
-
         public MainWindow()
         {
             InitializeComponent();
 
-            _lockHelper = MouseLockHelper.CreateBind(Grid_ArrowKeysContaner, Grid_ArrowKeysContaner);
-
-            List<KeyInfo> arrowKeys = new()
+            List<KeyInfo> dpad1Keys = new()
             {
-                new KeyInfo("A + W", [KeyCode.VcA, KeyCode.VcW]),
                 new KeyInfo("W", [KeyCode.VcW]),
-                new KeyInfo("W + D", [KeyCode.VcW, KeyCode.VcD]),
-
+                new KeyInfo("S", [KeyCode.VcS]),
                 new KeyInfo("A", [KeyCode.VcA]),
                 new KeyInfo("D", [KeyCode.VcD]),
-
-                new KeyInfo("A + S", [KeyCode.VcA, KeyCode.VcS]),
-                new KeyInfo("S", [KeyCode.VcS]),
-                new KeyInfo("S + D", [KeyCode.VcS, KeyCode.VcD]),
             };
-
-            for (int i = 0; i < arrowKeys.Count; i++)
-                ((KeyButton)Grid_ArrowKeysContaner.Children[i]).DataContext = arrowKeys[i];
+            Dpad_1.DataContext = dpad1Keys;
 
             List<KeyInfo> mainFuncKeys = new()
             {

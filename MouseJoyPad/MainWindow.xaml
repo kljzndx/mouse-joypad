@@ -14,19 +14,7 @@
         Loaded="Window_Loaded">
 
     <Grid Width="350" Height="150" ColumnDefinitions="150 50 150">
-        <Grid x:Name="Grid_ArrowKeysContaner" Background="White" RowDefinitions="* * *" ColumnDefinitions="* * *">
-            <uc:KeyButton Grid.Row="0" Grid.Column="0"/>
-            <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
-            <uc:KeyButton Grid.Row="0" Grid.Column="2"/>
-
-            <uc:KeyButton Grid.Row="1" Grid.Column="0"/>
-
-            <uc:KeyButton Grid.Row="1" Grid.Column="2"/>
-
-            <uc:KeyButton Grid.Row="2" Grid.Column="0"/>
-            <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
-            <uc:KeyButton Grid.Row="2" Grid.Column="2"/>
-        </Grid>
+        <uc:DpadZone x:Name="Dpad_1"/>
 
         <Grid x:Name="Grid_MainFuncKeys" Grid.Column="2" RowDefinitions="* * *" ColumnDefinitions="* * *">
             <!-- XBOX 的 ABXY 布局 -->
