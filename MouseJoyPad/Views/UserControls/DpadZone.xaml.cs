@@ -14,6 +14,8 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
+using Windows.Win32;
+
 namespace MouseJoyPad.Views.UserControls
 {
     /// <summary>
@@ -21,13 +23,10 @@ namespace MouseJoyPad.Views.UserControls
     /// </summary>
     public partial class DpadZone : UserControl
     {
-        private MouseLockHelper _lockHelper;
-
         public DpadZone()
         {
             InitializeComponent();
 
-            _lockHelper = MouseLockHelper.CreateBind(Grid_Root, Grid_Root);
             BuildLayout();
         }
 
@@ -61,6 +60,20 @@ namespace MouseJoyPad.Views.UserControls
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
             BuildLayout();
+        }
+
+        private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            var gap = 10;
+            var lt = Grid_Root.PointToScreen(new(gap, gap));
+            var rb = Grid_Root.PointToScreen(new(Grid_Root.ActualWidth - gap, Grid_Root.ActualHeight - gap));
+
+            PInvoke.ClipCursor(new((int)lt.X, (int)lt.Y, (int)rb.X, (int)rb.Y));
+        }
+
+        private void Grid_Root_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            PInvoke.ClipCursor(null);
         }
     }
 }
