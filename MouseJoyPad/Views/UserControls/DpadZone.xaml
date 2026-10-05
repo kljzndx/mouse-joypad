@@ -7,6 +7,11 @@
              mc:Ignorable="d" 
              d:DesignHeight="150" d:DesignWidth="150"
              DataContextChanged="UserControl_DataContextChanged">
+
+    <UserControl.Resources>
+        <SolidColorBrush x:Key="BrushNormalKey" Color="Transparent"/>
+        <SolidColorBrush x:Key="BrushActivityKey" Color="SkyBlue"/>
+    </UserControl.Resources>
     
     <Grid x:Name="Grid_Root" Background="Transparent" Width="150" Height="150" RowDefinitions="* * *" ColumnDefinitions="* * *"
           MouseLeftButtonDown="Grid_Root_MouseLeftButtonDown" MouseLeftButtonUp="Grid_Root_MouseLeftButtonUp">
@@ -22,6 +27,6 @@
         <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
         <uc:KeyButton Grid.Row="2" Grid.Column="2"/>
 
-        <Border Grid.Row="1" Grid.Column="1" Background="Transparent" MouseRightButtonDown="Border_Cross_MouseRightButtonDown"/>
+        <Border x:Name="Border_Cross" Grid.Row="1" Grid.Column="1" Background="{StaticResource BrushNormalKey}" MouseRightButtonDown="Border_Cross_MouseRightButtonDown"/>
     </Grid>
 </UserControl>

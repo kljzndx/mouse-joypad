@@ -95,11 +95,13 @@ namespace MouseJoyPad.Views.UserControls
             {
                 _forceLock = false;
                 UnlockMousePos();
+                Border_Cross.Background = (Brush)FindResource("BrushNormalKey");
             }
             else
             {
                 _forceLock = true;
                 LockMousePos();
+                Border_Cross.Background = (Brush)FindResource("BrushActivityKey");
             }
         }
     }
