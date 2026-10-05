@@ -23,6 +23,8 @@ namespace MouseJoyPad.Views.UserControls
     /// </summary>
     public partial class DpadZone : UserControl
     {
+        private bool _forceLock;
+
         public DpadZone()
         {
             InitializeComponent();
@@ -62,7 +64,7 @@ namespace MouseJoyPad.Views.UserControls
             BuildLayout();
         }
 
-        private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        private void LockMousePos()
         {
             var gap = 10;
             var lt = Grid_Root.PointToScreen(new(gap, gap));
@@ -71,9 +73,34 @@ namespace MouseJoyPad.Views.UserControls
             PInvoke.ClipCursor(new((int)lt.X, (int)lt.Y, (int)rb.X, (int)rb.Y));
         }
 
-        private void Grid_Root_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        private static void UnlockMousePos()
         {
             PInvoke.ClipCursor(null);
+        }
+
+        private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            LockMousePos();
+        }
+
+        private void Grid_Root_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
+        {
+            if (!_forceLock)
+                UnlockMousePos();
+        }
+
+        private void Border_Cross_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
+        {
+            if (_forceLock)
+            {
+                _forceLock = false;
+                UnlockMousePos();
+            }
+            else
+            {
+                _forceLock = true;
+                LockMousePos();
+            }
         }
     }
 }
