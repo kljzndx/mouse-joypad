@@ -80,7 +80,8 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            LockMousePos();
+            if (!_forceLock)
+                LockMousePos();
         }
 
         private void Grid_Root_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
