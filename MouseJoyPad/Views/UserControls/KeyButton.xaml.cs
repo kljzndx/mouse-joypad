@@ -46,12 +46,12 @@ namespace MouseJoyPad.Views.UserControls
 
         private void ChangeBackground_Normal()
         {
-            Grid_Root.Background = new SolidColorBrush(Color.FromRgb(221, 221, 221));
+            Grid_Root.Background = (Brush)FindResource("BrushNormalKey");
         }
 
         private void ChangeBackground_Activity()
         {
-            Grid_Root.Background = new SolidColorBrush(Colors.SkyBlue);
+            Grid_Root.Background = (Brush)FindResource("BrushActivityKey");
         }
 
         public void ShortPressKey()
