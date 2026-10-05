@@ -7,21 +7,40 @@
         mc:Ignorable="d"
         
         Title="Mouse Joypad"
-        Width="400" Height="190"
+        Width="600" Height="190"
         ResizeMode="CanMinimize"
         ShowActivated="False"
         Topmost="True"
         Loaded="Window_Loaded">
 
-    <Grid Width="350" Height="150" ColumnDefinitions="150 50 150">
-        <uc:DpadZone x:Name="Dpad_1"/>
+    <Window.Resources>
+        <Style TargetType="uc:KeyButton">
+            <Setter Property="Width" Value="50" />
+            <Setter Property="Height" Value="50" />
+        </Style>
+    </Window.Resources>
 
-        <Grid x:Name="Grid_MainFuncKeys" Grid.Column="2" RowDefinitions="* * *" ColumnDefinitions="* * *">
+    <Grid Width="550" Height="150" ColumnDefinitions="50 50 150 50 150 50 50">
+        <StackPanel x:Name="Pad_LeftEffectKeys">
+            <uc:KeyButton/>
+            <uc:KeyButton/>
+            <uc:KeyButton/>
+        </StackPanel>
+        
+        <uc:DpadZone x:Name="Dpad_1" Grid.Column="2"/>
+
+        <Grid x:Name="Grid_MainFuncKeys" Grid.Column="4" RowDefinitions="* * *" ColumnDefinitions="* * *">
             <!-- XBOX 的 ABXY 布局 -->
             <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
             <uc:KeyButton Grid.Row="1" Grid.Column="2"/>
             <uc:KeyButton Grid.Row="1" Grid.Column="0"/>
             <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
         </Grid>
+
+        <StackPanel x:Name="Pad_RightEffectKeys" Grid.Column="6">
+            <uc:KeyButton/>
+            <uc:KeyButton/>
+            <uc:KeyButton/>
+        </StackPanel>
     </Grid>
 </Window>

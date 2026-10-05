@@ -45,6 +45,25 @@ namespace MouseJoyPad
 
             for (int i = 0; i < mainFuncKeys.Count; i++)
                 ((KeyButton)Grid_MainFuncKeys.Children[i]).DataContext = mainFuncKeys[i];
+
+            List<KeyInfo> effectKeys_L = new()
+            {
+                new("1", [KeyCode.Vc1]),
+                new("2", [KeyCode.Vc2]),
+                new("3", [KeyCode.Vc3]),
+            };
+            List<KeyInfo> effectKeys_R = new()
+            {
+                new("4", [KeyCode.Vc4]),
+                new("5", [KeyCode.Vc5]),
+                new("6", [KeyCode.Vc6]),
+            };
+
+            for (int i = 0; i < 3; i++)
+            {
+                ((KeyButton)Pad_LeftEffectKeys.Children[i]).DataContext = effectKeys_L[i];
+                ((KeyButton)Pad_RightEffectKeys.Children[i]).DataContext = effectKeys_R[i];
+            }
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
