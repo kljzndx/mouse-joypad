@@ -1,5 +1,6 @@
 ﻿using MouseJoyPad.Helpers;
 using MouseJoyPad.Models;
+using MouseJoyPad.Views;
 using MouseJoyPad.Views.UserControls;
 
 using SharpHook.Data;
@@ -22,9 +23,13 @@ namespace MouseJoyPad
     /// </summary>
     public partial class MainWindow : Window
     {
+        private MouseStickWindow _mouseStickWindow;
+
         public MainWindow()
         {
             InitializeComponent();
+
+            _mouseStickWindow = new();
 
             List<KeyInfo> dpad1Keys = new()
             {
@@ -69,6 +74,7 @@ namespace MouseJoyPad
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             WindowHelper.ApplyNoFocusStyle(this);
+            _mouseStickWindow.Show();
         }
     }
 }

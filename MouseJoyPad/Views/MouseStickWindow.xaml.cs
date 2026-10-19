@@ -1,0 +1,88 @@
+﻿using MouseJoyPad.Helpers;
+using MouseJoyPad.Models;
+
+using SharpHook;
+using SharpHook.Data;
+
+using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Text;
+using System.Windows;
+using System.Windows.Controls;
+using System.Windows.Data;
+using System.Windows.Documents;
+using System.Windows.Input;
+using System.Windows.Media;
+using System.Windows.Media.Imaging;
+using System.Windows.Shapes;
+
+namespace MouseJoyPad.Views
+{
+    /// <summary>
+    /// MouseStickWindow.xaml 的交互逻辑
+    /// </summary>
+    public partial class MouseStickWindow : Window
+    {
+        private EventLoopGlobalHook _hook;
+
+        public MouseStickWindow()
+        {
+            InitializeComponent();
+
+            List<KeyInfo> dpadKeys = new()
+            {
+                new KeyInfo("W", [KeyCode.VcW]),
+                new KeyInfo("S", [KeyCode.VcS]),
+                new KeyInfo("A", [KeyCode.VcA]),
+                new KeyInfo("D", [KeyCode.VcD]),
+            };
+            Dpad_Main.DataContext = dpadKeys;
+
+            _hook = new EventLoopGlobalHook();
+            _hook.MousePressed += _hook_MousePressed;
+            _hook.MouseReleased += _hook_MouseReleased;
+        }
+
+        private void Window_Loaded(object sender, RoutedEventArgs e)
+        {
+            WindowHelper.ApplyNoFocusStyle(this);
+            _hook.RunAsync();
+        }
+
+        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        {
+            _hook.Stop();
+        }
+
+        private void _hook_MousePressed(object? sender, MouseHookEventArgs e)
+        {
+            if (e.Data.Button == SharpHook.Data.MouseButton.Button3)
+            {
+                e.SuppressEvent = true;
+
+                this.Dispatcher.BeginInvoke(() =>
+                {
+                    var source = PresentationSource.FromVisual(this);
+
+                    this.Left = (e.Data.X * source.CompositionTarget.TransformFromDevice.M11) - (this.Width / 2);
+                    this.Top = (e.Data.Y * source.CompositionTarget.TransformFromDevice.M22) - (this.Height / 2);
+                    this.Show();
+                });
+            }
+        }
+
+        private void _hook_MouseReleased(object? sender, MouseHookEventArgs e)
+        {
+            if (e.Data.Button == SharpHook.Data.MouseButton.Button3)
+            {
+                e.SuppressEvent = true;
+
+                this.Dispatcher.BeginInvoke(() =>
+                {
+                    this.Hide();
+                });
+            }
+        }
+    }
+}
