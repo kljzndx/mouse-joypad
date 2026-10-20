@@ -110,7 +110,7 @@ namespace MouseJoyPad.Views.UserControls
                     foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
                         KeySimulator.SimulateKeyRelease(key);
 
-                }), null, 50, Timeout.Infinite);
+                }), null, 20, Timeout.Infinite);
             }
         }
 
