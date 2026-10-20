@@ -116,10 +116,7 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_MouseEnter(object sender, MouseEventArgs e)
         {
-            if (ForceEnable)
-                LongPressKey();
-
-            if (e.LeftButton == MouseButtonState.Pressed)
+            if (e.LeftButton == MouseButtonState.Pressed || ForceEnable)
             {
                 LongPressKey();
             }
