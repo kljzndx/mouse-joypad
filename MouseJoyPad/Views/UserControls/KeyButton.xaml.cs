@@ -30,7 +30,7 @@ namespace MouseJoyPad.Views.UserControls
         private Timer? _timerLongPress;
         private KeyInfo? _keyInfo;
 
-        public bool ForceEnable { get; set; }
+        private bool _hoverModeEnabled;
 
         public KeyButton()
         {
@@ -114,9 +114,20 @@ namespace MouseJoyPad.Views.UserControls
             }
         }
 
+        public void EnableHoverMode()
+        {
+            _hoverModeEnabled = true;
+        }
+
+        public void DisableHoverMode()
+        {
+            _hoverModeEnabled = false;
+            ReleaseKey();
+        }
+
         private void Grid_MouseEnter(object sender, MouseEventArgs e)
         {
-            if (e.LeftButton == MouseButtonState.Pressed || ForceEnable)
+            if (e.LeftButton == MouseButtonState.Pressed || _hoverModeEnabled)
             {
                 LongPressKey();
             }
@@ -130,7 +141,7 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (ForceEnable)
+            if (_hoverModeEnabled)
                 return;
 
             ShortPressKey();
@@ -138,7 +149,7 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (ForceEnable)
+            if (_hoverModeEnabled)
                 return;
 
             ReleaseKey();
@@ -146,7 +157,7 @@ namespace MouseJoyPad.Views.UserControls
 
         private void Grid_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (ForceEnable)
+            if (_hoverModeEnabled)
                 return;
 
             if (_isPersistence)

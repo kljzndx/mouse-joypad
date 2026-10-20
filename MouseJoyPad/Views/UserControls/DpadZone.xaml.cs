@@ -86,7 +86,7 @@ namespace MouseJoyPad.Views.UserControls
 
             foreach (var item in Grid_Root.Children)
                 if (item is KeyButton btn)
-                    btn.ForceEnable = true;
+                    btn.EnableHoverMode();
         }
 
         public void DisableHoverMode()
@@ -96,7 +96,7 @@ namespace MouseJoyPad.Views.UserControls
 
             foreach (var item in Grid_Root.Children)
                 if (item is KeyButton btn)
-                    btn.ForceEnable = false;
+                    btn.DisableHoverMode();
         }
 
         private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
