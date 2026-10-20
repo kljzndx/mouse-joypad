@@ -25,6 +25,7 @@ namespace MouseJoyPad.Views
     public partial class MouseStickWindow : Window
     {
         private SimpleGlobalHook _hook;
+        private bool _isPined;
 
         public MouseStickWindow()
         {
@@ -83,10 +84,20 @@ namespace MouseJoyPad.Views
 
                 this.Dispatcher.BeginInvoke(() =>
                 {
-                    this.Hide();
+                    if (!this._isPined)
+                        this.Hide();
 
                     Dpad_Main.DisableHoverMode();
+                    this._isPined = false;
                 });
+            }
+        }
+
+        private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
+        {
+            if (e.RightButton == MouseButtonState.Pressed)
+            {
+                _isPined = true;
             }
         }
     }
