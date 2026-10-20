@@ -24,7 +24,7 @@ namespace MouseJoyPad.Views
     /// </summary>
     public partial class MouseStickWindow : Window
     {
-        private EventLoopGlobalHook _hook;
+        private SimpleGlobalHook _hook;
 
         public MouseStickWindow()
         {
@@ -39,7 +39,7 @@ namespace MouseJoyPad.Views
             };
             Dpad_Main.DataContext = dpadKeys;
 
-            _hook = new EventLoopGlobalHook();
+            _hook = new();
             _hook.MousePressed += _hook_MousePressed;
             _hook.MouseReleased += _hook_MouseReleased;
         }
@@ -53,6 +53,7 @@ namespace MouseJoyPad.Views
         private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
         {
             _hook.Stop();
+            Dpad_Main.DisableHoverMode();
         }
 
         private void _hook_MousePressed(object? sender, MouseHookEventArgs e)
@@ -68,6 +69,8 @@ namespace MouseJoyPad.Views
                     this.Left = (e.Data.X * source.CompositionTarget.TransformFromDevice.M11) - (this.Width / 2);
                     this.Top = (e.Data.Y * source.CompositionTarget.TransformFromDevice.M22) - (this.Height / 2);
                     this.Show();
+
+                    Dpad_Main.EnableHoverMode();
                 });
             }
         }
@@ -81,6 +84,8 @@ namespace MouseJoyPad.Views
                 this.Dispatcher.BeginInvoke(() =>
                 {
                     this.Hide();
+
+                    Dpad_Main.DisableHoverMode();
                 });
             }
         }

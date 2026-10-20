@@ -24,6 +24,7 @@ namespace MouseJoyPad.Views.UserControls
     public partial class DpadZone : UserControl
     {
         private bool _forceLock;
+        private bool _hoverMode;
 
         public DpadZone()
         {
@@ -73,25 +74,48 @@ namespace MouseJoyPad.Views.UserControls
             PInvoke.ClipCursor(new((int)lt.X, (int)lt.Y, (int)rb.X, (int)rb.Y));
         }
 
-        private static void UnlockMousePos()
+        private void UnlockMousePos()
         {
             PInvoke.ClipCursor(null);
         }
 
+        public void EnableHoverMode()
+        {
+            _hoverMode = true;
+            LockMousePos();
+
+            foreach (var item in Grid_Root.Children)
+                if (item is KeyButton btn)
+                    btn.ForceEnable = true;
+        }
+
+        public void DisableHoverMode()
+        {
+            _hoverMode = false;
+            UnlockMousePos();
+
+            foreach (var item in Grid_Root.Children)
+                if (item is KeyButton btn)
+                    btn.ForceEnable = false;
+        }
+
         private void Grid_Root_MouseLeftButtonDown(object sender, MouseButtonEventArgs e)
         {
-            if (!_forceLock)
+            if (!_forceLock && !_hoverMode)
                 LockMousePos();
         }
 
         private void Grid_Root_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
         {
-            if (!_forceLock)
+            if (!_forceLock && !_hoverMode)
                 UnlockMousePos();
         }
 
         private void Border_Cross_MouseRightButtonDown(object sender, MouseButtonEventArgs e)
         {
+            if (_hoverMode)
+                return;
+
             if (_forceLock)
             {
                 _forceLock = false;
