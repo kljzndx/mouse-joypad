@@ -13,7 +13,7 @@
         <SolidColorBrush x:Key="BrushActivityKey" Color="SkyBlue"/>
     </UserControl.Resources>
     
-    <Grid x:Name="Grid_Root" Background="Transparent" Width="150" Height="150" RowDefinitions="* * *" ColumnDefinitions="* * *"
+    <Grid x:Name="Grid_Root" Background="Transparent" RowDefinitions="* * *" ColumnDefinitions="* * *"
           MouseLeftButtonDown="Grid_Root_MouseLeftButtonDown" MouseLeftButtonUp="Grid_Root_MouseLeftButtonUp">
         <uc:KeyButton Grid.Row="0" Grid.Column="0"/>
         <uc:KeyButton Grid.Row="0" Grid.Column="1"/>

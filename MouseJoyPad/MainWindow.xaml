@@ -13,13 +13,6 @@
         Topmost="True"
         Loaded="Window_Loaded">
 
-    <Window.Resources>
-        <Style TargetType="uc:KeyButton">
-            <Setter Property="Width" Value="50" />
-            <Setter Property="Height" Value="50" />
-        </Style>
-    </Window.Resources>
-
     <Grid Width="550" Height="150" ColumnDefinitions="50 50 150 50 150 50 50">
         <StackPanel x:Name="Pad_LeftEffectKeys">
             <uc:KeyButton/>
