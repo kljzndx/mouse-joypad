@@ -7,45 +7,53 @@
         mc:Ignorable="d"
         
         Title="Mouse Joypad"
-        Width="600" Height="190"
+        Width="570" Height="220"
         ResizeMode="CanMinimize"
         ShowActivated="False"
         Topmost="True"
         Loaded="Window_Loaded">
 
-    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
-        <StackPanel x:Name="Pad_LeftEffectKeys">
-            <uc:KeyButton/>
-            <uc:KeyButton/>
-            <uc:KeyButton/>
+    <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
+        <StackPanel Orientation="Horizontal">
+            <StackPanel x:Name="Pad_LeftEffectKeys">
+                <uc:KeyButton/>
+                <uc:KeyButton/>
+                <uc:KeyButton/>
+            </StackPanel>
+
+            <Border Tag="separator" Visibility="Hidden">
+                <uc:KeyButton/>
+            </Border>
+
+            <uc:DpadZone x:Name="Dpad_1"/>
+
+            <Border Tag="separator" Visibility="Hidden">
+                <uc:KeyButton/>
+            </Border>
+
+            <Grid x:Name="Grid_MainFuncKeys" RowDefinitions="* * *" ColumnDefinitions="* * *">
+                <!-- XBOX 的 ABXY 布局 -->
+                <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
+                <uc:KeyButton Grid.Row="1" Grid.Column="2"/>
+                <uc:KeyButton Grid.Row="1" Grid.Column="0"/>
+                <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
+            </Grid>
+
+            <Border Tag="separator" Visibility="Hidden">
+                <uc:KeyButton/>
+            </Border>
+
+            <StackPanel x:Name="Pad_RightEffectKeys">
+                <uc:KeyButton/>
+                <uc:KeyButton/>
+                <uc:KeyButton/>
+            </StackPanel>
         </StackPanel>
 
-        <Border Tag="separator" Visibility="Hidden">
-            <uc:KeyButton/>
+        <Border Grid.Row="1" Padding="8,0" Margin="0,10">
+            <StackPanel Orientation="Horizontal">
+                <CheckBox x:Name="Option_HoverMode" Content="浮动摇杆（中键）" FontSize="13" Checked="Option_HoverMode_Checked" Unchecked="Option_HoverMode_Unchecked"/>
+            </StackPanel>
         </Border>
-        
-        <uc:DpadZone x:Name="Dpad_1"/>
-
-        <Border Tag="separator" Visibility="Hidden">
-            <uc:KeyButton/>
-        </Border>
-
-        <Grid x:Name="Grid_MainFuncKeys" RowDefinitions="* * *" ColumnDefinitions="* * *">
-            <!-- XBOX 的 ABXY 布局 -->
-            <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
-            <uc:KeyButton Grid.Row="1" Grid.Column="2"/>
-            <uc:KeyButton Grid.Row="1" Grid.Column="0"/>
-            <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
-        </Grid>
-
-        <Border Tag="separator" Visibility="Hidden">
-            <uc:KeyButton/>
-        </Border>
-
-        <StackPanel x:Name="Pad_RightEffectKeys">
-            <uc:KeyButton/>
-            <uc:KeyButton/>
-            <uc:KeyButton/>
-        </StackPanel>
-    </StackPanel>
+    </Grid>
 </Window>

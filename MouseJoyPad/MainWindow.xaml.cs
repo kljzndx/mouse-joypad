@@ -23,13 +23,11 @@ namespace MouseJoyPad
     /// </summary>
     public partial class MainWindow : Window
     {
-        private MouseStickWindow _mouseStickWindow;
+        private MouseStickWindow? _mouseStickWindow;
 
         public MainWindow()
         {
             InitializeComponent();
-
-            _mouseStickWindow = new();
 
             List<KeyInfo> dpad1Keys = new()
             {
@@ -74,8 +72,22 @@ namespace MouseJoyPad
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             WindowHelper.ApplyNoFocusStyle(this);
+        }
+
+        private void Option_HoverMode_Checked(object sender, RoutedEventArgs e)
+        {
+            if (_mouseStickWindow != null)
+                return;
+
+            _mouseStickWindow = new();
             _mouseStickWindow.Show();
             _mouseStickWindow.Hide();
+        }
+
+        private void Option_HoverMode_Unchecked(object sender, RoutedEventArgs e)
+        {
+            _mouseStickWindow?.Close();
+            _mouseStickWindow = null;
         }
     }
 }
