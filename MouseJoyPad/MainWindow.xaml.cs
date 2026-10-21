@@ -75,6 +75,7 @@ namespace MouseJoyPad
         {
             WindowHelper.ApplyNoFocusStyle(this);
             _mouseStickWindow.Show();
+            _mouseStickWindow.Hide();
         }
     }
 }
