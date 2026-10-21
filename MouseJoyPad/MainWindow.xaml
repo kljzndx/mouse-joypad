@@ -13,16 +13,24 @@
         Topmost="True"
         Loaded="Window_Loaded">
 
-    <Grid Width="550" Height="150" ColumnDefinitions="50 50 150 50 150 50 50">
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Left" VerticalAlignment="Top">
         <StackPanel x:Name="Pad_LeftEffectKeys">
             <uc:KeyButton/>
             <uc:KeyButton/>
             <uc:KeyButton/>
         </StackPanel>
-        
-        <uc:DpadZone x:Name="Dpad_1" Grid.Column="2"/>
 
-        <Grid x:Name="Grid_MainFuncKeys" Grid.Column="4" RowDefinitions="* * *" ColumnDefinitions="* * *">
+        <Border Tag="separator" Visibility="Hidden">
+            <uc:KeyButton/>
+        </Border>
+        
+        <uc:DpadZone x:Name="Dpad_1"/>
+
+        <Border Tag="separator" Visibility="Hidden">
+            <uc:KeyButton/>
+        </Border>
+
+        <Grid x:Name="Grid_MainFuncKeys" RowDefinitions="* * *" ColumnDefinitions="* * *">
             <!-- XBOX 的 ABXY 布局 -->
             <uc:KeyButton Grid.Row="2" Grid.Column="1"/>
             <uc:KeyButton Grid.Row="1" Grid.Column="2"/>
@@ -30,10 +38,14 @@
             <uc:KeyButton Grid.Row="0" Grid.Column="1"/>
         </Grid>
 
-        <StackPanel x:Name="Pad_RightEffectKeys" Grid.Column="6">
+        <Border Tag="separator" Visibility="Hidden">
+            <uc:KeyButton/>
+        </Border>
+
+        <StackPanel x:Name="Pad_RightEffectKeys">
             <uc:KeyButton/>
             <uc:KeyButton/>
             <uc:KeyButton/>
         </StackPanel>
-    </Grid>
+    </StackPanel>
 </Window>
