@@ -59,7 +59,7 @@ namespace MouseJoyPad.Views
 
         private void _hook_MousePressed(object? sender, MouseHookEventArgs e)
         {
-            if (e.Data.Button == SharpHook.Data.MouseButton.Button3)
+            if (e.Data.Button == SharpHook.Data.MouseButton.Button4)
             {
                 e.SuppressEvent = true;
 
@@ -78,7 +78,7 @@ namespace MouseJoyPad.Views
 
         private void _hook_MouseReleased(object? sender, MouseHookEventArgs e)
         {
-            if (e.Data.Button == SharpHook.Data.MouseButton.Button3)
+            if (e.Data.Button == SharpHook.Data.MouseButton.Button4)
             {
                 e.SuppressEvent = true;
 
