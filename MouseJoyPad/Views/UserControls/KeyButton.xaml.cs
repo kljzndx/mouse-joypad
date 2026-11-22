@@ -23,6 +23,9 @@ namespace MouseJoyPad.Views.UserControls
     /// </summary>
     public partial class KeyButton : UserControl
     {
+        private const int PRESS_TICK = 30;
+        private const int LONG_PRESS_DELAY = 500;
+
         private EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
 
         private bool _isPersistence;
@@ -67,7 +70,7 @@ namespace MouseJoyPad.Views.UserControls
                 foreach (var key in _keyInfo.Keys)
                     KeySimulator.SimulateKeyPress(key);
 
-                _timerShortPress = new(s => Dispatcher.BeginInvoke(() => LongPressKey()), null, 500, Timeout.Infinite);
+                _timerShortPress = new(s => Dispatcher.BeginInvoke(() => LongPressKey()), null, LONG_PRESS_DELAY, Timeout.Infinite);
             }
         }
 
@@ -86,7 +89,7 @@ namespace MouseJoyPad.Views.UserControls
                         foreach (var key in _keyInfo.Keys)
                             KeySimulator.SimulateKeyPress(key);
                     });
-                }, null, 0, 30);
+                }, null, 0, PRESS_TICK);
             }
         }
 
@@ -110,7 +113,7 @@ namespace MouseJoyPad.Views.UserControls
                     foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
                     {
                         KeySimulator.SimulateKeyRelease(key);
-                        Thread.Sleep(30);
+                        Thread.Sleep(PRESS_TICK);
                     }
                 });
             }
