@@ -105,12 +105,14 @@ namespace MouseJoyPad.Views.UserControls
 
                 _isPersistence = false;
 
-                new Timer(s => Dispatcher.BeginInvoke(() =>
+                Dispatcher.BeginInvoke(() =>
                 {
                     foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
+                    {
                         KeySimulator.SimulateKeyRelease(key);
-
-                }), null, 20, Timeout.Infinite);
+                        Thread.Sleep(30);
+                    }
+                });
             }
         }
 
