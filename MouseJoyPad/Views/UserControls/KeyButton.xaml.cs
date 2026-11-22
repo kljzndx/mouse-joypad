@@ -86,7 +86,7 @@ namespace MouseJoyPad.Views.UserControls
                         foreach (var key in _keyInfo.Keys)
                             KeySimulator.SimulateKeyPress(key);
                     });
-                }, null, 0, 20);
+                }, null, 0, 30);
             }
         }
 
