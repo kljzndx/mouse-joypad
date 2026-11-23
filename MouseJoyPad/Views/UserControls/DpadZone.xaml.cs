@@ -35,25 +35,24 @@ namespace MouseJoyPad.Views.UserControls
 
         private void BuildLayout()
         {
-            if (DataContext is not List<KeyInfo> keys)
-                return;
-
-            if (keys.Count < 4)
+            if (DataContext is not KeyInfo info ||
+                info.Type != KeyType.Dpad ||
+                info.Keys.Count < 4)
                 return;
 
             // keys 数组包含“上、下、左、右”四个键
             var arrowKeys = new List<KeyInfo>()
             {
-                new("", [keys[0].Keys[0], keys[2].Keys[0]]),
-                new(keys[0].FullName, [keys[0].Keys[0]]),
-                new("", [keys[0].Keys[0], keys[3].Keys[0]]),
+                new(KeyType.Single, "", [info.Keys[0], info.Keys[2]]),
+                new(KeyType.Single, info.Keys[0].ToNameString(), [info.Keys[0]]),
+                new(KeyType.Single, "", [info.Keys[0], info.Keys[3]]),
 
-                new(keys[2].FullName, [keys[2].Keys[0]]),
-                new(keys[3].FullName, [keys[3].Keys[0]]),
+                new(KeyType.Single, info.Keys[2].ToNameString(), [info.Keys[2]]),
+                new(KeyType.Single, info.Keys[3].ToNameString(), [info.Keys[3]]),
 
-                new("", [keys[1].Keys[0], keys[2].Keys[0]]),
-                new(keys[1].FullName, [keys[1].Keys[0]]),
-                new("", [keys[1].Keys[0], keys[3].Keys[0]]),
+                new(KeyType.Single, "", [info.Keys[1], info.Keys[2]]),
+                new(KeyType.Single, info.Keys[1].ToNameString(), [info.Keys[1]]),
+                new(KeyType.Single, "", [info.Keys[1], info.Keys[3]]),
             };
 
             for (int i = 0; i < arrowKeys.Count; i++)

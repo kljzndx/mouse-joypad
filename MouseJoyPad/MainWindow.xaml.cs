@@ -29,21 +29,14 @@ namespace MouseJoyPad
         {
             InitializeComponent();
 
-            List<KeyInfo> dpad1Keys = new()
-            {
-                new KeyInfo("W", [KeyCode.VcW]),
-                new KeyInfo("S", [KeyCode.VcS]),
-                new KeyInfo("A", [KeyCode.VcA]),
-                new KeyInfo("D", [KeyCode.VcD]),
-            };
-            Dpad_1.DataContext = dpad1Keys;
+            Dpad_1.DataContext = new KeyInfo(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
 
             List<KeyInfo> mainFuncKeys = new()
             {
-                new KeyInfo("A (J)", [KeyCode.VcJ]),
-                new KeyInfo("B (K)", [KeyCode.VcK]),
-                new KeyInfo("X (L)", [KeyCode.VcL]),
-                new KeyInfo("Y (O)", [KeyCode.VcO]),
+                new KeyInfo(KeyType.Single, "A (J)", [KeyCode.VcJ]),
+                new KeyInfo(KeyType.Single, "B (K)", [KeyCode.VcK]),
+                new KeyInfo(KeyType.Single, "X (L)", [KeyCode.VcL]),
+                new KeyInfo(KeyType.Single, "Y (O)", [KeyCode.VcO]),
             };
 
             for (int i = 0; i < mainFuncKeys.Count; i++)
@@ -51,15 +44,15 @@ namespace MouseJoyPad
 
             List<KeyInfo> effectKeys_L = new()
             {
-                new("1", [KeyCode.Vc1]),
-                new("2", [KeyCode.Vc2]),
-                new("3", [KeyCode.Vc3]),
+                new(KeyType.Single, "1", [KeyCode.Vc1]),
+                new(KeyType.Single, "2", [KeyCode.Vc2]),
+                new(KeyType.Single, "3", [KeyCode.Vc3]),
             };
             List<KeyInfo> effectKeys_R = new()
             {
-                new("4", [KeyCode.Vc4]),
-                new("5", [KeyCode.Vc5]),
-                new("6", [KeyCode.Vc6]),
+                new(KeyType.Single, "4", [KeyCode.Vc4]),
+                new(KeyType.Single, "5", [KeyCode.Vc5]),
+                new(KeyType.Single, "6", [KeyCode.Vc6]),
             };
 
             for (int i = 0; i < 3; i++)
