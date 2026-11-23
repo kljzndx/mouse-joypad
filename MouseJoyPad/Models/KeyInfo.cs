@@ -6,14 +6,23 @@ using System.Text;
 
 namespace MouseJoyPad.Models
 {
+    public enum KeyType
+    {
+        Empty,
+        Single,
+        Dpad
+    }
+
     public class KeyInfo
     {
-        public KeyInfo(string fullName, List<KeyCode> keys)
+        public KeyInfo(KeyType keyType, string fullName, List<KeyCode> keys)
         {
+            Type = keyType;
             FullName = fullName;
             Keys = keys;
         }
 
+        public KeyType Type { get; set; }
         public string FullName { get; set; }
         public List<KeyCode> Keys { get; set; }
     }
