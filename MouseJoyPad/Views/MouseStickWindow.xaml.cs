@@ -31,14 +31,7 @@ namespace MouseJoyPad.Views
         {
             InitializeComponent();
 
-            List<KeyInfo> dpadKeys = new()
-            {
-                new KeyInfo("W", [KeyCode.VcW]),
-                new KeyInfo("S", [KeyCode.VcS]),
-                new KeyInfo("A", [KeyCode.VcA]),
-                new KeyInfo("D", [KeyCode.VcD]),
-            };
-            Dpad_Main.DataContext = dpadKeys;
+            Dpad_Main.DataContext = new KeyInfo(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
 
             _hook = new();
             _hook.MousePressed += _hook_MousePressed;
