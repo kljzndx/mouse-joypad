@@ -15,11 +15,11 @@ namespace MouseJoyPad.Models
         {
             LayoutInfo lInfo = new("Default",
                 [
-                    new(ContainerType.Dpad, [KeyInfo.CreateDpad()]),
-                    new(ContainerType.Empty),
-                    new(ContainerType.List, [new(KeyType.Empty), new(KeyType.Single, [KeyCode.VcL]), new(KeyType.Empty)]),
-                    new(ContainerType.List, [new(KeyType.Single, [KeyCode.VcO]), new(KeyType.Empty), new(KeyType.Single, [KeyCode.VcJ])]),
-                    new(ContainerType.List, [new(KeyType.Empty), new(KeyType.Single, [KeyCode.VcK]), new(KeyType.Empty)]),
+                    KeysContainer.CreateDpad(),
+                    KeysContainer.CreateEmpty(),
+                    new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcL]), KeyInfo.CreateEmpty()]),
+                    new(ContainerType.List, [new(KeyType.Single, [KeyCode.VcO]), KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcJ])]),
+                    new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcK]), KeyInfo.CreateEmpty()]),
                 ]);
 
             return new(true, MouseButton.Button4, KeyInfo.CreateDpad(), 0, [lInfo]);

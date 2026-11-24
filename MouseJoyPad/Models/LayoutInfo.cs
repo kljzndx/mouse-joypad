@@ -13,14 +13,13 @@ namespace MouseJoyPad.Models
 
     public class KeysContainer
     {
+        public static KeysContainer CreateEmpty() => new(ContainerType.Empty, []);
+        public static KeysContainer CreateDpad() => new(ContainerType.Dpad, [KeyInfo.CreateDpad()]);
+
         public KeysContainer(ContainerType type, List<KeyInfo> items)
         {
             Type = type;
             Items = items;
-        }
-
-        public KeysContainer(ContainerType type) : this(type, [])
-        {
         }
 
         public ContainerType Type { get; set; }
