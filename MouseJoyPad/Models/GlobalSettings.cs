@@ -22,11 +22,17 @@ namespace MouseJoyPad.Models
                     new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcK]), KeyInfo.CreateEmpty()]),
                 ]);
 
-            return new(true, MouseButton.Button4, KeyInfo.CreateDpad(), 0, [lInfo]);
+            return new(50, 50, 13,
+                       true, MouseButton.Button4, KeyInfo.CreateDpad(),
+                       0, [lInfo]);
         }
 
-        public GlobalSettings(bool enableFloatDpad, MouseButton floatDpadWakeKey, KeyInfo floatDpadLayout, int currentLayoutId, IEnumerable<LayoutInfo> layouts)
+        public GlobalSettings(int keyUiWidth, int keyUiHeight, int keyUiFontSize, bool enableFloatDpad, MouseButton floatDpadWakeKey, KeyInfo floatDpadLayout, int currentLayoutId, IEnumerable<LayoutInfo> layouts)
         {
+            KeyUiWidth = keyUiWidth;
+            KeyUiHeight = keyUiHeight;
+            KeyUiFontSize = keyUiFontSize;
+
             EnableFloatDpad = enableFloatDpad;
             FloatDpadWakeKey = floatDpadWakeKey;
             FloatDpadLayout = floatDpadLayout;
@@ -34,6 +40,13 @@ namespace MouseJoyPad.Models
             Layouts = new(layouts);
             CurrentLayoutId = currentLayoutId;
         }
+
+        [ObservableProperty]
+        public partial int KeyUiWidth { get; set; }
+        [ObservableProperty]
+        public partial int KeyUiHeight { get; set; }
+        [ObservableProperty]
+        public partial int KeyUiFontSize { get; set; }
 
         [ObservableProperty]
         public partial bool EnableFloatDpad { get; set; }
