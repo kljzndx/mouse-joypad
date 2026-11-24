@@ -28,6 +28,10 @@ namespace MouseJoyPad.Models
         {
         }
 
+        public KeyInfo(KeyType keyType) : this(keyType, "", [])
+        {
+        }
+
 
         public KeyType Type { get; set; }
         public string FullName { get; set; }

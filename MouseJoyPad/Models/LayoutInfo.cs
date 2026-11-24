@@ -19,6 +19,10 @@ namespace MouseJoyPad.Models
             Items = items;
         }
 
+        public KeysContainer(ContainerType type) : this(type, [])
+        {
+        }
+
         public ContainerType Type { get; set; }
         public List<KeyInfo> Items { get; set; }
     }
