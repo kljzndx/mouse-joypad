@@ -17,6 +17,8 @@ namespace MouseJoyPad.Models
 
     public class KeyInfo
     {
+        public static KeyInfo CreateDpad() => new(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
+
         public KeyInfo(KeyType keyType, string fullName, List<KeyCode> keys)
         {
             Type = keyType;
