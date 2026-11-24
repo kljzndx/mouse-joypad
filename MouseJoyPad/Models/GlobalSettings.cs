@@ -33,8 +33,8 @@ namespace MouseJoyPad.Models
             FloatDpadWakeKey = floatDpadWakeKey;
             FloatDpadLayout = floatDpadLayout;
 
-            CurrentLayoutId = currentLayoutId;
             Layouts = new(layouts);
+            CurrentLayoutId = currentLayoutId;
         }
 
         [ObservableProperty]
@@ -44,8 +44,12 @@ namespace MouseJoyPad.Models
         [ObservableProperty]
         public partial KeyInfo FloatDpadLayout { get; set; }
 
-        [ObservableProperty]
-        public partial int CurrentLayoutId { get; set; }
+        private int _currentLayoutId;
+        public int CurrentLayoutId
+        {
+            get => _currentLayoutId;
+            set => SetProperty(ref _currentLayoutId, value < Layouts.Count ? value : Layouts.Count - 1);
+        }
         public ObservableCollection<LayoutInfo> Layouts { get; }
     }
 }
