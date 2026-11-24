@@ -3,6 +3,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Windows.Input;
 
 namespace MouseJoyPad.Helpers
 {
@@ -11,6 +12,17 @@ namespace MouseJoyPad.Helpers
         public static string ToNameString(this KeyCode key)
         {
             return key.ToString().Replace("Vc", "");
+        }
+
+        public static string ToAllNameString(this IEnumerable<KeyCode> keys)
+        {
+            string allName = "";
+            foreach (KeyCode key in keys)
+                allName += key.ToNameString() + "$";
+
+            allName = allName.TrimEnd('$').Replace("$", " + ");
+
+            return allName;
         }
     }
 }

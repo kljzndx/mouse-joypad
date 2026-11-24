@@ -1,4 +1,6 @@
-﻿using SharpHook.Data;
+﻿using MouseJoyPad.Helpers;
+
+using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
@@ -21,6 +23,11 @@ namespace MouseJoyPad.Models
             FullName = fullName;
             Keys = keys;
         }
+
+        public KeyInfo(KeyType keyType, List<KeyCode> keys) : this(keyType, keys.ToAllNameString(), keys)
+        {
+        }
+
 
         public KeyType Type { get; set; }
         public string FullName { get; set; }
