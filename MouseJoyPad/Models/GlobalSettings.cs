@@ -1,17 +1,48 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
+using Newtonsoft.Json;
+using Newtonsoft.Json.Converters;
+
 using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
 using System.Collections.ObjectModel;
+using System.IO;
 using System.Text;
 
 namespace MouseJoyPad.Models
 {
     public partial class GlobalSettings : ObservableObject
     {
-        public static GlobalSettings Init()
+        private static string CfgFilePath = Path.Join(Path.GetDirectoryName(Environment.ProcessPath), "config.json");
+        private static JsonSerializerSettings JsonConvertSettings;
+
+        static GlobalSettings()
+        {
+            JsonConvertSettings = new();
+            JsonConvertSettings.Formatting = Formatting.Indented;
+            JsonConvertSettings.Converters.Add(new StringEnumConverter());
+        }
+
+        public static GlobalSettings Load()
+        {
+            GlobalSettings? cfg = null;
+
+            if (File.Exists(CfgFilePath))
+            {
+                string json = File.ReadAllText(CfgFilePath);
+                cfg = JsonConvert.DeserializeObject<GlobalSettings>(json, JsonConvertSettings);
+            }
+            if (cfg == null)
+            {
+                cfg = Init();
+                cfg.Save();
+            }
+            return cfg;
+        }
+
+        private static GlobalSettings Init()
         {
             LayoutInfo lInfo = new("Default",
                 [
@@ -62,5 +93,11 @@ namespace MouseJoyPad.Models
             set => SetProperty(ref _currentLayoutId, value < Layouts.Count ? value : Layouts.Count - 1);
         }
         public ObservableCollection<LayoutInfo> Layouts { get; }
+
+        public void Save()
+        {
+            string json = JsonConvert.SerializeObject(this, JsonConvertSettings);
+            File.WriteAllText(CfgFilePath, json);
+        }
     }
 }
