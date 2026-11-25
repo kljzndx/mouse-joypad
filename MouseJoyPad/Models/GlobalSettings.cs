@@ -48,9 +48,9 @@ namespace MouseJoyPad.Models
                 [
                     KeysContainer.CreateDpad(),
                     KeysContainer.CreateEmpty(),
-                    new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcL]), KeyInfo.CreateEmpty()]),
-                    new(ContainerType.List, [new(KeyType.Single, [KeyCode.VcO]), KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcJ])]),
-                    new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcK]), KeyInfo.CreateEmpty()]),
+                    new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcL), KeyInfo.CreateEmpty()]),
+                    new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
+                    new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
                 ]);
 
             return new(30, 30, 13,

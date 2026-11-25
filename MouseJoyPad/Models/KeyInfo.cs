@@ -17,7 +17,10 @@ namespace MouseJoyPad.Models
 
     public class KeyInfo
     {
-        public static KeyInfo CreateEmpty() => new(KeyType.Empty, []);
+        public static KeyInfo CreateEmpty() => new(KeyType.Empty, "", []);
+        public static KeyInfo CreateSingle(KeyCode key) => new(KeyType.Single, key.ToNameString(), [key]);
+        public static KeyInfo CreateSingle(List<KeyCode> keys) => new(KeyType.Single, keys.ToAllNameString(), keys);
+        public static KeyInfo CreateSingle(List<KeyCode> keys, string name) => new(KeyType.Single, name, keys);
         public static KeyInfo CreateDpad() => new(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
 
         public KeyInfo(KeyType type, string fullName, List<KeyCode> keys)
@@ -43,10 +46,6 @@ namespace MouseJoyPad.Models
             Type = type;
             FullName = fullName;
             Keys = keys;
-        }
-
-        public KeyInfo(KeyType keyType, List<KeyCode> keys) : this(keyType, keys.ToAllNameString(), keys)
-        {
         }
 
         public KeyType Type { get; }
