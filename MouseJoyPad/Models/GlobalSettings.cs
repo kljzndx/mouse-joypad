@@ -22,7 +22,7 @@ namespace MouseJoyPad.Models
                     new(ContainerType.List, [KeyInfo.CreateEmpty(), new(KeyType.Single, [KeyCode.VcK]), KeyInfo.CreateEmpty()]),
                 ]);
 
-            return new(50, 50, 13,
+            return new(30, 30, 13,
                        true, MouseButton.Button4, KeyInfo.CreateDpad(),
                        0, [lInfo]);
         }
