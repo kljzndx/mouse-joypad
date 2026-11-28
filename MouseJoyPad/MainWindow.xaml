@@ -4,7 +4,9 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:uc="clr-namespace:MouseJoyPad.Views.UserControls"
+        xmlns:model="clr-namespace:MouseJoyPad.Models"
         mc:Ignorable="d"
+        d:DataContext="{d:DesignInstance Type=model:GlobalSettings}"
         
         Title="Mouse Joypad"
         ResizeMode="CanMinimize"
@@ -13,7 +15,7 @@
         Loaded="Window_Loaded">
 
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
-        <uc:LayoutShower x:Name="MainLayoutShower"/>
+        <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentLayoutId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
         <Border Grid.Row="1" Padding="8,0" Margin="0,10">
             <StackPanel Orientation="Horizontal">
                 <CheckBox x:Name="Option_HoverMode" Content="浮动摇杆（侧键-下）" FontSize="13" Checked="Option_HoverMode_Checked" Unchecked="Option_HoverMode_Unchecked"/>

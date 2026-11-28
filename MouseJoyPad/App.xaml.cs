@@ -19,11 +19,12 @@ namespace MouseJoyPad
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            var st = GlobalSettings.Load();
             Ioc.Default.ConfigureServices(new ServiceCollection()
-                .AddSingleton(GlobalSettings.Load())
+                .AddSingleton(st)
                 .BuildServiceProvider());
 
-            _mainWindow = new();
+            _mainWindow = new(st);
             _mainWindow.Show();
             _mainWindow.Closed += (s, e) => Shutdown();
             this.MainWindow = _mainWindow;

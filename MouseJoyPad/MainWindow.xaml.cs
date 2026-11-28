@@ -27,15 +27,11 @@ namespace MouseJoyPad
     {
         private MouseStickWindow? _mouseStickWindow;
 
-        public MainWindow()
+        public MainWindow(GlobalSettings settings)
         {
+            this.DataContext = settings;
+
             InitializeComponent();
-
-            var settings = Ioc.Default.GetRequiredService<GlobalSettings>();
-
-            var sz = MainLayoutShower.BuildLayout(settings.Layouts[settings.CurrentLayoutId]);
-            this.Width = sz.Width + 12;
-            this.Height = sz.Height + 72;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -43,10 +39,17 @@ namespace MouseJoyPad
             WindowHelper.ApplyNoFocusStyle(this);
         }
 
+        private void MainLayoutShower_LayoutBuilded(object sender, LayoutBuildedEventArgs e)
+        {
+            this.Width = e.LayoutSize.Width + 12;
+            this.Height = e.LayoutSize.Height + 72;
+        }
+
         private void Option_HoverMode_Checked(object sender, RoutedEventArgs e)
         {
             if (_mouseStickWindow != null)
                 return;
+
 
             _mouseStickWindow = new();
             _mouseStickWindow.Show();

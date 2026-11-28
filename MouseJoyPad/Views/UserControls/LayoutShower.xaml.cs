@@ -17,23 +17,39 @@ using System.Windows.Shapes;
 
 namespace MouseJoyPad.Views.UserControls
 {
+
+    public class LayoutBuildedEventArgs : EventArgs
+    {
+        public LayoutBuildedEventArgs(Size layoutSize)
+        {
+            LayoutSize = layoutSize;
+        }
+
+        public Size LayoutSize { get; set; }
+    }
+
     /// <summary>
     /// LayoutShower.xaml 的交互逻辑
     /// </summary>
     public partial class LayoutShower : UserControl
     {
+        private GlobalSettings _settings;
+
         public LayoutShower()
         {
+            _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+
             InitializeComponent();
         }
+
+        public event EventHandler<LayoutBuildedEventArgs>? LayoutBuilded;
 
         public Size BuildLayout(LayoutInfo info)
         {
             Size sz = new(0, 0);
 
-            var st = Ioc.Default.GetRequiredService<GlobalSettings>();
-            var keyWidth = st.KeyUiWidth;
-            var keyHeight = st.KeyUiHeight;
+            var keyWidth = _settings.KeyUiWidth;
+            var keyHeight = _settings.KeyUiHeight;
 
             Box_Root.Children.Clear();
 
@@ -80,7 +96,21 @@ namespace MouseJoyPad.Views.UserControls
                 }
             }
 
+            LayoutBuilded?.Invoke(this, new(sz));
             return sz;
+        }
+
+        private void AutoBuild()
+        {
+            if (this.DataContext is not int id)
+                return;
+
+            BuildLayout(_settings.Layouts[id]);
+        }
+
+        private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
+        {
+            AutoBuild();
         }
     }
 }
