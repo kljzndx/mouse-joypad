@@ -23,7 +23,7 @@ namespace MouseJoyPad.Models
         public static KeyInfo CreateSingle(List<KeyCode> keys, string name) => new(KeyType.Single, name, keys);
         public static KeyInfo CreateDpad() => new(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
 
-        public KeyInfo(KeyType type, string fullName, List<KeyCode> keys)
+        public KeyInfo(KeyType type, string name, List<KeyCode> keys)
         {
             switch (type)
             {
@@ -44,12 +44,12 @@ namespace MouseJoyPad.Models
             }
 
             Type = type;
-            FullName = fullName;
+            Name = name;
             Keys = keys;
         }
 
         public KeyType Type { get; }
-        public string FullName { get; set; }
+        public string Name { get; set; }
         public List<KeyCode> Keys { get; set; }
     }
 }

@@ -15,6 +15,6 @@
     </UserControl.Resources>
 
     <Grid x:Name="Grid_Root" Background="{StaticResource BrushNormalKey}" MouseEnter="Grid_MouseEnter" MouseLeave="Grid_MouseLeave" MouseLeftButtonDown="Grid_MouseLeftButtonDown" MouseLeftButtonUp="Grid_MouseLeftButtonUp" MouseRightButtonDown="Grid_MouseRightButtonDown">
-        <TextBlock x:Name="TbName" d:Text="GGG" Text="{Binding FullName}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
+        <TextBlock x:Name="TbName" d:Text="GGG" Text="{Binding Name}" HorizontalAlignment="Center" VerticalAlignment="Center"/>
     </Grid>
 </UserControl>
