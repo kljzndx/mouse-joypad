@@ -14,7 +14,7 @@ namespace MouseJoyPad.Models
 
     public class KeysContainer
     {
-        public static KeysContainer CreateEmpty() => new(ContainerType.Empty, []);
+        public static KeysContainer CreateEmpty() => new(ContainerType.Empty, [KeyInfo.CreateEmpty()]);
         public static KeysContainer CreateDpad() => new(ContainerType.Dpad, [KeyInfo.CreateDpad()]);
 
         public KeysContainer(ContainerType type, List<KeyInfo> items)
@@ -22,8 +22,8 @@ namespace MouseJoyPad.Models
             switch (type)
             {
                 case ContainerType.Empty:
-                    if (items.Count != 0)
-                        throw new Exception("Items 列表不是空的");
+                    if (items.Count != 1 || items[0].Type != KeyType.Empty)
+                        throw new Exception("Items 列表必须包含一个空按键");
                     break;
                 case ContainerType.List:
                     if (items.Count == 0)

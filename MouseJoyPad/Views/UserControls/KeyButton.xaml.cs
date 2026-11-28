@@ -41,9 +41,7 @@ namespace MouseJoyPad.Views.UserControls
         {
             InitializeComponent();
             BindStyle();
-
-            if (this.DataContext is KeyInfo keyInfo)
-                _keyInfo = keyInfo;
+            BindInfo();
         }
 
         private void BindStyle()
@@ -68,10 +66,20 @@ namespace MouseJoyPad.Views.UserControls
             };
         }
 
+        private void BindInfo()
+        {
+            if (this.DataContext is KeyInfo keyInfo)
+            {
+                _keyInfo = keyInfo;
+
+                if (keyInfo.Type == KeyType.Empty)
+                    this.Visibility = Visibility.Hidden;
+            }
+        }
+
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            if (e.NewValue is KeyInfo keyInfo)
-                _keyInfo = keyInfo;
+            BindInfo();
         }
 
         private void ChangeBackground_Normal()
