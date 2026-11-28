@@ -33,7 +33,9 @@ namespace MouseJoyPad
 
             var settings = Ioc.Default.GetRequiredService<GlobalSettings>();
 
-            MainLayoutShower.BuildLayout(settings.Layouts[settings.CurrentLayoutId]);
+            var sz = MainLayoutShower.BuildLayout(settings.Layouts[settings.CurrentLayoutId]);
+            this.Width = sz.Width + 12;
+            this.Height = sz.Height + 72;
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)

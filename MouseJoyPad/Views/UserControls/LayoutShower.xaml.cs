@@ -1,4 +1,6 @@
-﻿using MouseJoyPad.Models;
+﻿using CommunityToolkit.Mvvm.DependencyInjection;
+
+using MouseJoyPad.Models;
 
 using System;
 using System.Collections.Generic;
@@ -25,8 +27,14 @@ namespace MouseJoyPad.Views.UserControls
             InitializeComponent();
         }
 
-        public void BuildLayout(LayoutInfo info)
+        public Size BuildLayout(LayoutInfo info)
         {
+            Size sz = new(0, 0);
+
+            var st = Ioc.Default.GetRequiredService<GlobalSettings>();
+            var keyWidth = st.KeyUiWidth;
+            var keyHeight = st.KeyUiHeight;
+
             Box_Root.Children.Clear();
 
             foreach (var item in info.Items)
@@ -55,7 +63,24 @@ namespace MouseJoyPad.Views.UserControls
                 }
 
                 Box_Root.Children.Add(stackBox);
+
+                switch (item.Type)
+                {
+                    case ContainerType.Empty:
+                    case ContainerType.List:
+                        sz.Width += keyWidth;
+                        sz.Height = Math.Max(sz.Height, keyHeight * item.Items.Count);
+                        break;
+                    case ContainerType.Dpad:
+                        sz.Width += keyWidth * 3;
+                        sz.Height = Math.Max(sz.Height, keyHeight * 3);
+                        break;
+                    default:
+                        throw new NotImplementedException("未知的 KeyInfo 类型");
+                }
             }
+
+            return sz;
         }
     }
 }

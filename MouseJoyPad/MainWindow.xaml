@@ -7,7 +7,6 @@
         mc:Ignorable="d"
         
         Title="Mouse Joypad"
-        Width="570" Height="220"
         ResizeMode="CanMinimize"
         ShowActivated="False"
         Topmost="True"
