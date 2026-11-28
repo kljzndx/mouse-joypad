@@ -1,4 +1,6 @@
-﻿using MouseJoyPad.Models;
+﻿using CommunityToolkit.Mvvm.DependencyInjection;
+
+using MouseJoyPad.Models;
 
 using SharpHook.Data;
 using SharpHook.Simulation;
@@ -38,9 +40,32 @@ namespace MouseJoyPad.Views.UserControls
         public KeyButton()
         {
             InitializeComponent();
+            BindStyle();
 
             if (this.DataContext is KeyInfo keyInfo)
                 _keyInfo = keyInfo;
+        }
+
+        private void BindStyle()
+        {
+            var settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+
+            Grid_Root.Width = settings.KeyUiWidth;
+            Grid_Root.Height = settings.KeyUiHeight;
+            TbName.FontSize = settings.KeyUiFontSize;
+
+            settings.PropertyChanged += (s, e) =>
+            {
+                if (s is not GlobalSettings st)
+                    throw new Exception("KeyUi设置 关联失败");
+
+                if (e.PropertyName == nameof(st.KeyUiWidth))
+                    Grid_Root.Width = st.KeyUiWidth;
+                if (e.PropertyName == nameof(st.KeyUiHeight))
+                    Grid_Root.Height = st.KeyUiHeight;
+                if (e.PropertyName == nameof(st.KeyUiFontSize))
+                    TbName.FontSize = st.KeyUiFontSize;
+            };
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
