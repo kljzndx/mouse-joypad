@@ -139,8 +139,6 @@ namespace MouseJoyPad.Views.UserControls
                 _timerLongPress?.Dispose();
                 _timerLongPress = null;
 
-                _isPersistence = false;
-
                 Dispatcher.BeginInvoke(() =>
                 {
                     foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
@@ -200,6 +198,7 @@ namespace MouseJoyPad.Views.UserControls
 
             if (_isPersistence)
             {
+                _isPersistence = false;
                 ReleaseKey();
             }
             else
