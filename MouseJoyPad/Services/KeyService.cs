@@ -6,7 +6,6 @@ using SharpHook.Simulation;
 using System;
 using System.Collections.Generic;
 using System.Text;
-using System.Windows.Threading;
 
 namespace MouseJoyPad.Services
 {
@@ -33,7 +32,7 @@ namespace MouseJoyPad.Services
                 foreach (var key in _info.Keys)
                     KeySimulator.SimulateKeyPress(key); 
 
-                _timerShortPress = new(s => App.Current.Dispatcher.BeginInvoke(() => LongPressKey()), null, LONG_PRESS_DELAY, Timeout.Infinite);
+                _timerShortPress = new(s => LongPressKey(), null, LONG_PRESS_DELAY, Timeout.Infinite);
             }
         }
 
@@ -43,11 +42,8 @@ namespace MouseJoyPad.Services
             {
                 _timerLongPress = new Timer(s =>
                 {
-                    App.Current.Dispatcher.BeginInvoke(() =>
-                    {
-                        foreach (var key in _info.Keys)
-                            KeySimulator.SimulateKeyPress(key);
-                    });
+					foreach (var key in _info.Keys)
+						KeySimulator.SimulateKeyPress(key);
                 }, null, 0, PRESS_TICK);
             }
         }
@@ -61,14 +57,15 @@ namespace MouseJoyPad.Services
                 _timerLongPress?.Dispose();
                 _timerLongPress = null;
 
-                App.Current.Dispatcher.BeginInvoke(() =>
-                {
-                    foreach (var key in _info.Keys.Reverse<KeyCode>())
-                    {
-                        KeySimulator.SimulateKeyRelease(key);
-                        Thread.Sleep(PRESS_TICK);
-                    }
-                });
+				var td = new Thread(() =>
+				{
+					foreach (var key in _info.Keys.Reverse<KeyCode>())
+					{
+						KeySimulator.SimulateKeyRelease(key);
+						Thread.Sleep(PRESS_TICK);
+					}
+				});
+				td.Start();
             }
         }
 
