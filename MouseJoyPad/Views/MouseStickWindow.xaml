@@ -5,7 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:uc="clr-namespace:MouseJoyPad.Views.UserControls"
         mc:Ignorable="d"
-        Title="MouseStickWindow" Height="150" Width="150" 
+        Title="MouseStickWindow"
         Topmost="True"
         ShowActivated="False"
         ResizeMode="NoResize"

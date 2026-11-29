@@ -1,4 +1,6 @@
-﻿using MouseJoyPad.Helpers;
+﻿using CommunityToolkit.Mvvm.DependencyInjection;
+
+using MouseJoyPad.Helpers;
 using MouseJoyPad.Models;
 
 using SharpHook;
@@ -6,6 +8,7 @@ using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Diagnostics;
 using System.Text;
 using System.Windows;
@@ -24,18 +27,35 @@ namespace MouseJoyPad.Views
     /// </summary>
     public partial class MouseStickWindow : Window
     {
+        private GlobalSettings _settings;
         private SimpleGlobalHook _hook;
         private bool _isPined;
 
         public MouseStickWindow()
         {
+            _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+            _settings.PropertyChanged += Settings_PropertyChanged;
+            ApplySize();
+
             InitializeComponent();
 
-            Dpad_Main.DataContext = new KeyInfo(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
+            Dpad_Main.DataContext = _settings.FloatDpadLayout;
 
             _hook = new();
             _hook.MousePressed += _hook_MousePressed;
             _hook.MouseReleased += _hook_MouseReleased;
+        }
+
+        private void ApplySize()
+        {
+            this.Width = _settings.KeyUiWidth * 3;
+            this.Height = _settings.KeyUiHeight * 3;
+        }
+
+        private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(_settings.KeyUiWidth) || e.PropertyName == nameof(_settings.KeyUiHeight))
+                ApplySize();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -44,7 +64,7 @@ namespace MouseJoyPad.Views
             _hook.RunAsync();
         }
 
-        private void Window_Closing(object sender, System.ComponentModel.CancelEventArgs e)
+        private void Window_Closing(object sender, CancelEventArgs e)
         {
             _hook.Stop();
             Dpad_Main.DisableHoverMode();
@@ -52,7 +72,7 @@ namespace MouseJoyPad.Views
 
         private void _hook_MousePressed(object? sender, MouseHookEventArgs e)
         {
-            if (e.Data.Button == SharpHook.Data.MouseButton.Button4)
+            if (e.Data.Button == _settings.FloatDpadWakeKey)
             {
                 e.SuppressEvent = true;
 
@@ -71,7 +91,7 @@ namespace MouseJoyPad.Views
 
         private void _hook_MouseReleased(object? sender, MouseHookEventArgs e)
         {
-            if (e.Data.Button == SharpHook.Data.MouseButton.Button4)
+            if (e.Data.Button == _settings.FloatDpadWakeKey)
             {
                 e.SuppressEvent = true;
 
