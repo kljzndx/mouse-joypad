@@ -55,8 +55,8 @@ namespace MouseJoyPad.Views
         {
             var source = PresentationSource.FromVisual(this);
 
-            this.Left = (mousePosition.X * source.CompositionTarget.TransformFromDevice.M11) - (this.Width / 2);
-            this.Top = (mousePosition.Y * source.CompositionTarget.TransformFromDevice.M22) - (this.Height / 2);
+            this.Left = (mousePosition.X * source.CompositionTarget.TransformFromDevice.M11) - (_settings.KeyUiWidth * 1.5);
+            this.Top = (mousePosition.Y * source.CompositionTarget.TransformFromDevice.M22) - (_settings.KeyUiHeight * 1.5);
             this.Show();
 
             Dpad_Main.EnableHoverMode();
