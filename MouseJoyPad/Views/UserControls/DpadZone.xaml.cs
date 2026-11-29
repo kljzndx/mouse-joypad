@@ -66,7 +66,7 @@ namespace MouseJoyPad.Views.UserControls
 
         private void LockMousePos()
         {
-            var gap = 10;
+            var gap = 4;
             var lt = Grid_Root.PointToScreen(new(gap, gap));
             var rb = Grid_Root.PointToScreen(new(Grid_Root.ActualWidth - gap, Grid_Root.ActualHeight - gap));
 
