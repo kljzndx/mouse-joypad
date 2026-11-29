@@ -29,7 +29,6 @@ namespace MouseJoyPad.Views
     {
         private GlobalSettings _settings;
         private SimpleGlobalHook _hook;
-        private bool _isPined;
 
         public MouseStickWindow()
         {
@@ -50,6 +49,23 @@ namespace MouseJoyPad.Views
         {
             this.Width = _settings.KeyUiWidth * 3;
             this.Height = _settings.KeyUiHeight * 3;
+        }
+
+        private void ShowDpad(Point mousePosition)
+        {
+            var source = PresentationSource.FromVisual(this);
+
+            this.Left = (mousePosition.X * source.CompositionTarget.TransformFromDevice.M11) - (this.Width / 2);
+            this.Top = (mousePosition.Y * source.CompositionTarget.TransformFromDevice.M22) - (this.Height / 2);
+            this.Show();
+
+            Dpad_Main.EnableHoverMode();
+        }
+
+        private void HideDpad()
+        {
+            this.Hide();
+            Dpad_Main.DisableHoverMode();
         }
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -76,16 +92,10 @@ namespace MouseJoyPad.Views
             {
                 e.SuppressEvent = true;
 
-                this.Dispatcher.BeginInvoke(() =>
-                {
-                    var source = PresentationSource.FromVisual(this);
-
-                    this.Left = (e.Data.X * source.CompositionTarget.TransformFromDevice.M11) - (this.Width / 2);
-                    this.Top = (e.Data.Y * source.CompositionTarget.TransformFromDevice.M22) - (this.Height / 2);
-                    this.Show();
-
-                    Dpad_Main.EnableHoverMode();
-                });
+                //this.Dispatcher.BeginInvoke(() =>
+                //{
+                //    ShowDpad(new(e.Data.X, e.Data.Y));
+                //});
             }
         }
 
@@ -97,20 +107,11 @@ namespace MouseJoyPad.Views
 
                 this.Dispatcher.BeginInvoke(() =>
                 {
-                    if (!this._isPined)
-                        this.Hide();
-
-                    Dpad_Main.DisableHoverMode();
-                    this._isPined = false;
+                    if (this.Visibility == Visibility.Visible)
+                        HideDpad();
+                    else
+                        ShowDpad(new(e.Data.X, e.Data.Y));
                 });
-            }
-        }
-
-        private void Grid_MouseDown(object sender, MouseButtonEventArgs e)
-        {
-            if (e.RightButton == MouseButtonState.Pressed)
-            {
-                _isPined = true;
             }
         }
     }
