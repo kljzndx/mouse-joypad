@@ -1,6 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
 using MouseJoyPad.Models;
+using MouseJoyPad.Services;
 
 using SharpHook.Data;
 using SharpHook.Simulation;
@@ -25,23 +26,15 @@ namespace MouseJoyPad.Views.UserControls
     /// </summary>
     public partial class KeyButton : UserControl
     {
-        private const int PRESS_TICK = 30;
-        private const int LONG_PRESS_DELAY = 500;
-
-        private EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
+        private KeyService? _keyServices;
 
         private bool _isPersistence;
-        private Timer? _timerShortPress;
-        private Timer? _timerLongPress;
-        private KeyInfo? _keyInfo;
-
         private bool _hoverModeEnabled;
 
         public KeyButton()
         {
             InitializeComponent();
             BindStyle();
-            BindInfo();
         }
 
         private void BindStyle()
@@ -70,8 +63,7 @@ namespace MouseJoyPad.Views.UserControls
         {
             if (this.DataContext is KeyInfo keyInfo)
             {
-                _keyInfo = keyInfo;
-
+                _keyServices = new(keyInfo);
                 if (keyInfo.Type == KeyType.Empty)
                     this.Visibility = Visibility.Hidden;
             }
@@ -94,60 +86,21 @@ namespace MouseJoyPad.Views.UserControls
 
         public void ShortPressKey()
         {
-            if (_keyInfo == null)
-                return;
-
-            if (_timerShortPress == null)
-            {
-                ChangeBackground_Activity();
-                foreach (var key in _keyInfo.Keys)
-                    KeySimulator.SimulateKeyPress(key);
-
-                _timerShortPress = new(s => Dispatcher.BeginInvoke(() => LongPressKey()), null, LONG_PRESS_DELAY, Timeout.Infinite);
-            }
+            ChangeBackground_Activity();
+            _keyServices?.ShortPressKey();
         }
 
         public void LongPressKey()
         {
-            if (_keyInfo == null)
-                return;
-
-            if (_timerLongPress == null)
-            {
-                ChangeBackground_Activity();
-                _timerLongPress = new Timer(s =>
-                {
-                    Dispatcher.BeginInvoke(() =>
-                    {
-                        foreach (var key in _keyInfo.Keys)
-                            KeySimulator.SimulateKeyPress(key);
-                    });
-                }, null, 0, PRESS_TICK);
-            }
+            ChangeBackground_Activity();
+            _keyServices?.LongPressKey();
         }
 
         public void ReleaseKey()
         {
-            if (_keyInfo == null) return;
-
-            if (_timerShortPress != null || _timerLongPress != null)
-            {
-                ChangeBackground_Normal();
-
-                _timerShortPress?.Dispose();
-                _timerShortPress = null;
-                _timerLongPress?.Dispose();
-                _timerLongPress = null;
-
-                Dispatcher.BeginInvoke(() =>
-                {
-                    foreach (var key in _keyInfo.Keys.Reverse<KeyCode>())
-                    {
-                        KeySimulator.SimulateKeyRelease(key);
-                        Thread.Sleep(PRESS_TICK);
-                    }
-                });
-            }
+            _keyServices?.ReleaseKey();
+            ChangeBackground_Normal();
+            _isPersistence = false;
         }
 
         public void EnableHoverMode()
@@ -198,7 +151,6 @@ namespace MouseJoyPad.Views.UserControls
 
             if (_isPersistence)
             {
-                _isPersistence = false;
                 ReleaseKey();
             }
             else
