@@ -2,6 +2,7 @@
 
 using MouseJoyPad.Helpers;
 using MouseJoyPad.Models;
+using MouseJoyPad.Services;
 
 using SharpHook;
 using SharpHook.Data;
@@ -29,6 +30,9 @@ namespace MouseJoyPad.Views
     {
         private GlobalSettings _settings;
         private SimpleGlobalHook _hook;
+
+        private bool _canBeHide;
+        private Timer? _hideTimer;
 
         public MouseStickWindow()
         {
@@ -92,10 +96,16 @@ namespace MouseJoyPad.Views
             {
                 e.SuppressEvent = true;
 
-                //this.Dispatcher.BeginInvoke(() =>
-                //{
-                //    ShowDpad(new(e.Data.X, e.Data.Y));
-                //});
+                this.Dispatcher.BeginInvoke(() =>
+                {
+                    if (this.Visibility == Visibility.Visible)
+                        _canBeHide = true;
+                    else
+                    {
+                        ShowDpad(new(e.Data.X, e.Data.Y));
+                        _hideTimer = new((s) => this.Dispatcher.BeginInvoke(() => _canBeHide = true), null, KeyService.LONG_PRESS_DELAY, Timeout.Infinite);
+                    }
+                });
             }
         }
 
@@ -107,10 +117,11 @@ namespace MouseJoyPad.Views
 
                 this.Dispatcher.BeginInvoke(() =>
                 {
-                    if (this.Visibility == Visibility.Visible)
+                    if (this.Visibility == Visibility.Visible && _canBeHide)
+                    {
                         HideDpad();
-                    else
-                        ShowDpad(new(e.Data.X, e.Data.Y));
+                        _canBeHide = false;
+                    }
                 });
             }
         }
