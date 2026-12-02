@@ -105,7 +105,7 @@ namespace MouseJoyPad.Views.UserControls
             if (this.DataContext is not int id)
                 return;
 
-            BuildLayout(_settings.Layouts[id]);
+            BuildLayout(_settings.KeyboardLayouts[id]);
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)

@@ -61,8 +61,8 @@ namespace MouseJoyPad.Models
                 new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
                 new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
             ]);
-            Layouts = new([lInfo]);
-            CurrentLayoutId = 0;
+            KeyboardLayouts = new([lInfo]);
+            CurrentKeyboardId = 0;
         }
 
         [ObservableProperty]
@@ -79,13 +79,13 @@ namespace MouseJoyPad.Models
         [ObservableProperty]
         public partial KeyInfo FloatDpadLayout { get; set; }
 
-        private int _currentLayoutId;
-        public int CurrentLayoutId
+        private int _currentKeyboardId;
+        public int CurrentKeyboardId
         {
-            get => _currentLayoutId < Layouts.Count ? _currentLayoutId : Layouts.Count - 1;
-            set => SetProperty(ref _currentLayoutId, value);
+            get => _currentKeyboardId < KeyboardLayouts.Count ? _currentKeyboardId : KeyboardLayouts.Count - 1;
+            set => SetProperty(ref _currentKeyboardId, value);
         }
-        public ObservableCollection<LayoutInfo> Layouts { get; }
+        public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
 
         public void Save()
         {

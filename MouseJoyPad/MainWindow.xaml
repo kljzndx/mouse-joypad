@@ -15,7 +15,7 @@
         Loaded="Window_Loaded">
 
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
-        <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentLayoutId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
+        <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentKeyboardId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
         <Border Grid.Row="1" Padding="8,0" Margin="0,10">
             <StackPanel Orientation="Horizontal">
                 <CheckBox x:Name="Option_HoverMode" Content="浮动摇杆（侧键-下）" FontSize="13" IsChecked="{Binding EnableFloatDpad}" Checked="Option_HoverMode_Checked" Unchecked="Option_HoverMode_Unchecked"/>
