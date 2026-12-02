@@ -2,6 +2,7 @@
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Converters;
+using Newtonsoft.Json.Linq;
 
 using SharpHook.Data;
 
@@ -36,40 +37,32 @@ namespace MouseJoyPad.Models
             }
             if (cfg == null)
             {
-                cfg = Init();
+                cfg = new();
                 cfg.Save();
             }
             return cfg;
         }
 
-        private static GlobalSettings Init()
+        public GlobalSettings()
         {
+            KeyUiWidth = 30;
+            KeyUiHeight = 30;
+            KeyUiFontSize = 13;
+
+            EnableFloatDpad = true;
+            FloatDpadWakeKey = MouseButton.Button4;
+            FloatDpadLayout = KeyInfo.CreateDpad();
+
             LayoutInfo lInfo = new("Default",
-                [
-                    KeysContainer.CreateDpad(),
-                    KeysContainer.CreateEmpty(),
-                    new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcL), KeyInfo.CreateEmpty()]),
-                    new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
-                    new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
-                ]);
-
-            return new(30, 30, 13,
-                       true, MouseButton.Button4, KeyInfo.CreateDpad(),
-                       0, [lInfo]);
-        }
-
-        public GlobalSettings(int keyUiWidth, int keyUiHeight, int keyUiFontSize, bool enableFloatDpad, MouseButton floatDpadWakeKey, KeyInfo floatDpadLayout, int currentLayoutId, IEnumerable<LayoutInfo> layouts)
-        {
-            KeyUiWidth = keyUiWidth;
-            KeyUiHeight = keyUiHeight;
-            KeyUiFontSize = keyUiFontSize;
-
-            EnableFloatDpad = enableFloatDpad;
-            FloatDpadWakeKey = floatDpadWakeKey;
-            FloatDpadLayout = floatDpadLayout;
-
-            Layouts = new(layouts);
-            CurrentLayoutId = currentLayoutId;
+            [
+                KeysContainer.CreateDpad(),
+                KeysContainer.CreateEmpty(),
+                new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcL), KeyInfo.CreateEmpty()]),
+                new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
+                new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
+            ]);
+            Layouts = new([lInfo]);
+            CurrentLayoutId = 0;
         }
 
         [ObservableProperty]
@@ -89,8 +82,8 @@ namespace MouseJoyPad.Models
         private int _currentLayoutId;
         public int CurrentLayoutId
         {
-            get => _currentLayoutId;
-            set => SetProperty(ref _currentLayoutId, value < Layouts.Count ? value : Layouts.Count - 1);
+            get => _currentLayoutId < Layouts.Count ? _currentLayoutId : Layouts.Count - 1;
+            set => SetProperty(ref _currentLayoutId, value);
         }
         public ObservableCollection<LayoutInfo> Layouts { get; }
 
