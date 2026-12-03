@@ -102,7 +102,7 @@ namespace MouseJoyPad.Models
         private int GetId<T>(int val, ObservableCollection<T> list)
         {
             int rs = val;
-            rs = rs < list.Count ? rs : list.Count - 1;
+            rs = rs < list.Count ? rs : 0;
             rs = rs >= 0 ? rs : list.Count - 1;
             return rs;
         }
