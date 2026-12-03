@@ -85,19 +85,27 @@ namespace MouseJoyPad.Models
         private int _currentKeyboardId;
         public int CurrentKeyboardId
         {
-            get => _currentKeyboardId < KeyboardLayouts.Count ? _currentKeyboardId : KeyboardLayouts.Count - 1;
+            get => GetId(_currentKeyboardId, KeyboardLayouts);
             set => SetProperty(ref _currentKeyboardId, value);
         }
 
         private int _currentMouseMapId;
         public int CurrentMouseMapId
         {
-            get => _currentMouseMapId < MouseMapLayouts.Count ? _currentMouseMapId : MouseMapLayouts.Count - 1;
+            get => GetId(_currentMouseMapId, MouseMapLayouts);
             set => SetProperty(ref _currentMouseMapId, value);
         }
 
         public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
         public ObservableCollection<MouseMapInfo> MouseMapLayouts { get; set; }
+
+        private int GetId<T>(int val, ObservableCollection<T> list)
+        {
+            int rs = val;
+            rs = rs < list.Count ? rs : list.Count - 1;
+            rs = rs >= 0 ? rs : list.Count - 1;
+            return rs;
+        }
 
         public void Save()
         {
