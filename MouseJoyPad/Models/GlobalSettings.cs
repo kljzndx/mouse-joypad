@@ -50,7 +50,7 @@ namespace MouseJoyPad.Models
             KeyUiFontSize = 13;
 
             EnableFloatDpad = true;
-            FloatDpadWakeKey = MouseButton.Button4;
+            FloatDpadWakeKey = MouseButton.Button3;
             FloatDpadLayout = KeyInfo.CreateDpad();
 
             CurrentMouseMapId = 0;
