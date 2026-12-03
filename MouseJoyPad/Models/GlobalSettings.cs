@@ -53,6 +53,9 @@ namespace MouseJoyPad.Models
             FloatDpadWakeKey = MouseButton.Button4;
             FloatDpadLayout = KeyInfo.CreateDpad();
 
+            CurrentMouseMapId = 0;
+            MouseMapLayouts = new([new() { Name = "Default", LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape), SideUpButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
+
             LayoutInfo lInfo = new("Default",
             [
                 KeysContainer.CreateDpad(),
@@ -61,8 +64,8 @@ namespace MouseJoyPad.Models
                 new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
                 new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
             ]);
-            KeyboardLayouts = new([lInfo]);
             CurrentKeyboardId = 0;
+            KeyboardLayouts = new([lInfo]);
         }
 
         [ObservableProperty]
@@ -85,7 +88,16 @@ namespace MouseJoyPad.Models
             get => _currentKeyboardId < KeyboardLayouts.Count ? _currentKeyboardId : KeyboardLayouts.Count - 1;
             set => SetProperty(ref _currentKeyboardId, value);
         }
+
+        private int _currentMouseMapId;
+        public int CurrentMouseMapId
+        {
+            get => _currentMouseMapId < MouseMapLayouts.Count ? _currentMouseMapId : MouseMapLayouts.Count - 1;
+            set => SetProperty(ref _currentMouseMapId, value);
+        }
+
         public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
+        public ObservableCollection<MouseMapInfo> MouseMapLayouts { get; set; }
 
         public void Save()
         {

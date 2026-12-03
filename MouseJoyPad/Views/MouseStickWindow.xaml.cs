@@ -34,6 +34,8 @@ namespace MouseJoyPad.Views
         private bool _canBeHide;
         private Timer? _hideTimer;
 
+        private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
+
         public MouseStickWindow()
         {
             _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
@@ -110,6 +112,68 @@ namespace MouseJoyPad.Views
                     }
                 });
             }
+            else if (this.Visibility == Visibility.Visible)
+            {
+                var mapLayout = _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
+
+                switch (e.Data.Button)
+                {
+                    case SharpHook.Data.MouseButton.NoButton:
+                        break;
+                    case SharpHook.Data.MouseButton.Button1:
+                        if (mapLayout.LeftButtonMap != null)
+                        {
+                            e.SuppressEvent = true;
+
+                            var sv = new KeyService(mapLayout.LeftButtonMap);
+                            sv.LongPressKey();
+                            _mapCache[e.Data.Button] = sv;
+                        }
+                        break;
+                    case SharpHook.Data.MouseButton.Button2:
+                        if (mapLayout.RightButtonMap != null)
+                        {
+                            e.SuppressEvent = true;
+
+                            var sv = new KeyService(mapLayout.RightButtonMap);
+                            sv.LongPressKey();
+                            _mapCache[e.Data.Button] = sv;
+                        }
+                        break;
+                    case SharpHook.Data.MouseButton.Button3:
+                        if (mapLayout.MiddleButtonMap != null)
+                        {
+                            e.SuppressEvent = true;
+
+                            var sv = new KeyService(mapLayout.MiddleButtonMap);
+                            sv.LongPressKey();
+                            _mapCache[e.Data.Button] = sv;
+                        }
+                        break;
+                    case SharpHook.Data.MouseButton.Button4:
+                        if (mapLayout.SideDownButtonMap != null)
+                        {
+                            e.SuppressEvent = true;
+
+                            var sv = new KeyService(mapLayout.SideDownButtonMap);
+                            sv.LongPressKey();
+                            _mapCache[e.Data.Button] = sv;
+                        }
+                        break;
+                    case SharpHook.Data.MouseButton.Button5:
+                        if (mapLayout.SideUpButtonMap != null)
+                        {
+                            e.SuppressEvent = true;
+
+                            var sv = new KeyService(mapLayout.SideUpButtonMap);
+                            sv.LongPressKey();
+                            _mapCache[e.Data.Button] = sv;
+                        }
+                        break;
+                    default:
+                        break;
+                }
+            }
         }
 
         private void _hook_MouseReleased(object? sender, MouseHookEventArgs e)
@@ -117,6 +181,12 @@ namespace MouseJoyPad.Views
             if (e.Data.Button == _settings.FloatDpadWakeKey)
             {
                 e.SuppressEvent = true;
+
+                foreach (var item in _mapCache)
+                {
+                    item.Value.ReleaseKey();
+                }
+                _mapCache.Clear();
 
                 this.Dispatcher.BeginInvoke(() =>
                 {
@@ -126,6 +196,14 @@ namespace MouseJoyPad.Views
                         _canBeHide = false;
                     }
                 });
+            }
+
+            if (_mapCache.ContainsKey(e.Data.Button))
+            {
+                e.SuppressEvent = true;
+
+                _mapCache[e.Data.Button].ReleaseKey();
+                _mapCache.Remove(e.Data.Button);
             }
         }
     }
