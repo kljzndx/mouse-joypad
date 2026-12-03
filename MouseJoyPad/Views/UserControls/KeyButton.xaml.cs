@@ -84,13 +84,13 @@ namespace MouseJoyPad.Views.UserControls
             Grid_Root.Background = (Brush)FindResource("BrushActivityKey");
         }
 
-        public void PressKey()
+        private void PressKey()
         {
             ChangeBackground_Activity();
             _keyServices?.PressKey();
         }
 
-        public void ReleaseKey()
+        private void ReleaseKey()
         {
             _keyServices?.ReleaseKey();
             ChangeBackground_Normal();
