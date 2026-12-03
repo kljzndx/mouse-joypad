@@ -49,6 +49,7 @@ namespace MouseJoyPad.Views
             _hook = new();
             _hook.MousePressed += _hook_MousePressed;
             _hook.MouseReleased += _hook_MouseReleased;
+            _hook.MouseWheel += _hook_MouseWheel;
         }
 
         private void ApplySize()
@@ -194,6 +195,7 @@ namespace MouseJoyPad.Views
                     {
                         HideDpad();
                         _canBeHide = false;
+                        _settings.Save();
                     }
                 });
             }
@@ -204,6 +206,23 @@ namespace MouseJoyPad.Views
 
                 _mapCache[e.Data.Button].ReleaseKey();
                 _mapCache.Remove(e.Data.Button);
+            }
+        }
+
+        private void _hook_MouseWheel(object? sender, MouseWheelHookEventArgs e)
+        {
+            if (this.Visibility == Visibility.Visible)
+            {
+                e.SuppressEvent = true;
+
+                if (e.Data.Rotation < 0)  // 滚轮向下，ID增加
+                {
+                    _settings.CurrentMouseMapId += 1;
+                }
+                else
+                {
+                    _settings.CurrentMouseMapId -= 1;
+                }
             }
         }
     }
