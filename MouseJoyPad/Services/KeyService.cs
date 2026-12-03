@@ -16,8 +16,7 @@ namespace MouseJoyPad.Services
 
         private static EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
 
-        private Timer? _timerShortPress;
-        private Timer? _timerLongPress;
+        private Timer? _timerPress;
         private KeyInfo _info;
 
         public KeyService(KeyInfo info)
@@ -25,37 +24,35 @@ namespace MouseJoyPad.Services
             _info = info;
         }
 
-        public void ShortPressKey()
+        public void PressKey()
         {
-            if (_timerShortPress == null)
+            if (_timerPress == null)
             {
-                foreach (var key in _info.Keys)
-                    KeySimulator.SimulateKeyPress(key); 
+                var td = new Thread(() =>
+                {
+                    foreach (var key in _info.Keys)
+                    {
+                        KeySimulator.SimulateKeyPress(key);
+                        Thread.Sleep(PRESS_TICK);
+                    }
 
-                _timerShortPress = new(s => LongPressKey(), null, LONG_PRESS_DELAY, Timeout.Infinite);
-            }
-        }
+                });
+                td.Start();
 
-        public void LongPressKey()
-        {
-            if (_timerLongPress == null)
-            {
-                _timerLongPress = new Timer(s =>
+                _timerPress = new Timer(s =>
                 {
 					foreach (var key in _info.Keys)
 						KeySimulator.SimulateKeyPress(key);
-                }, null, 0, PRESS_TICK);
+                }, null, LONG_PRESS_DELAY, PRESS_TICK);
             }
         }
 
         public void ReleaseKey()
         {
-            if (_timerShortPress != null || _timerLongPress != null)
+            if (_timerPress != null)
             {
-                _timerShortPress?.Dispose();
-                _timerShortPress = null;
-                _timerLongPress?.Dispose();
-                _timerLongPress = null;
+                _timerPress?.Dispose();
+                _timerPress = null;
 
 				var td = new Thread(() =>
 				{

@@ -84,16 +84,10 @@ namespace MouseJoyPad.Views.UserControls
             Grid_Root.Background = (Brush)FindResource("BrushActivityKey");
         }
 
-        public void ShortPressKey()
+        public void PressKey()
         {
             ChangeBackground_Activity();
-            _keyServices?.ShortPressKey();
-        }
-
-        public void LongPressKey()
-        {
-            ChangeBackground_Activity();
-            _keyServices?.LongPressKey();
+            _keyServices?.PressKey();
         }
 
         public void ReleaseKey()
@@ -118,7 +112,7 @@ namespace MouseJoyPad.Views.UserControls
         {
             if (e.LeftButton == MouseButtonState.Pressed || _hoverModeEnabled)
             {
-                LongPressKey();
+                PressKey();
             }
         }
 
@@ -133,7 +127,7 @@ namespace MouseJoyPad.Views.UserControls
             if (_hoverModeEnabled)
                 return;
 
-            ShortPressKey();
+            PressKey();
         }
 
         private void Grid_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
@@ -156,7 +150,7 @@ namespace MouseJoyPad.Views.UserControls
             else
             {
                 _isPersistence = true;
-                LongPressKey();
+                PressKey();
             }
         }
     }

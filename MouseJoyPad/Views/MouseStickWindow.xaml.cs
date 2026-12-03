@@ -127,7 +127,7 @@ namespace MouseJoyPad.Views
                             e.SuppressEvent = true;
 
                             var sv = new KeyService(mapLayout.LeftButtonMap);
-                            sv.LongPressKey();
+                            sv.PressKey();
                             _mapCache[e.Data.Button] = sv;
                         }
                         break;
@@ -137,7 +137,7 @@ namespace MouseJoyPad.Views
                             e.SuppressEvent = true;
 
                             var sv = new KeyService(mapLayout.RightButtonMap);
-                            sv.LongPressKey();
+                            sv.PressKey();
                             _mapCache[e.Data.Button] = sv;
                         }
                         break;
@@ -147,7 +147,7 @@ namespace MouseJoyPad.Views
                             e.SuppressEvent = true;
 
                             var sv = new KeyService(mapLayout.MiddleButtonMap);
-                            sv.LongPressKey();
+                            sv.PressKey();
                             _mapCache[e.Data.Button] = sv;
                         }
                         break;
@@ -157,7 +157,7 @@ namespace MouseJoyPad.Views
                             e.SuppressEvent = true;
 
                             var sv = new KeyService(mapLayout.SideDownButtonMap);
-                            sv.LongPressKey();
+                            sv.PressKey();
                             _mapCache[e.Data.Button] = sv;
                         }
                         break;
@@ -167,7 +167,7 @@ namespace MouseJoyPad.Views
                             e.SuppressEvent = true;
 
                             var sv = new KeyService(mapLayout.SideUpButtonMap);
-                            sv.LongPressKey();
+                            sv.PressKey();
                             _mapCache[e.Data.Button] = sv;
                         }
                         break;
