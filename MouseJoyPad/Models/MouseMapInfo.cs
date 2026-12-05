@@ -10,7 +10,7 @@ namespace MouseJoyPad.Models
     {
         public string Name { get; set; } = "";
 
-        public MouseButton? ResetPositionKey { get; set; }
+        public MouseButton? ReleaseStickKey { get; set; }
 
         public KeyInfo? LeftButtonMap { get; set; }
         public KeyInfo? RightButtonMap { get; set; }

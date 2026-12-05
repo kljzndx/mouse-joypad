@@ -30,14 +30,11 @@ namespace MouseJoyPad.Views
     /// </summary>
     public partial class MouseStickWindow : Window
     {
-        private static readonly Point NULL_POINT = new(-1, -1);
-
         private GlobalSettings _settings;
         private SimpleGlobalHook _hook;
 
         private bool _canBeHide;
         private Timer? _hideTimer;
-        private Point _mousePos = NULL_POINT;
 
         private MouseMapInfo GetMapLayout() => _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
@@ -74,8 +71,6 @@ namespace MouseJoyPad.Views
 
         private void ShowDpad(Point mousePosition)
         {
-            _mousePos = mousePosition;
-
             var source = PresentationSource.FromVisual(this);
 
             this.Left = (mousePosition.X * source.CompositionTarget.TransformFromDevice.M11) - (_settings.KeyUiWidth * 1.5);
@@ -87,23 +82,8 @@ namespace MouseJoyPad.Views
 
         private void HideDpad()
         {
-            _mousePos = NULL_POINT;
             this.Hide();
             Dpad_Main.DisableHoverMode();
-        }
-
-        private void LockPos()
-        {
-            if (_mousePos == NULL_POINT) return;
-
-            PInvoke.SetCursorPos((int)_mousePos.X, (int)_mousePos.Y);
-            PInvoke.ClipCursor(new((int)_mousePos.X-1, (int)_mousePos.Y-1, (int)_mousePos.X+1, (int)_mousePos.Y+1));
-        }
-
-        private void UnlockPos()
-        {
-            PInvoke.ClipCursor(null);
-            Dpad_Main.EnableHoverMode();
         }
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -146,11 +126,11 @@ namespace MouseJoyPad.Views
             }
             else if (this.Visibility == Visibility.Visible)
             {
-                if (e.Data.Button == GetMapLayout().ResetPositionKey)
+                if (e.Data.Button == GetMapLayout().ReleaseStickKey)
                 {
                     e.SuppressEvent = true;
 
-                    LockPos();
+                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = Visibility.Visible);
                 }
                 else
                 {
@@ -191,11 +171,11 @@ namespace MouseJoyPad.Views
             }
             else if (this.Visibility == Visibility.Visible)
             {
-                if (e.Data.Button == GetMapLayout().ResetPositionKey)
+                if (e.Data.Button == GetMapLayout().ReleaseStickKey)
                 {
                     e.SuppressEvent = true;
 
-                    this.Dispatcher.BeginInvoke(UnlockPos);
+                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = Visibility.Collapsed);
                 }
 
                 if (_mapCache.ContainsKey(e.Data.Button))
