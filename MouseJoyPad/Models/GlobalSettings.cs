@@ -104,6 +104,7 @@ namespace MouseJoyPad.Models
             int rs = val;
             rs = rs < list.Count ? rs : 0;
             rs = rs >= 0 ? rs : list.Count - 1;
+            rs = list.Count == 0 ? 0 : rs;
             return rs;
         }
 
