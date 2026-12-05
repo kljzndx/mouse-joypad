@@ -51,11 +51,10 @@ namespace MouseJoyPad.Models
 
             EnableFloatDpad = true;
             FloatDpadWakeKey = MouseButton.Button3;
-            FloatDpadResetPosKey = MouseButton.Button5;
             FloatDpadLayout = KeyInfo.CreateDpad();
 
             CurrentMouseMapId = 0;
-            MouseMapLayouts = new([new() { Name = "Default", LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
+            MouseMapLayouts = new([new() { Name = "Default", ResetPositionButton = MouseButton.Button5, LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
 
             LayoutInfo lInfo = new("Default",
             [
@@ -80,8 +79,6 @@ namespace MouseJoyPad.Models
         public partial bool EnableFloatDpad { get; set; }
         [ObservableProperty]
         public partial MouseButton FloatDpadWakeKey { get; set; }
-        [ObservableProperty]
-        public partial MouseButton FloatDpadResetPosKey { get; set; }
         [ObservableProperty]
         public partial KeyInfo FloatDpadLayout { get; set; }
 
