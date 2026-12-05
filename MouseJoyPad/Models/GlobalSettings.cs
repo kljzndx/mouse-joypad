@@ -54,7 +54,7 @@ namespace MouseJoyPad.Models
             FloatDpadLayout = KeyInfo.CreateDpad();
 
             CurrentMouseMapId = 0;
-            MouseMapLayouts = new([new() { Name = "Default", ResetPositionButton = MouseButton.Button5, LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
+            MouseMapLayouts = new([new() { Name = "Default", ResetPositionKey = MouseButton.Button5, LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
 
             LayoutInfo lInfo = new("Default",
             [

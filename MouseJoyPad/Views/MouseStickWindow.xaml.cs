@@ -146,7 +146,7 @@ namespace MouseJoyPad.Views
             }
             else if (this.Visibility == Visibility.Visible)
             {
-                if (e.Data.Button == GetMapLayout().ResetPositionButton)
+                if (e.Data.Button == GetMapLayout().ResetPositionKey)
                 {
                     e.SuppressEvent = true;
 
@@ -191,7 +191,7 @@ namespace MouseJoyPad.Views
             }
             else if (this.Visibility == Visibility.Visible)
             {
-                if (e.Data.Button == GetMapLayout().ResetPositionButton)
+                if (e.Data.Button == GetMapLayout().ResetPositionKey)
                 {
                     e.SuppressEvent = true;
 
