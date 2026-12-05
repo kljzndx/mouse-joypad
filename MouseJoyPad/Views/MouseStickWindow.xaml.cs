@@ -40,12 +40,20 @@ namespace MouseJoyPad.Views
         private Point _mousePos = NULL_POINT;
 
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
+        private Dictionary<SharpHook.Data.MouseButton, Func<KeyInfo?>> _mapGetters;
 
         public MouseStickWindow()
         {
             _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
             _settings.PropertyChanged += Settings_PropertyChanged;
             ApplySize();
+
+            _mapGetters = new();
+            _mapGetters[SharpHook.Data.MouseButton.Button1] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].LeftButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button2] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].RightButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button3] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].MiddleButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button4] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].SideDownButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button5] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].SideUpButtonMap;
 
             InitializeComponent();
 
@@ -145,67 +153,16 @@ namespace MouseJoyPad.Views
                 }
                 else
                 {
-                    var mapLayout = _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
-
-                    switch (e.Data.Button)
+                    var info = _mapGetters[e.Data.Button]();
+                    if (info != null)
                     {
-                        case SharpHook.Data.MouseButton.NoButton:
-                            break;
-                        case SharpHook.Data.MouseButton.Button1:
-                            if (mapLayout.LeftButtonMap != null)
-                            {
-                                e.SuppressEvent = true;
+                        e.SuppressEvent = true;
 
-                                var sv = new KeyService(mapLayout.LeftButtonMap);
-                                sv.PressKey();
-                                _mapCache[e.Data.Button] = sv;
-                            }
-                            break;
-                        case SharpHook.Data.MouseButton.Button2:
-                            if (mapLayout.RightButtonMap != null)
-                            {
-                                e.SuppressEvent = true;
-
-                                var sv = new KeyService(mapLayout.RightButtonMap);
-                                sv.PressKey();
-                                _mapCache[e.Data.Button] = sv;
-                            }
-                            break;
-                        case SharpHook.Data.MouseButton.Button3:
-                            if (mapLayout.MiddleButtonMap != null)
-                            {
-                                e.SuppressEvent = true;
-
-                                var sv = new KeyService(mapLayout.MiddleButtonMap);
-                                sv.PressKey();
-                                _mapCache[e.Data.Button] = sv;
-                            }
-                            break;
-                        case SharpHook.Data.MouseButton.Button4:
-                            if (mapLayout.SideDownButtonMap != null)
-                            {
-                                e.SuppressEvent = true;
-
-                                var sv = new KeyService(mapLayout.SideDownButtonMap);
-                                sv.PressKey();
-                                _mapCache[e.Data.Button] = sv;
-                            }
-                            break;
-                        case SharpHook.Data.MouseButton.Button5:
-                            if (mapLayout.SideUpButtonMap != null)
-                            {
-                                e.SuppressEvent = true;
-
-                                var sv = new KeyService(mapLayout.SideUpButtonMap);
-                                sv.PressKey();
-                                _mapCache[e.Data.Button] = sv;
-                            }
-                            break;
-                        default:
-                            break;
+                        var sv = new KeyService(info);
+                        sv.PressKey();
+                        _mapCache[e.Data.Button] = sv;
                     }
                 }
-
             }
         }
 
