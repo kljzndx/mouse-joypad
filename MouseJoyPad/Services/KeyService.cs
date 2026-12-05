@@ -1,4 +1,6 @@
-﻿using MouseJoyPad.Models;
+﻿using CommunityToolkit.Mvvm.DependencyInjection;
+
+using MouseJoyPad.Models;
 
 using SharpHook.Data;
 using SharpHook.Simulation;
@@ -11,17 +13,17 @@ namespace MouseJoyPad.Services
 {
     public class KeyService
     {
-        public const int PRESS_TICK = 30;
-        public const int LONG_PRESS_DELAY = 500;
-
         private static EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
 
+        private GlobalSettings _settings;
         private Timer? _timerPress;
         private KeyInfo _info;
 
         public KeyService(KeyInfo info)
         {
             _info = info;
+
+            _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
         }
 
         public void PressKey()
@@ -33,7 +35,7 @@ namespace MouseJoyPad.Services
                     foreach (var key in _info.Keys)
                     {
                         KeySimulator.SimulateKeyPress(key);
-                        Thread.Sleep(PRESS_TICK);
+                        Thread.Sleep(_settings.KeyPressTick);
                     }
 
                 });
@@ -43,7 +45,7 @@ namespace MouseJoyPad.Services
                 {
 					foreach (var key in _info.Keys)
 						KeySimulator.SimulateKeyPress(key);
-                }, null, LONG_PRESS_DELAY, PRESS_TICK);
+                }, null, _settings.KeyLongPressDelay, _settings.KeyPressTick);
             }
         }
 
@@ -59,7 +61,7 @@ namespace MouseJoyPad.Services
 					foreach (var key in _info.Keys.Reverse<KeyCode>())
 					{
 						KeySimulator.SimulateKeyRelease(key);
-						Thread.Sleep(PRESS_TICK);
+						Thread.Sleep(_settings.KeyPressTick);
 					}
 				});
 				td.Start();

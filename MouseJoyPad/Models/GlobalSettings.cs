@@ -45,6 +45,9 @@ namespace MouseJoyPad.Models
 
         public GlobalSettings()
         {
+            KeyPressTick = 30;
+            KeyLongPressDelay = 500;
+
             KeyUiWidth = 30;
             KeyUiHeight = 30;
             KeyUiFontSize = 13;
@@ -67,6 +70,11 @@ namespace MouseJoyPad.Models
             CurrentKeyboardId = 0;
             KeyboardLayouts = new([lInfo]);
         }
+
+        [ObservableProperty]
+        public partial int KeyPressTick { get; set; }
+        [ObservableProperty]
+        public partial int KeyLongPressDelay { get; set; }
 
         [ObservableProperty]
         public partial int KeyUiWidth { get; set; }
