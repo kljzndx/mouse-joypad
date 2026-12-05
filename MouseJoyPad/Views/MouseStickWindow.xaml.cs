@@ -120,7 +120,7 @@ namespace MouseJoyPad.Views
 						_hideTimer?.Dispose();
 
                         ShowDpad(new(e.Data.X, e.Data.Y));
-                        _hideTimer = new((s) => this.Dispatcher.BeginInvoke(() => _canBeHide = true), null, KeyService.LONG_PRESS_DELAY, Timeout.Infinite);
+                        _hideTimer = new((s) => this.Dispatcher.BeginInvoke(() => _canBeHide = true), null, _settings.KeyLongPressDelay, Timeout.Infinite);
                     }
                 });
             }
