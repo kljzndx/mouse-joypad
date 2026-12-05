@@ -21,6 +21,8 @@ using System.Windows.Media;
 using System.Windows.Media.Imaging;
 using System.Windows.Shapes;
 
+using Windows.Win32;
+
 namespace MouseJoyPad.Views
 {
     /// <summary>
@@ -28,11 +30,14 @@ namespace MouseJoyPad.Views
     /// </summary>
     public partial class MouseStickWindow : Window
     {
+        private static readonly Point NULL_POINT = new(-1, -1);
+
         private GlobalSettings _settings;
         private SimpleGlobalHook _hook;
 
         private bool _canBeHide;
         private Timer? _hideTimer;
+        private Point _mousePos = NULL_POINT;
 
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
 
@@ -60,6 +65,8 @@ namespace MouseJoyPad.Views
 
         private void ShowDpad(Point mousePosition)
         {
+            _mousePos = mousePosition;
+
             var source = PresentationSource.FromVisual(this);
 
             this.Left = (mousePosition.X * source.CompositionTarget.TransformFromDevice.M11) - (_settings.KeyUiWidth * 1.5);
@@ -71,8 +78,23 @@ namespace MouseJoyPad.Views
 
         private void HideDpad()
         {
+            _mousePos = NULL_POINT;
             this.Hide();
             Dpad_Main.DisableHoverMode();
+        }
+
+        private void LockPos()
+        {
+            if (_mousePos == NULL_POINT) return;
+
+            PInvoke.SetCursorPos((int)_mousePos.X, (int)_mousePos.Y);
+            PInvoke.ClipCursor(new((int)_mousePos.X-1, (int)_mousePos.Y-1, (int)_mousePos.X+1, (int)_mousePos.Y+1));
+        }
+
+        private void UnlockPos()
+        {
+            PInvoke.ClipCursor(null);
+            Dpad_Main.EnableHoverMode();
         }
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
@@ -115,65 +137,75 @@ namespace MouseJoyPad.Views
             }
             else if (this.Visibility == Visibility.Visible)
             {
-                var mapLayout = _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
-
-                switch (e.Data.Button)
+                if (e.Data.Button == _settings.FloatDpadResetPosKey)
                 {
-                    case SharpHook.Data.MouseButton.NoButton:
-                        break;
-                    case SharpHook.Data.MouseButton.Button1:
-                        if (mapLayout.LeftButtonMap != null)
-                        {
-                            e.SuppressEvent = true;
+                    e.SuppressEvent = true;
 
-                            var sv = new KeyService(mapLayout.LeftButtonMap);
-                            sv.PressKey();
-                            _mapCache[e.Data.Button] = sv;
-                        }
-                        break;
-                    case SharpHook.Data.MouseButton.Button2:
-                        if (mapLayout.RightButtonMap != null)
-                        {
-                            e.SuppressEvent = true;
-
-                            var sv = new KeyService(mapLayout.RightButtonMap);
-                            sv.PressKey();
-                            _mapCache[e.Data.Button] = sv;
-                        }
-                        break;
-                    case SharpHook.Data.MouseButton.Button3:
-                        if (mapLayout.MiddleButtonMap != null)
-                        {
-                            e.SuppressEvent = true;
-
-                            var sv = new KeyService(mapLayout.MiddleButtonMap);
-                            sv.PressKey();
-                            _mapCache[e.Data.Button] = sv;
-                        }
-                        break;
-                    case SharpHook.Data.MouseButton.Button4:
-                        if (mapLayout.SideDownButtonMap != null)
-                        {
-                            e.SuppressEvent = true;
-
-                            var sv = new KeyService(mapLayout.SideDownButtonMap);
-                            sv.PressKey();
-                            _mapCache[e.Data.Button] = sv;
-                        }
-                        break;
-                    case SharpHook.Data.MouseButton.Button5:
-                        if (mapLayout.SideUpButtonMap != null)
-                        {
-                            e.SuppressEvent = true;
-
-                            var sv = new KeyService(mapLayout.SideUpButtonMap);
-                            sv.PressKey();
-                            _mapCache[e.Data.Button] = sv;
-                        }
-                        break;
-                    default:
-                        break;
+                    LockPos();
                 }
+                else
+                {
+                    var mapLayout = _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
+
+                    switch (e.Data.Button)
+                    {
+                        case SharpHook.Data.MouseButton.NoButton:
+                            break;
+                        case SharpHook.Data.MouseButton.Button1:
+                            if (mapLayout.LeftButtonMap != null)
+                            {
+                                e.SuppressEvent = true;
+
+                                var sv = new KeyService(mapLayout.LeftButtonMap);
+                                sv.PressKey();
+                                _mapCache[e.Data.Button] = sv;
+                            }
+                            break;
+                        case SharpHook.Data.MouseButton.Button2:
+                            if (mapLayout.RightButtonMap != null)
+                            {
+                                e.SuppressEvent = true;
+
+                                var sv = new KeyService(mapLayout.RightButtonMap);
+                                sv.PressKey();
+                                _mapCache[e.Data.Button] = sv;
+                            }
+                            break;
+                        case SharpHook.Data.MouseButton.Button3:
+                            if (mapLayout.MiddleButtonMap != null)
+                            {
+                                e.SuppressEvent = true;
+
+                                var sv = new KeyService(mapLayout.MiddleButtonMap);
+                                sv.PressKey();
+                                _mapCache[e.Data.Button] = sv;
+                            }
+                            break;
+                        case SharpHook.Data.MouseButton.Button4:
+                            if (mapLayout.SideDownButtonMap != null)
+                            {
+                                e.SuppressEvent = true;
+
+                                var sv = new KeyService(mapLayout.SideDownButtonMap);
+                                sv.PressKey();
+                                _mapCache[e.Data.Button] = sv;
+                            }
+                            break;
+                        case SharpHook.Data.MouseButton.Button5:
+                            if (mapLayout.SideUpButtonMap != null)
+                            {
+                                e.SuppressEvent = true;
+
+                                var sv = new KeyService(mapLayout.SideUpButtonMap);
+                                sv.PressKey();
+                                _mapCache[e.Data.Button] = sv;
+                            }
+                            break;
+                        default:
+                            break;
+                    }
+                }
+
             }
         }
 
@@ -199,13 +231,22 @@ namespace MouseJoyPad.Views
                     }
                 });
             }
-
-            if (_mapCache.ContainsKey(e.Data.Button))
+            else if (this.Visibility == Visibility.Visible)
             {
-                e.SuppressEvent = true;
+                if (e.Data.Button == _settings.FloatDpadResetPosKey)
+                {
+                    e.SuppressEvent = true;
 
-                _mapCache[e.Data.Button].ReleaseKey();
-                _mapCache.Remove(e.Data.Button);
+                    this.Dispatcher.BeginInvoke(UnlockPos);
+                }
+
+                if (_mapCache.ContainsKey(e.Data.Button))
+                {
+                    e.SuppressEvent = true;
+
+                    _mapCache[e.Data.Button].ReleaseKey();
+                    _mapCache.Remove(e.Data.Button);
+                }
             }
         }
 
