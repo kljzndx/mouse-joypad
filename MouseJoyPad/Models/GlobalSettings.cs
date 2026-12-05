@@ -96,8 +96,8 @@ namespace MouseJoyPad.Models
             set => SetProperty(ref _currentMouseMapId, value);
         }
 
-        public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
         public ObservableCollection<MouseMapInfo> MouseMapLayouts { get; set; }
+        public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
 
         private int GetId<T>(int val, ObservableCollection<T> list)
         {
