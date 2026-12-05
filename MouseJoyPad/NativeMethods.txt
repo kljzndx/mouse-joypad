@@ -2,4 +2,3 @@ GetWindowLong
 SetWindowLong
 WINDOW_EX_STYLE
 ClipCursor
-SetCursorPos
