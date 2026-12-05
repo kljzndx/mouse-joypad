@@ -39,6 +39,7 @@ namespace MouseJoyPad.Views
         private Timer? _hideTimer;
         private Point _mousePos = NULL_POINT;
 
+        private MouseMapInfo GetMapLayout() => _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
         private Dictionary<SharpHook.Data.MouseButton, Func<KeyInfo?>> _mapGetters;
 
@@ -49,11 +50,11 @@ namespace MouseJoyPad.Views
             ApplySize();
 
             _mapGetters = new();
-            _mapGetters[SharpHook.Data.MouseButton.Button1] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].LeftButtonMap;
-            _mapGetters[SharpHook.Data.MouseButton.Button2] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].RightButtonMap;
-            _mapGetters[SharpHook.Data.MouseButton.Button3] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].MiddleButtonMap;
-            _mapGetters[SharpHook.Data.MouseButton.Button4] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].SideDownButtonMap;
-            _mapGetters[SharpHook.Data.MouseButton.Button5] = () => _settings.MouseMapLayouts[_settings.CurrentMouseMapId].SideUpButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button1] = () => GetMapLayout().LeftButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button2] = () => GetMapLayout().RightButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button3] = () => GetMapLayout().MiddleButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button4] = () => GetMapLayout().SideDownButtonMap;
+            _mapGetters[SharpHook.Data.MouseButton.Button5] = () => GetMapLayout().SideUpButtonMap;
 
             InitializeComponent();
 
