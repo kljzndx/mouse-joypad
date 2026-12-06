@@ -12,7 +12,7 @@ using System.Collections.ObjectModel;
 using System.IO;
 using System.Text;
 
-namespace MouseJoyPad.Models
+namespace MouseJoypad.Models
 {
     public partial class GlobalSettings : ObservableObject
     {

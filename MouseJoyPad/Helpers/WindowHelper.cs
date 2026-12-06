@@ -9,7 +9,7 @@ using Windows.Win32.Foundation;
 
 using Windows.Win32.UI.WindowsAndMessaging;
 
-namespace MouseJoyPad.Helpers
+namespace MouseJoypad.Helpers
 {
     public static class WindowHelper
     {

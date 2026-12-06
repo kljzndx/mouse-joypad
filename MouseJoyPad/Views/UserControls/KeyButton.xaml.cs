@@ -1,7 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
-using MouseJoyPad.Models;
-using MouseJoyPad.Services;
+using MouseJoypad.Models;
+using MouseJoypad.Services;
 
 using SharpHook.Data;
 using SharpHook.Simulation;
@@ -19,7 +19,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MouseJoyPad.Views.UserControls
+namespace MouseJoypad.Views.UserControls
 {
     /// <summary>
     /// KeyButton.xaml 的交互逻辑

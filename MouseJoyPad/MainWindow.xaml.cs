@@ -1,9 +1,9 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
-using MouseJoyPad.Helpers;
-using MouseJoyPad.Models;
-using MouseJoyPad.Views;
-using MouseJoyPad.Views.UserControls;
+using MouseJoypad.Helpers;
+using MouseJoypad.Models;
+using MouseJoypad.Views;
+using MouseJoypad.Views.UserControls;
 
 using SharpHook.Data;
 
@@ -18,7 +18,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MouseJoyPad
+namespace MouseJoypad
 {
     /// <summary>
     /// Interaction logic for MainWindow.xaml

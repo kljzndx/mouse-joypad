@@ -1,5 +1,5 @@
-﻿using MouseJoyPad.Helpers;
-using MouseJoyPad.Models;
+﻿using MouseJoypad.Helpers;
+using MouseJoypad.Models;
 
 using System;
 using System.Collections.Generic;
@@ -16,7 +16,7 @@ using System.Windows.Shapes;
 
 using Windows.Win32;
 
-namespace MouseJoyPad.Views.UserControls
+namespace MouseJoypad.Views.UserControls
 {
     /// <summary>
     /// DpadZone.xaml 的交互逻辑

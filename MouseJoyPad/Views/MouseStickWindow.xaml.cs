@@ -1,8 +1,8 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
-using MouseJoyPad.Helpers;
-using MouseJoyPad.Models;
-using MouseJoyPad.Services;
+using MouseJoypad.Helpers;
+using MouseJoypad.Models;
+using MouseJoypad.Services;
 
 using SharpHook;
 using SharpHook.Data;
@@ -23,7 +23,7 @@ using System.Windows.Shapes;
 
 using Windows.Win32;
 
-namespace MouseJoyPad.Views
+namespace MouseJoypad.Views
 {
     /// <summary>
     /// MouseStickWindow.xaml 的交互逻辑

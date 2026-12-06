@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace MouseJoyPad.Models
+namespace MouseJoypad.Models
 {
     public class MouseMapInfo
     {

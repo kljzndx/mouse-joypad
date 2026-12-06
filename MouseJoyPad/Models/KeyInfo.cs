@@ -1,4 +1,4 @@
-﻿using MouseJoyPad.Helpers;
+﻿using MouseJoypad.Helpers;
 
 using SharpHook.Data;
 
@@ -6,7 +6,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace MouseJoyPad.Models
+namespace MouseJoypad.Models
 {
     public enum KeyType
     {

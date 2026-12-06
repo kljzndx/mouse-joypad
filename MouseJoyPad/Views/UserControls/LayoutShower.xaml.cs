@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
-using MouseJoyPad.Models;
+using MouseJoypad.Models;
 
 using System;
 using System.Collections.Generic;
@@ -15,7 +15,7 @@ using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
 using System.Windows.Shapes;
 
-namespace MouseJoyPad.Views.UserControls
+namespace MouseJoypad.Views.UserControls
 {
 
     public class LayoutBuildedEventArgs : EventArgs

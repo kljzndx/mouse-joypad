@@ -1,6 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
-using MouseJoyPad.Models;
+using MouseJoypad.Models;
 
 using SharpHook.Data;
 using SharpHook.Simulation;
@@ -9,7 +9,7 @@ using System;
 using System.Collections.Generic;
 using System.Text;
 
-namespace MouseJoyPad.Services
+namespace MouseJoypad.Services
 {
     public class KeyService
     {

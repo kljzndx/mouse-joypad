@@ -2,7 +2,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 
-using MouseJoyPad.Models;
+using MouseJoypad.Models;
 
 using SharpHook;
 
@@ -10,7 +10,7 @@ using System.Configuration;
 using System.Data;
 using System.Windows;
 
-namespace MouseJoyPad
+namespace MouseJoypad
 {
     /// <summary>
     /// Interaction logic for App.xaml
