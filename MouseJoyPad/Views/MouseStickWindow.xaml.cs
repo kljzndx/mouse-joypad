@@ -57,7 +57,7 @@ namespace MouseJoyPad.Views
 
             Dpad_Main.DataContext = _settings.FloatDpadLayout;
 
-            _hook = new();
+            _hook = Ioc.Default.GetRequiredService<SimpleGlobalHook>();
             _hook.MousePressed += _hook_MousePressed;
             _hook.MouseReleased += _hook_MouseReleased;
             _hook.MouseWheel += _hook_MouseWheel;
@@ -95,12 +95,14 @@ namespace MouseJoyPad.Views
         private void Window_Loaded(object sender, RoutedEventArgs e)
         {
             WindowHelper.ApplyNoFocusStyle(this);
-            _hook.RunAsync();
         }
 
         private void Window_Closing(object sender, CancelEventArgs e)
         {
-            _hook.Stop();
+            _hook.MousePressed -= _hook_MousePressed;
+            _hook.MouseReleased -= _hook_MouseReleased;
+            _hook.MouseWheel -= _hook_MouseWheel;
+			
             Dpad_Main.DisableHoverMode();
         }
 

@@ -4,6 +4,8 @@ using Microsoft.Extensions.DependencyInjection;
 
 using MouseJoyPad.Models;
 
+using SharpHook;
+
 using System.Configuration;
 using System.Data;
 using System.Windows;
@@ -20,8 +22,13 @@ namespace MouseJoyPad
         protected override void OnStartup(StartupEventArgs e)
         {
             var st = GlobalSettings.Load();
+			var hook = new SimpleGlobalHook();
+			hook.RunAsync();
+			
             Ioc.Default.ConfigureServices(new ServiceCollection()
                 .AddSingleton(st)
+                .AddSingleton(hook)
+
                 .BuildServiceProvider());
 
             _mainWindow = new(st);
