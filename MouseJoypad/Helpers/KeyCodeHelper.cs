@@ -2,7 +2,9 @@
 
 using System;
 using System.Collections.Generic;
+using System.Globalization;
 using System.Text;
+using System.Windows.Data;
 using System.Windows.Input;
 
 namespace MouseJoypad.Helpers
@@ -23,6 +25,23 @@ namespace MouseJoypad.Helpers
             allName = allName.TrimEnd('$').Replace("$", " + ");
 
             return allName;
+        }
+    }
+
+    public class KeyListToStringCoverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            if (value is KeyCode key)
+                return key.ToNameString();
+            if (value is IEnumerable<KeyCode> keys)
+                return keys.ToAllNameString();
+            return "";
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
         }
     }
 }
