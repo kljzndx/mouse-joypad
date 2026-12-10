@@ -3,6 +3,7 @@
 using Microsoft.Extensions.DependencyInjection;
 
 using MouseJoypad.Models;
+using MouseJoypad.Views;
 
 using SharpHook;
 
