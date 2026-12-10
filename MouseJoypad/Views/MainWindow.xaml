@@ -5,6 +5,7 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:uc="clr-namespace:MouseJoypad.Views.UserControls"
         xmlns:model="clr-namespace:MouseJoypad.Models"
+        xmlns:hp="clr-namespace:MouseJoypad.Helpers"
         mc:Ignorable="d"
         d:DataContext="{d:DesignInstance Type=model:GlobalSettings}"
         
@@ -14,11 +15,21 @@
         Topmost="True"
         Loaded="Window_Loaded">
 
+    <Window.Resources>
+        <hp:MouseKeyToStringCoverter x:Key="MouseKeyCvt"/>
+    </Window.Resources>
+
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
         <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentKeyboardId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
         <Border Grid.Row="1" Padding="8,0" Margin="0,10">
             <StackPanel Orientation="Horizontal">
-                <CheckBox x:Name="Option_HoverMode" Content="浮动摇杆（侧键-下）" FontSize="13" IsChecked="{Binding EnableFloatDpad}" Checked="Option_HoverMode_Checked" Unchecked="Option_HoverMode_Unchecked"/>
+                <CheckBox x:Name="Option_HoverMode" IsChecked="{Binding EnableFloatDpad}" Checked="Option_HoverMode_Checked" Unchecked="Option_HoverMode_Unchecked">
+                    <TextBlock FontSize="13">
+                        <Run Text="浮动摇杆 （"/>
+                        <Run Text="{Binding FloatDpadWakeKey, Converter={StaticResource MouseKeyCvt}}"/>
+                        <Run Text="）"/>
+                    </TextBlock>
+                </CheckBox>
             </StackPanel>
         </Border>
     </Grid>
