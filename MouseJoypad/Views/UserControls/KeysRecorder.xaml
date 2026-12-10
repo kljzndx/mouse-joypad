@@ -3,6 +3,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:MouseJoypad.Views.UserControls"
              xmlns:model="clr-namespace:MouseJoypad.Models"
              xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              mc:Ignorable="d" 
@@ -19,7 +20,7 @@
     
     <Grid ColumnDefinitions="* Auto">
         <Border x:Name="Box_Text" Background="{StaticResource UnRecBrush}" MinWidth="50">
-            <TextBlock TextAlignment="Center" VerticalAlignment="Center" d:Text="W + D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
+            <TextBlock TextAlignment="Center" VerticalAlignment="Center" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeysRecorder}}, Path=FontSize}" d:Text="W + D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
             <StackPanel.Resources>
@@ -28,10 +29,10 @@
                     <Setter Property="Padding" Value="8" />
                 </Style>
             </StackPanel.Resources>
-            
-            <Button x:Name="Btn_Modify" Content="&#xE70F;" Click="Btn_Modify_Click"/>
-            <Button x:Name="Btn_Add" Content="&#xE710;" Click="Btn_Add_Click"/>
-            <Button x:Name="Btn_Remove" Content="&#xE738;" Click="Btn_Remove_Click"/>
+
+            <Button x:Name="Btn_Modify" Content="&#xE70F;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeysRecorder}}, Path=FontSize}" Click="Btn_Modify_Click"/>
+            <Button x:Name="Btn_Add" Content="&#xE710;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeysRecorder}}, Path=FontSize}" Click="Btn_Add_Click"/>
+            <Button x:Name="Btn_Remove" Content="&#xE738;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeysRecorder}}, Path=FontSize}" Click="Btn_Remove_Click"/>
         </StackPanel>
 
         <Border x:Name="DisableCover" Background="Red" Visibility="Collapsed" MouseLeftButtonUp="DisableCover_MouseLeftButtonUp" TouchUp="DisableCover_TouchUp"/>
