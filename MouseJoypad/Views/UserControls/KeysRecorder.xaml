@@ -8,26 +8,32 @@
              mc:Ignorable="d" 
              
              d:DataContext="{d:DesignInstance Type=model:KeyInfo}"
-             d:DesignHeight="450" d:DesignWidth="800">
+             d:DesignHeight="450" d:DesignWidth="800"
+             DataContextChanged="UserControl_DataContextChanged">
 
     <UserControl.Resources>
         <hp:KeyListToStringCoverter x:Key="cvt"/>
+        <SolidColorBrush x:Key="RecBrush" Color="#FF00FF00"/>
+        <SolidColorBrush x:Key="UnRecBrush" Color="White"/>
     </UserControl.Resources>
     
-    <Grid ColumnDefinitions="* Auto" d:Background="White">
-        <Border>
+    <Grid ColumnDefinitions="* Auto">
+        <Border x:Name="Box_Text" Background="{StaticResource UnRecBrush}" MinWidth="50">
             <TextBlock TextAlignment="Center" VerticalAlignment="Center" d:Text="W + D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
             <StackPanel.Resources>
                 <Style TargetType="Button">
                     <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                    <Setter Property="Padding" Value="8" />
                 </Style>
             </StackPanel.Resources>
             
-            <Button x:Name="Btn_Modify" Content="&#xE70F;"/>
-            <Button x:Name="Btn_Add" Content="&#xE710;"/>
-            <Button x:Name="Btn_Remove" Content="&#xE738;"/>
+            <Button x:Name="Btn_Modify" Content="&#xE70F;" Click="Btn_Modify_Click"/>
+            <Button x:Name="Btn_Add" Content="&#xE710;" Click="Btn_Add_Click"/>
+            <Button x:Name="Btn_Remove" Content="&#xE738;" Click="Btn_Remove_Click"/>
         </StackPanel>
+
+        <Border x:Name="DisableCover" Background="Red" Visibility="Collapsed" MouseLeftButtonUp="DisableCover_MouseLeftButtonUp" TouchUp="DisableCover_TouchUp"/>
     </Grid>
 </UserControl>
