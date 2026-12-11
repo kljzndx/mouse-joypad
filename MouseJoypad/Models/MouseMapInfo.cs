@@ -1,4 +1,6 @@
-﻿using SharpHook.Data;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+
+using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
@@ -6,16 +8,23 @@ using System.Text;
 
 namespace MouseJoypad.Models
 {
-    public class MouseMapInfo
+    public partial class MouseMapInfo : ObservableObject
     {
-        public string Name { get; set; } = "";
+        [ObservableProperty]
+        public partial string Name { get; set; } = "";
 
-        public MouseButton? ReleaseStickKey { get; set; }
+        [ObservableProperty]
+        public partial MouseButton? ReleaseStickKey { get; set; }
 
-        public KeyInfo? LeftButtonMap { get; set; }
-        public KeyInfo? RightButtonMap { get; set; }
-        public KeyInfo? MiddleButtonMap { get; set; }
-        public KeyInfo? SideDownButtonMap { get; set; }
-        public KeyInfo? SideUpButtonMap { get; set; }
+        [ObservableProperty]
+        public partial KeyInfo? LeftButtonMap { get; set; }
+        [ObservableProperty]
+        public partial KeyInfo? RightButtonMap { get; set; }
+        [ObservableProperty]
+        public partial KeyInfo? MiddleButtonMap { get; set; }
+        [ObservableProperty]
+        public partial KeyInfo? SideDownButtonMap { get; set; }
+        [ObservableProperty]
+        public partial KeyInfo? SideUpButtonMap { get; set; }
     }
 }

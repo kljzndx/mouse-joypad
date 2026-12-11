@@ -1,9 +1,12 @@
-﻿using MouseJoypad.Helpers;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+
+using MouseJoypad.Helpers;
 
 using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 
 namespace MouseJoypad.Models
@@ -15,7 +18,7 @@ namespace MouseJoypad.Models
         Dpad
     }
 
-    public class KeyInfo
+    public partial class KeyInfo : ObservableObject
     {
         public static KeyInfo CreateEmpty() => new(KeyType.Empty, "", []);
         public static KeyInfo CreateSingle(KeyCode key) => new(KeyType.Single, key.ToNameString(), [key]);
@@ -23,7 +26,7 @@ namespace MouseJoypad.Models
         public static KeyInfo CreateSingle(List<KeyCode> keys, string name) => new(KeyType.Single, name, keys);
         public static KeyInfo CreateDpad() => new(KeyType.Dpad, "", [KeyCode.VcW, KeyCode.VcS, KeyCode.VcA, KeyCode.VcD]);
 
-        public KeyInfo(KeyType type, string name, List<KeyCode> keys)
+        public KeyInfo(KeyType type, string name, IList<KeyCode> keys)
         {
             switch (type)
             {
@@ -45,11 +48,14 @@ namespace MouseJoypad.Models
 
             Type = type;
             Name = name;
-            Keys = keys;
+            Keys = new(keys);
         }
 
-        public KeyType Type { get; }
-        public string Name { get; set; }
-        public List<KeyCode> Keys { get; set; }
+        [ObservableProperty]
+        public partial KeyType Type { get; private set; }
+        [ObservableProperty]
+        public partial string Name { get; set; }
+        [ObservableProperty]
+        public partial ObservableCollection<KeyCode> Keys { get; set; }
     }
 }

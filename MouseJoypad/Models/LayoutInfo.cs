@@ -1,5 +1,8 @@
-﻿using System;
+﻿using CommunityToolkit.Mvvm.ComponentModel;
+
+using System;
 using System.Collections.Generic;
+using System.Collections.ObjectModel;
 using System.Text;
 using System.Windows.Input;
 
@@ -12,12 +15,12 @@ namespace MouseJoypad.Models
         Dpad
     }
 
-    public class KeysContainer
+    public partial class KeysContainer : ObservableObject
     {
         public static KeysContainer CreateEmpty() => new(ContainerType.Empty, [KeyInfo.CreateEmpty()]);
         public static KeysContainer CreateDpad() => new(ContainerType.Dpad, [KeyInfo.CreateDpad()]);
 
-        public KeysContainer(ContainerType type, List<KeyInfo> items)
+        public KeysContainer(ContainerType type, IList<KeyInfo> items)
         {
             switch (type)
             {
@@ -40,22 +43,26 @@ namespace MouseJoypad.Models
             }
 
             Type = type;
-            Items = items;
+            Items = new(items);
         }
 
-        public ContainerType Type { get; }
-        public List<KeyInfo> Items { get; set; }
+        [ObservableProperty]
+        public partial ContainerType Type { get; private set; }
+        [ObservableProperty]
+        public partial ObservableCollection<KeyInfo> Items { get; set; }
     }
 
-    public class LayoutInfo
+    public partial class LayoutInfo : ObservableObject
     {
-        public LayoutInfo(string name, List<KeysContainer> items)
+        public LayoutInfo(string name, IList<KeysContainer> items)
         {
             Name = name;
-            Items = items;
+            Items = new(items);
         }
 
-        public string Name { get; set; }
-        public List<KeysContainer> Items { get; set; }
+        [ObservableProperty]
+        public partial string Name { get; set; }
+        [ObservableProperty]
+        public partial ObservableCollection<KeysContainer> Items { get; set; }
     }
 }
