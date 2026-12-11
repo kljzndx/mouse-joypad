@@ -167,6 +167,7 @@ namespace MouseJoypad.Views
                     {
                         HideDpad();
                         _canBeHide = false;
+                        _settings.Save();
                     }
                 });
             }
