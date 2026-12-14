@@ -1,0 +1,16 @@
+﻿<Window x:Class="MouseJoypad.Views.ConfigWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:model="clr-namespace:MouseJoypad.Models"
+        xmlns:page="clr-namespace:MouseJoypad.Views.Pages"
+        mc:Ignorable="d"
+        Title="ConfigWindow" Height="450" Width="800"
+        
+        d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
+    
+    <Grid>
+        <page:LayoutSettingsPage DataContext="{Binding}"/>
+    </Grid>
+</Window>
