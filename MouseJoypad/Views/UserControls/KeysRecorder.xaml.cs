@@ -23,7 +23,7 @@ namespace MouseJoypad.Views.UserControls
     /// <summary>
     /// KeysRecorder.xaml 的交互逻辑
     /// </summary>
-    public partial class KeysRecorder : UserControl
+    public partial class KeyListRecorder : UserControl
     {
         private enum OperationType
         {
@@ -34,7 +34,7 @@ namespace MouseJoypad.Views.UserControls
         private OperationType _operation;
         private KeyInfo? _info;
 
-        public KeysRecorder()
+        public KeyListRecorder()
         {
             InitializeComponent();
         }
