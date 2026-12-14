@@ -39,6 +39,8 @@ namespace MouseJoypad.Views.UserControls
             InitializeComponent();
         }
 
+        public event EventHandler? KeyListChanged;
+
         private void StartRec()
         {
             var hook = Ioc.Default.GetRequiredService<SimpleGlobalHook>();
@@ -78,12 +80,16 @@ namespace MouseJoypad.Views.UserControls
                 default:
                     throw new NotImplementedException("未知的【键位录制】操作类型");
             }
+
+            KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void RemoveLast()
         {
             if (_info != null && _info.Keys.Count > 0)
                 _info.Keys.Remove(_info.Keys.Last());
+
+            KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
