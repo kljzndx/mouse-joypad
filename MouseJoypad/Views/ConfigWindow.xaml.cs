@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MouseJoypad.Models;
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -17,8 +19,9 @@ namespace MouseJoypad.Views
     /// </summary>
     public partial class ConfigWindow : Window
     {
-        public ConfigWindow()
+        public ConfigWindow(GlobalSettings settings)
         {
+            DataContext = settings;
             InitializeComponent();
         }
     }
