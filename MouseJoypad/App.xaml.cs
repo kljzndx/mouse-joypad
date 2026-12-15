@@ -34,7 +34,7 @@ namespace MouseJoypad
 
             _mainWindow = new(st);
             _mainWindow.Show();
-            _mainWindow.Closed += (s, e) => Shutdown();
+            _mainWindow.Closed += (s, e) => { hook.Stop(); this.Shutdown(); };
             this.MainWindow = _mainWindow;
         }
     }
