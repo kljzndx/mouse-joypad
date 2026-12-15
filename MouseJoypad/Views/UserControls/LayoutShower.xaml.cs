@@ -82,7 +82,6 @@ namespace MouseJoypad.Views.UserControls
 
                 switch (item.Type)
                 {
-                    case ContainerType.Empty:
                     case ContainerType.List:
                         sz.Width += keyWidth;
                         sz.Height = Math.Max(sz.Height, keyHeight * item.Items.Count);
