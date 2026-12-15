@@ -5,10 +5,15 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
              xmlns:model="clr-namespace:MouseJoypad.Models"
              xmlns:uc="clr-namespace:MouseJoypad.Views.UserControls"
+             xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              mc:Ignorable="d" 
              d:DesignHeight="450" d:DesignWidth="800"
         
              d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
+
+    <UserControl.Resources>
+        <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
+    </UserControl.Resources>
     
     <Grid RowDefinitions="Auto Auto">
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
@@ -19,6 +24,18 @@
             <ListBox x:Name="Lb_Layouts" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name"/>
             <ListBox x:Name="Lb_Columns" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}" DisplayMemberPath="StrType"/>
             <ListBox x:Name="Lb_Keys" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}" DisplayMemberPath="Name"/>
+            <StackPanel Orientation="Vertical">
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
+                    <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
+                </StackPanel>
+            </StackPanel>
         </StackPanel>
     </Grid>
 </UserControl>

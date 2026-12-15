@@ -1,0 +1,31 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Diagnostics;
+using System.Globalization;
+using System.Text;
+using System.Windows.Data;
+
+namespace MouseJoypad.Helpers
+{
+    internal class EnumToBooleanConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            var result = false;
+            try
+            {
+                result = Enum.Equals(value, Enum.Parse(value.GetType(), parameter?.ToString() ?? ""));
+            }
+            catch (ArgumentException ex)
+            {
+                throw new Exception(value.GetType().FullName + ": " + ex.Message, ex);
+            }
+            return result;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+}
