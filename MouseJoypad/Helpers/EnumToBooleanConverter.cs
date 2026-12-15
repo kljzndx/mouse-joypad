@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
 using System.Text;
+using System.Windows;
 using System.Windows.Data;
 
 namespace MouseJoypad.Helpers
@@ -20,6 +21,9 @@ namespace MouseJoypad.Helpers
             {
                 throw new Exception(value.GetType().FullName + ": " + ex.Message, ex);
             }
+
+            if (targetType == typeof(Visibility))
+                return result ? Visibility.Visible : Visibility.Collapsed;
             return result;
         }
 
