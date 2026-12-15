@@ -30,6 +30,7 @@
                         <Run Text="）"/>
                     </TextBlock>
                 </CheckBox>
+                <Button x:Name="Btn_Config" Click="Btn_Config_Click">设置</Button>
             </StackPanel>
         </Border>
     </Grid>

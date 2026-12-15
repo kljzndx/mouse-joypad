@@ -60,5 +60,12 @@ namespace MouseJoypad.Views
             _mouseStickWindow?.Close();
             _mouseStickWindow = null;
         }
+
+        private void Btn_Config_Click(object sender, RoutedEventArgs e)
+        {
+            this.Topmost = false;
+            new ConfigWindow((GlobalSettings)DataContext).ShowDialog();
+            this.Topmost = true;
+        }
     }
 }
