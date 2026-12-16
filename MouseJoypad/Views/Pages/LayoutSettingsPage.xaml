@@ -13,6 +13,7 @@
 
     <UserControl.Resources>
         <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
+        <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
     </UserControl.Resources>
     
     <Grid RowDefinitions="Auto Auto">
@@ -20,10 +21,65 @@
             <uc:LayoutShower x:Name="Shower" />
         </ScrollViewer>
 
-        <StackPanel Height="300" Orientation="Horizontal">
-            <ListBox x:Name="Lb_Layouts" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name"/>
-            <ListBox x:Name="Lb_Columns" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}" DisplayMemberPath="StrType"/>
-            <ListBox x:Name="Lb_Keys" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}" DisplayMemberPath="Name"/>
+        <StackPanel Height="500" Orientation="Horizontal">
+            <StackPanel Width="200">
+                <Grid Height="200" RowDefinitions="Auto *">
+                    <Grid ColumnDefinitions="* Auto">
+                        <Label Target="Lb_Layouts">布局配置</Label>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="Btn_AddLayout">+</Button>
+                            <Button x:Name="Btn_RemoveLayout">-</Button>
+                        </StackPanel>
+                    </Grid>
+                    <ListBox x:Name="Lb_Layouts" Grid.Row="1" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name"/>
+                </Grid>
+                <Grid Height="200" RowDefinitions="Auto *">
+                    <Grid ColumnDefinitions="* Auto">
+                        <Label Target="Lb_Columns">列配置</Label>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="Btn_AddColumn">+</Button>
+                            <Button x:Name="Btn_RemoveColumn">-</Button>
+                        </StackPanel>
+                    </Grid>
+                    <ListBox x:Name="Lb_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="* Auto">
+                                    <TextBlock Text="{Binding Path=ItemsStr}"/>
+                                    <TextBlock Grid.Column="1">
+                                        <Run>(</Run>
+                                        <Run Text="{Binding Path=Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToString}}"/>
+                                        <Run>)</Run>
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+                <Grid Height="200" RowDefinitions="Auto *">
+                    <Grid ColumnDefinitions="* Auto">
+                        <Label Target="Lb_Keys">键位配置</Label>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="Btn_AddKeys">+</Button>
+                            <Button x:Name="Btn_RemoveKeys">-</Button>
+                        </StackPanel>
+                    </Grid>
+                    <ListBox x:Name="Lb_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}">
+                        <ListBox.ItemTemplate>
+                            <DataTemplate>
+                                <Grid ColumnDefinitions="* Auto">
+                                    <TextBlock Text="{Binding Path=Name}"/>
+                                    <TextBlock Grid.Column="1">
+                                        <Run>(</Run>
+                                        <Run Text="{Binding Path=Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToString}}"/>
+                                        <Run>)</Run>
+                                    </TextBlock>
+                                </Grid>
+                            </DataTemplate>
+                        </ListBox.ItemTemplate>
+                    </ListBox>
+                </Grid>
+            </StackPanel>
             <StackPanel Orientation="Vertical">
                 <StackPanel Orientation="Horizontal">
                     <RadioButton IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>

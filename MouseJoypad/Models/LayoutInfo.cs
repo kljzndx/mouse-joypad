@@ -1,5 +1,7 @@
 ﻿using CommunityToolkit.Mvvm.ComponentModel;
 
+using MouseJoypad.Helpers;
+
 using Newtonsoft.Json;
 
 using System;
@@ -44,25 +46,38 @@ namespace MouseJoypad.Models
         }
 
         [ObservableProperty]
-        [NotifyPropertyChangedFor(nameof(StrType))]
         public partial ContainerType Type { get; private set; }
         [ObservableProperty]
+        [NotifyPropertyChangedFor(nameof(ItemsStr))]
         public partial ObservableCollection<KeyInfo> Items { get; set; }
 
         [JsonIgnore]
-        public string StrType
+        public string ItemsStr
         {
             get
             {
-                switch (Type)
+                string rs = "";
+                string add = " + ";
+
+                foreach (var item in Items)
                 {
-                    case ContainerType.List:
-                        return "单键列表";
-                    case ContainerType.Dpad:
-                        return "方向键";
-                    default:
-                        throw new NotImplementedException("未知的 ContainerType 类型");
+                    switch (item.Type)
+                    {
+                        case KeyType.Empty:
+                            rs += add + "空";
+                            break;
+                        case KeyType.Single:
+                            rs += add + item.Name;
+                            break;
+                        case KeyType.Dpad:
+                            rs += add + item.Keys.ToAllNameString();
+                            break;
+                        default:
+                            throw new NotImplementedException("未知的KeyInfo类型");
+                    }
                 }
+
+                return rs;
             }
         }
     }
