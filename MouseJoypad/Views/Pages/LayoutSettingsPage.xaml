@@ -31,7 +31,7 @@
                 </StackPanel.Resources>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
-                        <Label Target="Lb_Layouts">布局配置</Label>
+                        <TextBlock Text="布局配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button x:Name="Btn_AddLayout">+</Button>
                             <Button x:Name="Btn_RemoveLayout">-</Button>
@@ -41,7 +41,7 @@
                 </Grid>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
-                        <Label Target="Lb_Columns">列配置</Label>
+                        <TextBlock Text="列配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button x:Name="Btn_AddColumn">+</Button>
                             <Button x:Name="Btn_RemoveColumn">-</Button>
@@ -64,7 +64,7 @@
                 </Grid>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
-                        <Label Target="Lb_Keys">键位配置</Label>
+                        <TextBlock Text="键位配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
                             <Button x:Name="Btn_AddKeys">+</Button>
                             <Button x:Name="Btn_RemoveKeys">-</Button>
@@ -92,13 +92,13 @@
                     <TextBox x:Name="Tb_LayoutName" Text="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Name}"/>
                 </StackPanel>
                 <StackPanel Orientation="Horizontal">
-                    <TextBlock>列类型： </TextBlock>
+                    <TextBlock Text="列类型： "/>
                     <RadioButton x:Name="Rbtn_ContainerList" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
                     <RadioButton x:Name="Rbtn_ContainerDpad" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
                 </StackPanel>
                 <StackPanel Visibility="{Binding ElementName=Rbtn_ContainerList, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                     <StackPanel Orientation="Horizontal">
-                        <TextBlock>按键类型：</TextBlock>
+                        <TextBlock Text="按键类型： "/>
                         <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
                         <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
                     </StackPanel>
