@@ -23,6 +23,11 @@
 
         <StackPanel Height="500" Orientation="Horizontal">
             <StackPanel Width="200">
+                <StackPanel.Resources>
+                    <Style x:Key="Style_FullWidthContainer" TargetType="ListBoxItem">
+                        <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
+                    </Style>
+                </StackPanel.Resources>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
                         <Label Target="Lb_Layouts">布局配置</Label>
@@ -31,7 +36,7 @@
                             <Button x:Name="Btn_RemoveLayout">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Layouts" Grid.Row="1" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name"/>
+                    <ListBox x:Name="Lb_Layouts" Grid.Row="1" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
                 </Grid>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
@@ -41,7 +46,7 @@
                             <Button x:Name="Btn_RemoveColumn">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}">
+                    <ListBox x:Name="Lb_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="* Auto">
@@ -64,7 +69,7 @@
                             <Button x:Name="Btn_RemoveKeys">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}">
+                    <ListBox x:Name="Lb_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="* Auto">
