@@ -87,6 +87,7 @@
             </StackPanel>
             <StackPanel Orientation="Vertical">
                 <StackPanel Orientation="Horizontal">
+                    <TextBlock>列类型： </TextBlock>
                     <RadioButton x:Name="Rbtn_ContainerList" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
                     <RadioButton x:Name="Rbtn_ContainerDpad" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
                 </StackPanel>
