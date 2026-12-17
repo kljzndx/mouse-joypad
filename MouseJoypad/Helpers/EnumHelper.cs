@@ -15,7 +15,8 @@ namespace MouseJoypad.Helpers
             var result = false;
             try
             {
-                result = Enum.Equals(value, Enum.Parse(value.GetType(), parameter?.ToString() ?? ""));
+                if (value != null)
+                    result = Enum.Equals(value, Enum.Parse(value.GetType(), parameter?.ToString() ?? ""));
             }
             catch (ArgumentException ex)
             {
