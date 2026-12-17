@@ -99,10 +99,10 @@
                 <StackPanel Visibility="{Binding ElementName=Rbtn_ContainerList, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                     <StackPanel Orientation="Horizontal">
                         <TextBlock Text="按键类型： "/>
-                        <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
-                        <RadioButton IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
+                        <RadioButton x:Name="Rbtn_KeyEmpty" IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
+                        <RadioButton x:Name="Rbtn_KeySingle" IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
                     </StackPanel>
-                    <StackPanel Orientation="Horizontal">
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Rbtn_KeySingle, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="键位显示名称： "/>
                             <TextBox x:Name="Tb_KeyName" Text="{Binding ElementName=Lb_Keys, Path=SelectedItem.Name}"/>
