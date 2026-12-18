@@ -28,14 +28,21 @@ namespace MouseJoypad.Helpers
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
             var result = false;
-            try
+            if (value != null && parameter is string args)
             {
-                if (value != null)
-                    result = Enum.Equals(value, Enum.Parse(value.GetType(), parameter?.ToString() ?? ""));
-            }
-            catch (ArgumentException ex)
-            {
-                throw new Exception(value.GetType().FullName + ": " + ex.Message, ex);
+                foreach (var arg in args.Split('_'))
+                {
+                    try
+                    {
+                        result = Enum.Equals(value, Enum.Parse(value.GetType(), arg));
+                        if (result)
+                            break;
+                    }
+                    catch (ArgumentException ex)
+                    {
+                        throw new Exception(value.GetType().FullName + ": " + ex.Message, ex);
+                    }
+                }
             }
 
             if (targetType == typeof(Visibility))
