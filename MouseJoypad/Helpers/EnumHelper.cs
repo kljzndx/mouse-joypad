@@ -15,6 +15,8 @@ namespace MouseJoypad.Helpers
         {
             if (value is bool bv)
                 return bv ? Visibility.Visible : Visibility.Collapsed;
+            if (value is not null)
+                return Visibility.Visible;
             return Visibility.Collapsed;
         }
 
