@@ -57,27 +57,27 @@ namespace MouseJoypad.Models
             get
             {
                 string rs = "";
-                string add = " + ";
+                string add = "$";
 
                 foreach (var item in Items)
                 {
                     switch (item.Type)
                     {
                         case KeyType.Empty:
-                            rs += add + "空";
+                            rs += "#" + add;
                             break;
                         case KeyType.Single:
-                            rs += add + item.Name;
+                            rs += item.Name + add;
                             break;
                         case KeyType.Dpad:
-                            rs += add + item.Keys.ToAllNameString();
+                            rs += item.Keys.ToAllNameString() + add;
                             break;
                         default:
                             throw new NotImplementedException("未知的KeyInfo类型");
                     }
                 }
 
-                return rs;
+                return rs.TrimEnd('$').Replace("$", " + ");
             }
         }
     }
