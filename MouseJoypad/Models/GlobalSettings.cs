@@ -37,27 +37,29 @@ namespace MouseJoypad.Models
             }
             if (cfg == null)
             {
-                cfg = new();
+                cfg = Init();
                 cfg.Save();
             }
             return cfg;
         }
 
-        public GlobalSettings()
+        private static GlobalSettings Init()
         {
-            KeyPressTick = 30;
-            KeyLongPressDelay = 500;
+            var st = new GlobalSettings();
 
-            KeyUiWidth = 30;
-            KeyUiHeight = 30;
-            KeyUiFontSize = 13;
+            st.KeyPressTick = 30;
+            st.KeyLongPressDelay = 500;
 
-            EnableFloatDpad = true;
-            FloatDpadWakeKey = MouseButton.Button3;
-            FloatDpadLayout = KeyInfo.CreateDpad();
+            st.KeyUiWidth = 30;
+            st.KeyUiHeight = 30;
+            st.KeyUiFontSize = 13;
 
-            CurrentMouseMapId = 0;
-            MouseMapLayouts = new([new() { Name = "Default", ReleaseStickKey = MouseButton.Button5, LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
+            st.EnableFloatDpad = true;
+            st.FloatDpadWakeKey = MouseButton.Button3;
+            st.FloatDpadLayout = KeyInfo.CreateDpad();
+
+            st.CurrentMouseMapId = 0;
+            st.MouseMapLayouts = new([new() { Name = "Default", ReleaseStickKey = MouseButton.Button5, LeftButtonMap = KeyInfo.CreateSingle(KeyCode.VcJ), RightButtonMap = KeyInfo.CreateSingle(KeyCode.VcK), SideDownButtonMap = KeyInfo.CreateSingle(KeyCode.VcEscape) }]);
 
             LayoutInfo lInfo = new("Default",
             [
@@ -67,8 +69,10 @@ namespace MouseJoypad.Models
                 new(ContainerType.List, [KeyInfo.CreateSingle(KeyCode.VcO), KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcJ)]),
                 new(ContainerType.List, [KeyInfo.CreateEmpty(), KeyInfo.CreateSingle(KeyCode.VcK), KeyInfo.CreateEmpty()]),
             ]);
-            CurrentKeyboardId = 0;
-            KeyboardLayouts = new([lInfo]);
+            st.CurrentKeyboardId = 0;
+            st.KeyboardLayouts = new([lInfo]);
+
+            return st;
         }
 
         [ObservableProperty]
@@ -104,8 +108,10 @@ namespace MouseJoypad.Models
             set => SetProperty(ref _currentMouseMapId, value);
         }
 
-        public ObservableCollection<MouseMapInfo> MouseMapLayouts { get; set; }
-        public ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; }
+        [ObservableProperty]
+        public partial ObservableCollection<MouseMapInfo> MouseMapLayouts { get; set; } = new();
+        [ObservableProperty]
+        public partial ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; } = new();
 
         private int GetId<T>(int val, ObservableCollection<T> list)
         {
