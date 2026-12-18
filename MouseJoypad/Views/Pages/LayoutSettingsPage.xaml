@@ -92,8 +92,8 @@
                     <TextBlock Text="当前布局名称： "/>
                     <TextBox x:Name="Tb_LayoutName" Text="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Name}"/>
                 </StackPanel>
-                
-                <StackPanel Orientation="Horizontal">
+
+                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty_Single, FallbackValue={x:Static Visibility.Collapsed}}">
                     <TextBlock Text="列类型： "/>
                     <RadioButton x:Name="Rbtn_ContainerList" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
                     <RadioButton x:Name="Rbtn_ContainerDpad" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
