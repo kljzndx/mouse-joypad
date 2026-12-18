@@ -99,17 +99,12 @@ namespace MouseJoypad.Views.UserControls
             return sz;
         }
 
-        private void AutoBuild()
-        {
-            if (this.DataContext is not int id)
-                return;
-
-            BuildLayout(_settings.KeyboardLayouts[id]);
-        }
-
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
         {
-            AutoBuild();
+            if (e.NewValue is int id)
+                BuildLayout(_settings.KeyboardLayouts[id]);
+            if (e.NewValue is LayoutInfo ly)
+                BuildLayout(ly);
         }
     }
 }

@@ -19,10 +19,10 @@
     
     <Grid RowDefinitions="Auto Auto">
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-            <uc:LayoutShower x:Name="Shower" />
+            <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=Lb_Layouts, Path=SelectedItem, Mode=OneWay}"/>
         </ScrollViewer>
 
-        <StackPanel Height="500" Orientation="Horizontal">
+        <StackPanel Grid.Row="1" Height="500" Orientation="Horizontal">
             <StackPanel Width="200">
                 <StackPanel.Resources>
                     <Style x:Key="Style_FullWidthContainer" TargetType="ListBoxItem">
