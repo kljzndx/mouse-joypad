@@ -15,8 +15,17 @@
         <hp:BooleanToVisibilityConverter x:Key="Cvt_BoolToVisible"/>
         <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
         <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
+
+        <Style TargetType="TextBlock">
+            <Setter Property="VerticalAlignment" Value="Center"/>
+            <Setter Property="Margin" Value="4,0"/>
+        </Style>
         <Style TargetType="TextBox">
             <Setter Property="Width" Value="70"/>
+            <Setter Property="VerticalAlignment" Value="Center"/>
+        </Style>
+        <Style TargetType="RadioButton">
+            <Setter Property="Margin" Value="4,0"/>
         </Style>
     </UserControl.Resources>
     
