@@ -19,7 +19,10 @@
     
     <Grid RowDefinitions="Auto Auto">
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-            <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay}"/>
+            <Grid>
+                <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay}"/>
+                <Border Background="Transparent"/>
+            </Grid>
         </ScrollViewer>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal">
