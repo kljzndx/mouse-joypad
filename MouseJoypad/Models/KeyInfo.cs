@@ -57,5 +57,24 @@ namespace MouseJoypad.Models
         public partial string Name { get; set; }
         [ObservableProperty]
         public partial ObservableCollection<KeyCode> Keys { get; set; }
+
+        public void ChangeType(KeyType type)
+        {
+            Type = type;
+
+            switch (type)
+            {
+                case KeyType.Empty:
+                    Keys = new();
+                    break;
+                case KeyType.Single:
+                    Keys = new([KeyCode.VcA]);
+                    break;
+                case KeyType.Dpad:
+                    throw new Exception("不可将单个键位转换为 Dpad 类型");
+                default:
+                    throw new NotImplementedException("未知的 KeyUi 类型");
+            }
+        }
     }
 }

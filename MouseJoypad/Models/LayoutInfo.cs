@@ -82,6 +82,23 @@ namespace MouseJoypad.Models
         }
 
         public void Update_ItemsStr() => OnPropertyChanged(nameof(ItemsStr));
+
+        public void ChangeType(ContainerType type)
+        {
+            Type = type;
+
+            switch (type)
+            {
+                case ContainerType.List:
+                    Items = new([KeyInfo.CreateEmpty()]);
+                    break;
+                case ContainerType.Dpad:
+                    Items = new([KeyInfo.CreateDpad()]);
+                    break;
+                default:
+                    throw new NotImplementedException("未知的 Container 类型");
+            }
+        }
     }
 
     public partial class LayoutInfo : ObservableObject

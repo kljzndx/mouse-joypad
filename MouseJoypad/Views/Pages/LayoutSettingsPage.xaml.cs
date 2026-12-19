@@ -29,5 +29,25 @@ namespace MouseJoypad.Views.Pages
         {
             ((KeysContainer)List_Columns.SelectedItem).Update_ItemsStr();
         }
+
+        private void Check_ContainerList_Click(object sender, RoutedEventArgs e)
+        {
+            ((KeysContainer)List_Columns.SelectedItem).ChangeType(ContainerType.List);
+        }
+
+        private void Check_ContainerDpad_Click(object sender, RoutedEventArgs e)
+        {
+            ((KeysContainer)List_Columns.SelectedItem).ChangeType(ContainerType.Dpad);
+        }
+
+        private void Check_KeyEmpty_Click(object sender, RoutedEventArgs e)
+        {
+            ((KeyInfo)List_Keys.SelectedItem).ChangeType(KeyType.Empty);
+        }
+
+        private void Check_KeySingle_Click(object sender, RoutedEventArgs e)
+        {
+            ((KeyInfo)List_Keys.SelectedItem).ChangeType(KeyType.Single);
+        }
     }
 }
