@@ -43,7 +43,7 @@
                             <Button x:Name="Btn_RemoveLayout">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="List_Layouts" Grid.Row="1" SelectedIndex="{Binding CurrentKeyboardId, Mode=OneWay}" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
+                    <ListBox x:Name="List_Layouts" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
                 </Grid>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
