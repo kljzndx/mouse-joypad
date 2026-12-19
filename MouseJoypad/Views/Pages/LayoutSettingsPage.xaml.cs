@@ -1,4 +1,6 @@
-﻿using System;
+﻿using MouseJoypad.Models;
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -21,6 +23,11 @@ namespace MouseJoypad.Views.Pages
         public LayoutSettingsPage()
         {
             InitializeComponent();
+        }
+
+        private void Input_KeyName_TextChanged(object sender, TextChangedEventArgs e)
+        {
+            ((KeysContainer)List_Columns.SelectedItem).Update_ItemsStr();
         }
     }
 }

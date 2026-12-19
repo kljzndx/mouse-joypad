@@ -80,6 +80,8 @@ namespace MouseJoypad.Models
                 return rs.TrimEnd('$').Replace("$", " + ");
             }
         }
+
+        public void Update_ItemsStr() => OnPropertyChanged(nameof(ItemsStr));
     }
 
     public partial class LayoutInfo : ObservableObject

@@ -115,7 +115,7 @@
                     <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Check_KeySingle, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="键位显示名称： "/>
-                            <TextBox x:Name="Input_KeyName" Text="{Binding ElementName=List_Keys, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="Input_KeyName" Text="{Binding ElementName=List_Keys, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}" TextChanged="Input_KeyName_TextChanged"/>
                         </StackPanel>
                         
                         <StackPanel Orientation="Horizontal">
