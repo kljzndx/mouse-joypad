@@ -90,7 +90,7 @@
             <StackPanel Orientation="Vertical">
                 <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
                     <TextBlock Text="当前布局名称： "/>
-                    <TextBox x:Name="Tb_LayoutName" Text="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Name}"/>
+                    <TextBox x:Name="Tb_LayoutName" Text="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
 
                 <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Columns, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
@@ -109,7 +109,7 @@
                     <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Rbtn_KeySingle, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="键位显示名称： "/>
-                            <TextBox x:Name="Tb_KeyName" Text="{Binding ElementName=Lb_Keys, Path=SelectedItem.Name}"/>
+                            <TextBox x:Name="Tb_KeyName" Text="{Binding ElementName=Lb_Keys, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
                         
                         <StackPanel Orientation="Horizontal">
