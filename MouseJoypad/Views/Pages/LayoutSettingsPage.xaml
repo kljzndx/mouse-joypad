@@ -19,7 +19,7 @@
     
     <Grid RowDefinitions="Auto Auto">
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
-            <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=Lb_Layouts, Path=SelectedItem, Mode=OneWay}"/>
+            <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay}"/>
         </ScrollViewer>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal">
@@ -37,7 +37,7 @@
                             <Button x:Name="Btn_RemoveLayout">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Layouts" Grid.Row="1" SelectedIndex="{Binding CurrentKeyboardId, Mode=OneWay}" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
+                    <ListBox x:Name="List_Layouts" Grid.Row="1" SelectedIndex="{Binding CurrentKeyboardId, Mode=OneWay}" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
                 </Grid>
                 <Grid Height="200" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
@@ -47,7 +47,7 @@
                             <Button x:Name="Btn_RemoveColumn">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
+                    <ListBox x:Name="List_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=List_Layouts, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="* Auto">
@@ -70,7 +70,7 @@
                             <Button x:Name="Btn_RemoveKeys">-</Button>
                         </StackPanel>
                     </Grid>
-                    <ListBox x:Name="Lb_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=Lb_Columns, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
+                    <ListBox x:Name="List_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=List_Columns, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="* Auto">
@@ -88,33 +88,33 @@
             </StackPanel>
             
             <StackPanel Orientation="Vertical">
-                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
                     <TextBlock Text="当前布局名称： "/>
-                    <TextBox x:Name="Tb_LayoutName" Text="{Binding ElementName=Lb_Layouts, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                    <TextBox x:Name="Input_LayoutName" Text="{Binding ElementName=List_Layouts, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
                 </StackPanel>
 
-                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Columns, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+                <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=List_Columns, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
                     <TextBlock Text="列类型： "/>
-                    <RadioButton x:Name="Rbtn_ContainerList" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
-                    <RadioButton x:Name="Rbtn_ContainerDpad" IsChecked="{Binding ElementName=Lb_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
+                    <RadioButton x:Name="Check_ContainerList" IsChecked="{Binding ElementName=List_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=List}">按键列表</RadioButton>
+                    <RadioButton x:Name="Check_ContainerDpad" IsChecked="{Binding ElementName=List_Columns, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad}">方向键</RadioButton>
                 </StackPanel>
 
                 <StackPanel>
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty_Single, FallbackValue={x:Static Visibility.Collapsed}}">
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=List_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty_Single, FallbackValue={x:Static Visibility.Collapsed}}">
                         <TextBlock Text="按键类型： "/>
-                        <RadioButton x:Name="Rbtn_KeyEmpty" IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
-                        <RadioButton x:Name="Rbtn_KeySingle" IsChecked="{Binding ElementName=Lb_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
+                        <RadioButton x:Name="Check_KeyEmpty" IsChecked="{Binding ElementName=List_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Empty}">空白</RadioButton>
+                        <RadioButton x:Name="Check_KeySingle" IsChecked="{Binding ElementName=List_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Single}">按键</RadioButton>
                     </StackPanel>
                     
-                    <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Rbtn_KeySingle, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
+                    <StackPanel Orientation="Horizontal" Visibility="{Binding ElementName=Check_KeySingle, Path=IsChecked, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}, FallbackValue={x:Static Visibility.Collapsed}}">
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="键位显示名称： "/>
-                            <TextBox x:Name="Tb_KeyName" Text="{Binding ElementName=Lb_Keys, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
+                            <TextBox x:Name="Input_KeyName" Text="{Binding ElementName=List_Keys, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
                         </StackPanel>
                         
                         <StackPanel Orientation="Horizontal">
                             <TextBlock Text="按键列表： "/>
-                            <uc:KeyListRecorder DataContext="{Binding ElementName=Lb_Keys, Path=SelectedItem}"/>
+                            <uc:KeyListRecorder DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}"/>
                         </StackPanel>
                     </StackPanel>
                 </StackPanel>
