@@ -15,6 +15,9 @@
         <hp:BooleanToVisibilityConverter x:Key="Cvt_BoolToVisible"/>
         <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
         <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
+        <Style TargetType="TextBox">
+            <Setter Property="Width" Value="70"/>
+        </Style>
     </UserControl.Resources>
     
     <Grid RowDefinitions="Auto Auto">
