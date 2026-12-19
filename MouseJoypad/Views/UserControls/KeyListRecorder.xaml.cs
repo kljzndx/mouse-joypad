@@ -86,7 +86,7 @@ namespace MouseJoypad.Views.UserControls
 
         private void RemoveLast()
         {
-            if (_info != null && _info.Keys.Count > 0)
+            if (_info != null && _info.Keys.Count > 1)
                 _info.Keys.Remove(_info.Keys.Last());
 
             KeyListChanged?.Invoke(this, EventArgs.Empty);
