@@ -134,7 +134,8 @@
                     </StackPanel>
                 </StackPanel>
             </StackPanel>
-            
+
+            <Button x:Name="Btn_Save" Content="保存并应用" Margin="0,8" Visibility="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}" Click="Btn_Save_Click"/>
         </StackPanel>
     </Grid>
 </UserControl>

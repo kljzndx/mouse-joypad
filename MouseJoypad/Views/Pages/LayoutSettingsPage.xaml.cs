@@ -91,5 +91,11 @@ namespace MouseJoypad.Views.Pages
         {
             ((KeyInfo)List_Keys.SelectedItem).ChangeType(KeyType.Single);
         }
+
+        private void Btn_Save_Click(object sender, RoutedEventArgs e)
+        {
+            Shower.BuildLayout((LayoutInfo)List_Layouts.SelectedItem);
+            ((GlobalSettings)DataContext).Save();
+        }
     }
 }
