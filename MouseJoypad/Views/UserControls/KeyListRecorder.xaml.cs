@@ -1,5 +1,6 @@
 ﻿using CommunityToolkit.Mvvm.DependencyInjection;
 
+using MouseJoypad.Helpers;
 using MouseJoypad.Models;
 
 using SharpHook;
@@ -81,13 +82,17 @@ namespace MouseJoypad.Views.UserControls
                     throw new NotImplementedException("未知的【键位录制】操作类型");
             }
 
+            _info.Name = _info.Keys.ToAllNameString(true);
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
         private void RemoveLast()
         {
-            if (_info != null && _info.Keys.Count > 1)
-                _info.Keys.Remove(_info.Keys.Last());
+            if (_info == null || _info.Keys.Count < 2)
+                return;
+
+            _info.Keys.Remove(_info.Keys.Last());
+            _info.Name = _info.Keys.ToAllNameString(true);
 
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
