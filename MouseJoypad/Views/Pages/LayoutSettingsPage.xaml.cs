@@ -25,6 +25,48 @@ namespace MouseJoypad.Views.Pages
             InitializeComponent();
         }
 
+        private void Btn_AddLayout_Click(object sender, RoutedEventArgs e)
+        {
+            (List_Layouts.ItemsSource as IList<LayoutInfo>)?.Add(new("新布局", [KeysContainer.CreateEmpty()]));
+        }
+
+        private void Btn_RemoveLayout_Click(object sender, RoutedEventArgs e)
+        {
+            var list = List_Layouts.ItemsSource as IList<LayoutInfo>;
+            if (list == null || list.Count < 2 || List_Layouts.SelectedIndex == -1)
+                return;
+
+            list.RemoveAt(List_Layouts.SelectedIndex);
+        }
+
+        private void Btn_AddColumn_Click(object sender, RoutedEventArgs e)
+        {
+            (List_Columns.ItemsSource as IList<KeysContainer>)?.Add(KeysContainer.CreateEmpty());
+        }
+
+        private void Btn_RemoveColumn_Click(object sender, RoutedEventArgs e)
+        {
+            var list = List_Columns.ItemsSource as IList<KeysContainer>;
+            if (list == null || list.Count < 2 || List_Columns.SelectedIndex == -1)
+                return;
+
+            list.RemoveAt(List_Columns.SelectedIndex);
+        }
+
+        private void Btn_AddKeys_Click(object sender, RoutedEventArgs e)
+        {
+            (List_Keys.ItemsSource as IList<KeyInfo>)?.Add(KeyInfo.CreateEmpty());
+        }
+
+        private void Btn_RemoveKeys_Click(object sender, RoutedEventArgs e)
+        {
+            var list = List_Keys.ItemsSource as IList<KeyInfo>;
+            if (list == null || list.Count < 2 || List_Keys.SelectedIndex == -1)
+                return;
+
+            list.RemoveAt(List_Keys.SelectedIndex);
+        }
+
         private void Input_KeyName_TextChanged(object sender, TextChangedEventArgs e)
         {
             ((KeysContainer)List_Columns.SelectedItem).Update_ItemsStr();
