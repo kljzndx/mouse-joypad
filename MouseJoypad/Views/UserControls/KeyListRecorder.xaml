@@ -19,7 +19,7 @@
     </UserControl.Resources>
     
     <Grid ColumnDefinitions="* Auto">
-        <Border x:Name="Box_Text" Background="{StaticResource UnRecBrush}" MinWidth="50">
+        <Border x:Name="Box_Text" Background="{StaticResource UnRecBrush}" BorderBrush="Black" BorderThickness="1" MinWidth="50">
             <TextBlock TextAlignment="Center" VerticalAlignment="Center" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeyListRecorder}}, Path=FontSize}" d:Text="W + D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
