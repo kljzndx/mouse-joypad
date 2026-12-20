@@ -16,11 +16,6 @@
         <hp:KeyListToStringCoverter x:Key="cvt"/>
         <SolidColorBrush x:Key="RecBrush" Color="#FF00FF00"/>
         <SolidColorBrush x:Key="UnRecBrush" Color="White"/>
-
-        <Style TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-            <Setter Property="Padding" Value="4" />
-        </Style>
     </UserControl.Resources>
     
     <Grid ColumnDefinitions="* Auto">
@@ -28,13 +23,13 @@
             <TextBlock TextAlignment="Center" VerticalAlignment="Center" d:Text="W+D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <Button x:Name="Btn_Modify" Content="&#xE70F;" Click="Btn_Modify_Click"/>
-            <Button x:Name="Btn_Add" Content="&#xE710;" Click="Btn_Add_Click"/>
-            <Button x:Name="Btn_Remove" Content="&#xE738;" Click="Btn_Remove_Click"/>
+            <Button x:Name="Btn_Modify" Content="&#xE70F;" Style="{StaticResource Style_IconButton}" Click="Btn_Modify_Click"/>
+            <Button x:Name="Btn_Add" Content="&#xE710;" Style="{StaticResource Style_IconButton}" Click="Btn_Add_Click"/>
+            <Button x:Name="Btn_Remove" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_Remove_Click"/>
         </StackPanel>
 
         <Border x:Name="DisableCover" Grid.Column="1" Visibility="Collapsed">
-            <Button x:Name="Btn_Cancel" Content="&#xE711;" Click="Btn_Cancel_Click"/>
+            <Button x:Name="Btn_Cancel" Content="&#xE711;" Style="{StaticResource Style_IconButton}" Click="Btn_Cancel_Click"/>
         </Border>
     </Grid>
 </UserControl>
