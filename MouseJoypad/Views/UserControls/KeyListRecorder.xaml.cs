@@ -130,12 +130,7 @@ namespace MouseJoypad.Views.UserControls
             RemoveLast();
         }
 
-        private void DisableCover_MouseLeftButtonUp(object sender, MouseButtonEventArgs e)
-        {
-            StopRec();
-        }
-
-        private void DisableCover_TouchUp(object sender, TouchEventArgs e)
+        private void Btn_Cancel_Click(object sender, RoutedEventArgs e)
         {
             StopRec();
         }

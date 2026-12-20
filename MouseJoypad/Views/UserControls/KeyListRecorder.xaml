@@ -16,6 +16,11 @@
         <hp:KeyListToStringCoverter x:Key="cvt"/>
         <SolidColorBrush x:Key="RecBrush" Color="#FF00FF00"/>
         <SolidColorBrush x:Key="UnRecBrush" Color="White"/>
+
+        <Style TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="Padding" Value="8" />
+        </Style>
     </UserControl.Resources>
     
     <Grid ColumnDefinitions="* Auto">
@@ -23,18 +28,13 @@
             <TextBlock TextAlignment="Center" VerticalAlignment="Center" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeyListRecorder}}, Path=FontSize}" d:Text="W + D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
-            <StackPanel.Resources>
-                <Style TargetType="Button">
-                    <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-                    <Setter Property="Padding" Value="8" />
-                </Style>
-            </StackPanel.Resources>
-
             <Button x:Name="Btn_Modify" Content="&#xE70F;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeyListRecorder}}, Path=FontSize}" Click="Btn_Modify_Click"/>
             <Button x:Name="Btn_Add" Content="&#xE710;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeyListRecorder}}, Path=FontSize}" Click="Btn_Add_Click"/>
             <Button x:Name="Btn_Remove" Content="&#xE738;" FontSize="{Binding RelativeSource={RelativeSource Mode=FindAncestor, AncestorType={x:Type local:KeyListRecorder}}, Path=FontSize}" Click="Btn_Remove_Click"/>
         </StackPanel>
 
-        <Border x:Name="DisableCover" Background="Red" Visibility="Collapsed" MouseLeftButtonUp="DisableCover_MouseLeftButtonUp" TouchUp="DisableCover_TouchUp"/>
+        <Border x:Name="DisableCover" Grid.Column="1" Visibility="Collapsed">
+            <Button x:Name="Btn_Cancel" Content="&#xE711;" Click="Btn_Cancel_Click"/>
+        </Border>
     </Grid>
 </UserControl>
