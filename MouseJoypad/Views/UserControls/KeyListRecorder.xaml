@@ -19,7 +19,7 @@
 
         <Style TargetType="Button">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-            <Setter Property="Padding" Value="8" />
+            <Setter Property="Padding" Value="4" />
         </Style>
     </UserControl.Resources>
     
