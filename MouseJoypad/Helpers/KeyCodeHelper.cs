@@ -16,13 +16,13 @@ namespace MouseJoypad.Helpers
             return key.ToString().Replace("Vc", "");
         }
 
-        public static string ToAllNameString(this IEnumerable<KeyCode> keys, bool isShort = false)
+        public static string ToAllNameString(this IEnumerable<KeyCode> keys)
         {
             string allName = "";
             foreach (KeyCode key in keys)
-                allName += key.ToNameString() + "$";
+                allName += key.ToNameString() + "+";
 
-            allName = allName.TrimEnd('$').Replace("$", isShort ? "+" : " + ");
+            allName = allName.TrimEnd('+');
 
             return allName;
         }
@@ -35,7 +35,7 @@ namespace MouseJoypad.Helpers
             if (value is KeyCode key)
                 return key.ToNameString();
             if (value is IEnumerable<KeyCode> keys)
-                return keys.ToAllNameString(true);
+                return keys.ToAllNameString();
             return "";
         }
 

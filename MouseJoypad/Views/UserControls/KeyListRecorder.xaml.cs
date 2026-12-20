@@ -82,7 +82,7 @@ namespace MouseJoypad.Views.UserControls
                     throw new NotImplementedException("未知的【键位录制】操作类型");
             }
 
-            _info.Name = _info.Keys.ToAllNameString(true);
+            _info.Name = _info.Keys.ToAllNameString();
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -92,7 +92,7 @@ namespace MouseJoypad.Views.UserControls
                 return;
 
             _info.Keys.Remove(_info.Keys.Last());
-            _info.Name = _info.Keys.ToAllNameString(true);
+            _info.Name = _info.Keys.ToAllNameString();
 
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
