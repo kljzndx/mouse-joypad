@@ -35,7 +35,7 @@ namespace MouseJoypad.Helpers
             if (value is KeyCode key)
                 return key.ToNameString();
             if (value is IEnumerable<KeyCode> keys)
-                return keys.ToAllNameString();
+                return keys.ToAllNameString(true);
             return "";
         }
 
