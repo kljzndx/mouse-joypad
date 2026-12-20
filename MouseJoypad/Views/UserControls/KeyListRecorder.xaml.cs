@@ -75,7 +75,7 @@ namespace MouseJoypad.Views.UserControls
                     _info.Keys.Add(key);
                     break;
                 case OperationType.Modify:
-                    RemoveLast();
+                    _info.Keys[_info.Keys.Count - 1] = key;
                     _info.Keys.Add(key);
                     break;
                 default:
