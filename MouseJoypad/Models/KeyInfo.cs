@@ -58,6 +58,8 @@ namespace MouseJoypad.Models
         [ObservableProperty]
         public partial ObservableCollection<KeyCode> Keys { get; set; }
 
+        public void NotifyUi_Keys() => OnPropertyChanged(nameof(Keys));
+
         public void ChangeType(KeyType type)
         {
             Type = type;

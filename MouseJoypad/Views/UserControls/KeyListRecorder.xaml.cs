@@ -76,13 +76,13 @@ namespace MouseJoypad.Views.UserControls
                     break;
                 case OperationType.Modify:
                     _info.Keys[_info.Keys.Count - 1] = key;
-                    _info.Keys.Add(key);
                     break;
                 default:
                     throw new NotImplementedException("未知的【键位录制】操作类型");
             }
 
             _info.Name = _info.Keys.ToAllNameString();
+            _info.NotifyUi_Keys();
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
@@ -92,8 +92,9 @@ namespace MouseJoypad.Views.UserControls
                 return;
 
             _info.Keys.Remove(_info.Keys.Last());
-            _info.Name = _info.Keys.ToAllNameString();
 
+            _info.Name = _info.Keys.ToAllNameString();
+            _info.NotifyUi_Keys();
             KeyListChanged?.Invoke(this, EventArgs.Empty);
         }
 
