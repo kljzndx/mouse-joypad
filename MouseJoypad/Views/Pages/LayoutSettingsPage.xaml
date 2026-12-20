@@ -48,8 +48,8 @@
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="布局配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button x:Name="Btn_AddLayout" Click="Btn_AddLayout_Click">+</Button>
-                            <Button x:Name="Btn_RemoveLayout" Click="Btn_RemoveLayout_Click">-</Button>
+                            <Button x:Name="Btn_AddLayout" Content="&#xE710;" Style="{StaticResource Style_IconButton}" Click="Btn_AddLayout_Click"/>
+                            <Button x:Name="Btn_RemoveLayout" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_RemoveLayout_Click"/>
                         </StackPanel>
                     </Grid>
                     <ListBox x:Name="List_Layouts" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
@@ -58,8 +58,8 @@
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="列配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button x:Name="Btn_AddColumn" Click="Btn_AddColumn_Click">+</Button>
-                            <Button x:Name="Btn_RemoveColumn" Click="Btn_RemoveColumn_Click">-</Button>
+                            <Button x:Name="Btn_AddColumn" Content="&#xE710;" Style="{StaticResource Style_IconButton}" Click="Btn_AddColumn_Click"/>
+                            <Button x:Name="Btn_RemoveColumn" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_RemoveColumn_Click"/>
                         </StackPanel>
                     </Grid>
                     <ListBox x:Name="List_Columns" Grid.Row="1" ItemsSource="{Binding ElementName=List_Layouts, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
@@ -81,8 +81,8 @@
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="键位配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
-                            <Button x:Name="Btn_AddKeys" Click="Btn_AddKeys_Click">+</Button>
-                            <Button x:Name="Btn_RemoveKeys" Click="Btn_RemoveKeys_Click">-</Button>
+                            <Button x:Name="Btn_AddKeys" Content="&#xE710;" Style="{StaticResource Style_IconButton}" Click="Btn_AddKeys_Click"/>
+                            <Button x:Name="Btn_RemoveKeys" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_RemoveKeys_Click"/>
                         </StackPanel>
                     </Grid>
                     <ListBox x:Name="List_Keys" Grid.Row="1" ItemsSource="{Binding ElementName=List_Columns, Path=SelectedItem.Items}" ItemContainerStyle="{StaticResource Style_FullWidthContainer}">
