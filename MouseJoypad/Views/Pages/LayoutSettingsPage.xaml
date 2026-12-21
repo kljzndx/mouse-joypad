@@ -145,7 +145,33 @@
                         <uc:KeyListRecorder DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}"/>
                     </StackPanel>
                 </StackPanel>
-                
+
+                <StackPanel Style="{StaticResource Style_OneRow}" Visibility="{Binding ElementName=List_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad, FallbackValue={x:Static Visibility.Collapsed}}">
+                    <StackPanel.Resources>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Orientation" Value="Horizontal"/>
+                            <Setter Property="Margin" Value="0,0,4,0"/>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <StackPanel>
+                        <TextBlock Text="上： "/>
+                        <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="0"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="下： "/>
+                        <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="1"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="左： "/>
+                        <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="2"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="右： "/>
+                        <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="3"/>
+                    </StackPanel>
+                </StackPanel>
+
                 <Button x:Name="Btn_Save" Content="保存并应用" Margin="0,4" Visibility="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}" Click="Btn_Save_Click"/>
             </StackPanel>
         </StackPanel>
