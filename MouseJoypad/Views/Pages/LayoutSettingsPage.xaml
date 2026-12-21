@@ -116,6 +116,7 @@
                         <Setter Property="Orientation" Value="Horizontal"/>
                     </Style>
                 </StackPanel.Resources>
+                
                 <StackPanel Style="{StaticResource Style_OneRow}" Visibility="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
                     <TextBlock Text="当前布局名称： "/>
                     <TextBox x:Name="Input_LayoutName" Text="{Binding ElementName=List_Layouts, Path=SelectedItem.Name, UpdateSourceTrigger=PropertyChanged}"/>
