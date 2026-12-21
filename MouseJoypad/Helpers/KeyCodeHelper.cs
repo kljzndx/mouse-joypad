@@ -54,7 +54,7 @@ namespace MouseJoypad.Helpers
             if (value is not IEnumerable<KeyInfo> items)
                 return "";
 
-            string rs = "";
+            string rs = "[";
             string add = "$";
 
             foreach (var item in items)
@@ -75,7 +75,7 @@ namespace MouseJoypad.Helpers
                 }
             }
 
-            return rs.TrimEnd('$').Replace("$", " + ");
+            return rs.TrimEnd('$').Replace("$", "] + [") + "]";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
