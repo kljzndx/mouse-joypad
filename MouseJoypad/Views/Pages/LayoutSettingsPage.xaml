@@ -29,7 +29,7 @@
         </Style>
     </UserControl.Resources>
     
-    <Grid RowDefinitions="Auto Auto">
+    <Grid RowDefinitions="Auto *">
         <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
             <Grid>
                 <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay}"/>
@@ -38,16 +38,16 @@
         </ScrollViewer>
 
         <StackPanel Grid.Row="1" Orientation="Horizontal">
-            <StackPanel Width="200">
-                <StackPanel.Resources>
+            <Grid Width="200" RowDefinitions="* * *">
+                <Grid.Resources>
                     <Style x:Key="Style_FullWidthContainer" TargetType="ListBoxItem">
                         <Setter Property="HorizontalContentAlignment" Value="Stretch"/>
                     </Style>
                     <Style TargetType="ListBox">
                         <Setter Property="Margin" Value="0,0,0,8"/>
                     </Style>
-                </StackPanel.Resources>
-                <Grid Height="200" RowDefinitions="Auto *">
+                </Grid.Resources>
+                <Grid Grid.Row="0" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="布局配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -57,7 +57,7 @@
                     </Grid>
                     <ListBox x:Name="List_Layouts" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding KeyboardLayouts}" DisplayMemberPath="Name" ItemContainerStyle="{StaticResource Style_FullWidthContainer}"/>
                 </Grid>
-                <Grid Height="200" RowDefinitions="Auto *">
+                <Grid Grid.Row="1" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="列配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -84,7 +84,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Grid>
-                <Grid Height="200" RowDefinitions="Auto *">
+                <Grid Grid.Row="2" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
                         <TextBlock Text="键位配置"/>
                         <StackPanel Grid.Column="1" Orientation="Horizontal">
@@ -107,7 +107,7 @@
                         </ListBox.ItemTemplate>
                     </ListBox>
                 </Grid>
-            </StackPanel>
+            </Grid>
 
             <StackPanel Orientation="Vertical">
                 <StackPanel.Resources>
