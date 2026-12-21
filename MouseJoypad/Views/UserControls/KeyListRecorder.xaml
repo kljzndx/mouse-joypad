@@ -28,8 +28,6 @@
             <Button x:Name="Btn_Remove" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_Remove_Click"/>
         </StackPanel>
 
-        <Border x:Name="DisableCover" Grid.Column="1" Visibility="Collapsed">
-            <Button x:Name="Btn_Cancel" Content="&#xE711;" Style="{StaticResource Style_IconButton}" Click="Btn_Cancel_Click"/>
-        </Border>
+        <Button x:Name="Btn_Cancel" Grid.Column="1" Content="&#xE711;" Visibility="Collapsed" Style="{StaticResource Style_IconButton}" Click="Btn_Cancel_Click"/>
     </Grid>
 </UserControl>

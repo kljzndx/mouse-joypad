@@ -49,7 +49,7 @@ namespace MouseJoypad.Views.UserControls
             hook.KeyReleased += Hook_KeyReleased;
 
             Box_Text.Background = (Brush)FindResource("RecBrush");
-            DisableCover.Visibility = Visibility.Visible;
+            Btn_Cancel.Visibility = Visibility.Visible;
         }
 
         private void StopRec()
@@ -59,7 +59,7 @@ namespace MouseJoypad.Views.UserControls
             hook.KeyReleased -= Hook_KeyReleased;
 
             Box_Text.Background = (Brush)FindResource("UnRecBrush");
-            DisableCover.Visibility = Visibility.Collapsed;
+            Btn_Cancel.Visibility = Visibility.Collapsed;
         }
 
         private void AddOrModify(KeyCode key)
