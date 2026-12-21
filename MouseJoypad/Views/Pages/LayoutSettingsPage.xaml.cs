@@ -69,7 +69,7 @@ namespace MouseJoypad.Views.Pages
 
         private void Input_KeyName_TextChanged(object sender, TextChangedEventArgs e)
         {
-            ((KeysContainer)List_Columns.SelectedItem).Update_ItemsStr();
+            ((KeysContainer)List_Columns.SelectedItem).NotifyUi_Items();
         }
 
         private void Check_ContainerList_Click(object sender, RoutedEventArgs e)

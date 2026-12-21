@@ -69,7 +69,11 @@
                         <ListBox.ItemTemplate>
                             <DataTemplate>
                                 <Grid ColumnDefinitions="* Auto">
-                                    <TextBlock Text="{Binding Path=ItemsStr}"/>
+                                    <Grid.Resources>
+                                        <hp:KeyInfoListToStringConverter x:Key="Cvt_KeyInfoListToString"/>
+                                    </Grid.Resources>
+                                    <TextBlock Text="{Binding Path=Items, Mode=OneWay, Converter={StaticResource Cvt_KeyInfoListToString}}">
+                                    </TextBlock>
                                     <TextBlock Grid.Column="1">
                                         <Run>(</Run>
                                         <Run Text="{Binding Path=Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToString}}"/>
