@@ -126,12 +126,13 @@ namespace MouseJoypad.Views
                     }
                 });
             }
-            else if (this.Visibility == Visibility.Visible)
+            
+            if (this.Visibility == Visibility.Visible)
             {
+                e.SuppressEvent = true;
+
                 if (e.Data.Button == GetMapLayout().ReleaseStickKey)
                 {
-                    e.SuppressEvent = true;
-
                     this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = Visibility.Visible);
                 }
                 else
@@ -139,8 +140,6 @@ namespace MouseJoypad.Views
                     var info = _mapGetters[e.Data.Button]();
                     if (info != null)
                     {
-                        e.SuppressEvent = true;
-
                         var sv = new KeyService(info);
                         sv.PressKey();
                         _mapCache[e.Data.Button] = sv;
@@ -171,19 +170,18 @@ namespace MouseJoypad.Views
                     }
                 });
             }
-            else if (this.Visibility == Visibility.Visible)
+
+            if (this.Visibility == Visibility.Visible)
             {
+                e.SuppressEvent = true;
+
                 if (e.Data.Button == GetMapLayout().ReleaseStickKey)
                 {
-                    e.SuppressEvent = true;
-
                     this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = Visibility.Collapsed);
                 }
 
                 if (_mapCache.ContainsKey(e.Data.Button))
                 {
-                    e.SuppressEvent = true;
-
                     _mapCache[e.Data.Button].ReleaseKey();
                     _mapCache.Remove(e.Data.Button);
                 }
