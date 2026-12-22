@@ -1,4 +1,6 @@
-﻿using System;
+﻿using SharpHook.Data;
+
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Globalization;
@@ -67,6 +69,9 @@ namespace MouseJoypad.Helpers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
+            if (value is MouseButton mb)
+                return mb.ToNameString();
+
             return value?.ToString() ?? "";
         }
 

@@ -26,8 +26,14 @@
         
         <StackPanel Grid.Row="1" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
             <StackPanel Orientation="Horizontal">
-                <TextBlock Text="浮动摇杆唤醒键： "/>
-                <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}"/>
+                <TextBlock Text="热键 - 打开浮动摇杆： "/>
+                <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}">
+                    <ComboBox.ItemTemplate>
+                        <DataTemplate>
+                            <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
+                        </DataTemplate>
+                    </ComboBox.ItemTemplate>
+                </ComboBox>
             </StackPanel>
             <StackPanel Orientation="Horizontal">
                 <TextBlock Text="浮动摇杆布局： "/>
