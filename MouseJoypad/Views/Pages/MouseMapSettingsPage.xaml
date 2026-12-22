@@ -25,7 +25,7 @@
         <CheckBox x:Name="Check_EnableFloatDpad" Content="启用鼠标映射" IsChecked="{Binding EnableFloatDpad}"/>
         
         <StackPanel Grid.Row="1" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
-            <StackPanel Orientation="Horizontal">
+            <StackPanel Style="{StaticResource Style_OneRow}">
                 <TextBlock Text="热键 - 打开浮动摇杆： "/>
                 <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}">
                     <ComboBox.ItemTemplate>
@@ -35,7 +35,7 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
             </StackPanel>
-            <StackPanel Orientation="Horizontal">
+            <StackPanel Style="{StaticResource Style_OneRow}">
                 <TextBlock Text="浮动摇杆布局： "/>
 
                 <StackPanel>
