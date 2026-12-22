@@ -17,6 +17,9 @@ namespace MouseJoypad.Models
         public partial MouseButton? ReleaseStickKey { get; set; }
 
         [ObservableProperty]
+        public partial bool IsStickAlwaysOff { get; set; }
+
+        [ObservableProperty]
         public partial KeyInfo? LeftButtonMap { get; set; }
         [ObservableProperty]
         public partial KeyInfo? RightButtonMap { get; set; }
