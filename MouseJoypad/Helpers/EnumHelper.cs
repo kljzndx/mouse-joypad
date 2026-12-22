@@ -13,11 +13,16 @@ namespace MouseJoypad.Helpers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
+            var result = Visibility.Collapsed;
+
             if (value is bool bv)
-                return bv ? Visibility.Visible : Visibility.Collapsed;
+                result = bv ? Visibility.Visible : Visibility.Collapsed;
             if (value is not null)
-                return Visibility.Visible;
-            return Visibility.Collapsed;
+                result = Visibility.Visible;
+
+            if (targetType == typeof(bool))
+                return result == Visibility.Visible;
+            return result;
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
