@@ -78,7 +78,7 @@ namespace MouseJoypad.Views
             this.Show();
 
             Dpad_Main.EnableHoverMode();
-			Box_Disable.Visibility = ShowOrHide(GetMapLayout().IsStickAlwaysOff);
+			Box_Disable.Visibility = ShowOrHide(GetMapLayout().IsStickModeAlwaysOff);
         }
 
         private void HideDpad()
@@ -137,7 +137,7 @@ namespace MouseJoypad.Views
                 var mapLayout = GetMapLayout();
                 if (e.Data.Button == mapLayout.ReleaseStickKey)
                 {
-                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(!mapLayout.IsStickAlwaysOff));
+                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(!mapLayout.IsStickModeAlwaysOff));
                 }
                 else
                 {
@@ -182,7 +182,7 @@ namespace MouseJoypad.Views
                 var mapLayout = GetMapLayout();
                 if (e.Data.Button == mapLayout.ReleaseStickKey)
                 {
-                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(mapLayout.IsStickAlwaysOff));
+                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(mapLayout.IsStickModeAlwaysOff));
                 }
 
                 if (_mapCache.ContainsKey(e.Data.Button))
