@@ -12,22 +12,11 @@
              d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
 
     <UserControl.Resources>
-        <hp:BooleanToVisibilityConverter x:Key="Cvt_BoolToVisible"/>
-        <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
-        <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
-
-        <Style TargetType="TextBlock">
-            <Setter Property="VerticalAlignment" Value="Center"/>
-            <Setter Property="Margin" Value="4,0"/>
-        </Style>
-        <Style TargetType="TextBox">
-            <Setter Property="MinWidth" Value="50"/>
-            <Setter Property="MaxWidth" Value="150"/>
-            <Setter Property="VerticalAlignment" Value="Center"/>
-        </Style>
-        <Style TargetType="RadioButton">
-            <Setter Property="Margin" Value="4,0"/>
-        </Style>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
     </UserControl.Resources>
     
     <Grid RowDefinitions="Auto *">
