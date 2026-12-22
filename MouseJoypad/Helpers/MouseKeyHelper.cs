@@ -10,6 +10,8 @@ namespace MouseJoypad.Helpers
 {
     public static class MouseKeyHelper
     {
+        public static List<MouseButton> MouseKeys = [MouseButton.Button1, MouseButton.Button2, MouseButton.Button3, MouseButton.Button4, MouseButton.Button5];
+
         public static string ToNameString(this MouseButton button)
         {
             switch (button)
