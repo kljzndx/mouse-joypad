@@ -78,6 +78,7 @@ namespace MouseJoypad.Views
             this.Show();
 
             Dpad_Main.EnableHoverMode();
+			Box_Disable.Visibility = ShowOrHide(!GetMapLayout().IsStickAlwaysOff);
         }
 
         private void HideDpad()
