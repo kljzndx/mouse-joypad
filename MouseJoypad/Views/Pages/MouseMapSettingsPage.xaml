@@ -35,7 +35,15 @@
                     </ComboBox.ItemTemplate>
                 </ComboBox>
             </StackPanel>
+            
             <StackPanel Style="{StaticResource Style_OneRow}">
+                <StackPanel.Resources>
+                    <Style TargetType="StackPanel">
+                        <Setter Property="Orientation" Value="Horizontal"/>
+                        <Setter Property="Margin" Value="0,0,4,0"/>
+                    </Style>
+                </StackPanel.Resources>
+
                 <TextBlock Text="浮动摇杆布局： "/>
 
                 <StackPanel>
