@@ -112,6 +112,50 @@
                     
                     <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
                 </StackPanel>
+
+                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.MiddleButtonMap}">
+                    <TextBlock Text="映射 - 中键： "/>
+
+                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                    </StackPanel>
+                    
+                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.RightButtonMap}">
+                    <TextBlock Text="映射 - 右键： "/>
+
+                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                    </StackPanel>
+                    
+                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideUpButtonMap}">
+                    <TextBlock Text="映射 - 侧键-上： "/>
+
+                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                    </StackPanel>
+                    
+                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideDownButtonMap}">
+                    <TextBlock Text="映射 - 侧键-下： "/>
+
+                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                    </StackPanel>
+                    
+                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                </StackPanel>
             </StackPanel>
         </StackPanel>
     </Grid>
