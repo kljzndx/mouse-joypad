@@ -21,6 +21,7 @@ namespace MouseJoypad.Models
     public partial class KeyInfo : ObservableObject
     {
         public static KeyInfo CreateEmpty() => new(KeyType.Empty, "", []);
+        public static KeyInfo CreateSingle() => CreateSingle(KeyCode.VcA);
         public static KeyInfo CreateSingle(KeyCode key) => new(KeyType.Single, key.ToNameString(), [key]);
         public static KeyInfo CreateSingle(List<KeyCode> keys) => new(KeyType.Single, keys.ToAllNameString(), keys);
         public static KeyInfo CreateSingle(List<KeyCode> keys, string name) => new(KeyType.Single, name, keys);

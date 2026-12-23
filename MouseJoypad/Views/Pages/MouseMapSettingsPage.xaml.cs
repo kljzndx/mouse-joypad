@@ -4,6 +4,7 @@ using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
+using System.Diagnostics;
 using System.Text;
 using System.Windows;
 using System.Windows.Controls;
@@ -17,6 +18,15 @@ using System.Windows.Shapes;
 
 namespace MouseJoypad.Views.Pages
 {
+    public static class MouseMapPropNames
+    {
+        public static string Left = nameof(MouseMapInfo.LeftButtonMap);
+        public static string Right = nameof(MouseMapInfo.RightButtonMap);
+        public static string Middle = nameof(MouseMapInfo.MiddleButtonMap);
+        public static string SideDown = nameof(MouseMapInfo.SideDownButtonMap);
+        public static string SideUp = nameof(MouseMapInfo.SideUpButtonMap);
+    }
+
     /// <summary>
     /// MouseMapSettingsPage.xaml 的交互逻辑
     /// </summary>
@@ -37,6 +47,22 @@ namespace MouseJoypad.Views.Pages
         private void Check_ReleaseStick_On_Click(object sender, RoutedEventArgs e)
         {
             GetMapInfo().ReleaseStickKey = SharpHook.Data.MouseButton.Button1;
+        }
+
+        private void Check_MouseMap_Off_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not RadioButton rb || rb.Tag is not string propName)
+                return;
+
+            typeof(MouseMapInfo).GetProperty(propName)?.SetValue(GetMapInfo(), null);
+        }
+
+        private void Check_MouseMap_On_Click(object sender, RoutedEventArgs e)
+        {
+            if (sender is not RadioButton rb || rb.Tag is not string propName)
+                return;
+
+            typeof(MouseMapInfo).GetProperty(propName)?.SetValue(GetMapInfo(), KeyInfo.CreateSingle());
         }
     }
 }
