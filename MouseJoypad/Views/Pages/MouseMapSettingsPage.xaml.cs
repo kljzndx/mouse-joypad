@@ -1,4 +1,8 @@
-﻿using System;
+﻿using MouseJoypad.Models;
+
+using SharpHook.Data;
+
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Windows;
@@ -21,6 +25,18 @@ namespace MouseJoypad.Views.Pages
         public MouseMapSettingsPage()
         {
             InitializeComponent();
+        }
+
+        private MouseMapInfo GetMapInfo() => (MouseMapInfo)List_MapLayout.SelectedItem;
+
+        private void Check_ReleaseStick_Off_Click(object sender, RoutedEventArgs e)
+        {
+            GetMapInfo().ReleaseStickKey = null;
+        }
+
+        private void Check_ReleaseStick_On_Click(object sender, RoutedEventArgs e)
+        {
+            GetMapInfo().ReleaseStickKey = SharpHook.Data.MouseButton.Button1;
         }
     }
 }

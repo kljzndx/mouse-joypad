@@ -18,6 +18,13 @@
             <ResourceDictionary.MergedDictionaries>
                 <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
             </ResourceDictionary.MergedDictionaries>
+
+            <hp:ObjectToTrueConverter x:Key="Cvt_ObjToTrue"/>
+            <hp:NullToTrueConverter x:Key="Cvt_NullToTrue"/>
+            
+            <DataTemplate x:Key="Temp_MouseKey">
+                <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
+            </DataTemplate>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -27,13 +34,7 @@
         <StackPanel Grid.Row="1" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
             <StackPanel Style="{StaticResource Style_OneRow}">
                 <TextBlock Text="热键 - 打开浮动摇杆： "/>
-                <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}">
-                    <ComboBox.ItemTemplate>
-                        <DataTemplate>
-                            <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
-                        </DataTemplate>
-                    </ComboBox.ItemTemplate>
-                </ComboBox>
+                <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
             </StackPanel>
             
             <StackPanel Style="{StaticResource Style_OneRow}">
@@ -61,6 +62,37 @@
                 <StackPanel>
                     <TextBlock Text="右： "/>
                     <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="3"/>
+                </StackPanel>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="2" Orientation="Horizontal" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+            <Grid Width="150" RowDefinitions="Auto *">
+                <Grid ColumnDefinitions="* Auto">
+                    <TextBlock Text="布局配置： "/>
+                </Grid>
+                
+                <ListBox x:Name="List_MapLayout" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding MouseMapLayouts}" DisplayMemberPath="Name"/>
+            </Grid>
+            
+            <StackPanel Visibility="{Binding ElementName=List_MapLayout, Path=SelectedItem, Converter={StaticResource Cvt_BoolToVisible}}">
+                <StackPanel Style="{StaticResource Style_OneRow}">
+                    <TextBlock Text="当前布局名称： "/>
+                    <TextBox Text="{Binding ElementName=List_MapLayout, Path=SelectedItem.Name}"/>
+                </StackPanel>
+                
+                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}">
+                    <TextBlock Text="热键 - 释放摇杆： "/>
+                    
+                    <RadioButton x:Name="Check_ReleaseStick_Off" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_ReleaseStick_Off_Click"/>
+                    <RadioButton x:Name="Check_ReleaseStick_On" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_ReleaseStick_On_Click"/>
+                    
+                    <ComboBox Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}" ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
+                </StackPanel>
+                
+                <StackPanel Style="{StaticResource Style_OneRow}">
+                    <TextBlock Text="摇杆工作模式： "/>
+                    <CheckBox Content="常闭模式" IsChecked="{Binding ElementName=List_MapLayout, Path=SelectedItem.IsStickModeAlwaysOff}"/>
                 </StackPanel>
             </StackPanel>
         </StackPanel>
