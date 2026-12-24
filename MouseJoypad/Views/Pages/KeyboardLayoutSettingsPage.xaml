@@ -37,7 +37,7 @@
                     </StackPanel>
                 </StackPanel>
                 
-                <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+                <ScrollViewer Grid.Row="1" MaxHeight="200" HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Auto">
                     <Grid>
                         <uc:LayoutShower x:Name="Shower" DataContext="{Binding ElementName=List_Layouts, Path=SelectedItem, Mode=OneWay}"/>
                         <Border Background="Transparent"/>
