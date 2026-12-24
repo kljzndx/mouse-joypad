@@ -30,133 +30,143 @@
                 <Setter Property="Orientation" Value="Horizontal"/>
                 <Setter Property="Margin" Value="0,0,4,0"/>
             </Style>
+
+            <Style x:Key="Style_OneClass" TargetType="Border">
+                <Setter Property="BorderBrush" Value="Black"/>
+                <Setter Property="BorderThickness" Value="1"/>
+                <Setter Property="Padding" Value="8"/>
+            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
-    <Grid RowDefinitions="Auto Auto *">
-        <CheckBox x:Name="Check_EnableFloatDpad" Content="启用鼠标映射" IsChecked="{Binding EnableFloatDpad}"/>
+    <Grid RowDefinitions="Auto Auto *" Margin="8">
+        <CheckBox x:Name="Check_EnableFloatDpad" Content="启用鼠标映射" Margin="8" IsChecked="{Binding EnableFloatDpad}"/>
         
-        <StackPanel Grid.Row="1" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
-            <StackPanel Style="{StaticResource Style_OneRow}">
-                <TextBlock Text="热键 - 打开浮动摇杆： "/>
-                <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
+        <Border Grid.Row="1" Style="{StaticResource Style_OneClass}" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+            <StackPanel>
+                <StackPanel Style="{StaticResource Style_OneRow}">
+                    <TextBlock Text="热键 - 打开浮动摇杆： "/>
+                    <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
+                </StackPanel>
+
+                <StackPanel Style="{StaticResource Style_OneRow}">
+                    <StackPanel.Resources>
+                        <Style TargetType="StackPanel">
+                            <Setter Property="Orientation" Value="Horizontal"/>
+                            <Setter Property="Margin" Value="0,0,4,0"/>
+                        </Style>
+                    </StackPanel.Resources>
+
+                    <TextBlock Text="浮动摇杆布局： "/>
+
+                    <StackPanel>
+                        <TextBlock Text="上： "/>
+                        <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="0"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="下： "/>
+                        <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="1"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="左： "/>
+                        <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="2"/>
+                    </StackPanel>
+                    <StackPanel>
+                        <TextBlock Text="右： "/>
+                        <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="3"/>
+                    </StackPanel>
+                </StackPanel>
             </StackPanel>
-            
-            <StackPanel Style="{StaticResource Style_OneRow}">
-                <StackPanel.Resources>
-                    <Style TargetType="StackPanel">
-                        <Setter Property="Orientation" Value="Horizontal"/>
-                        <Setter Property="Margin" Value="0,0,4,0"/>
-                    </Style>
-                </StackPanel.Resources>
+        </Border>
 
-                <TextBlock Text="浮动摇杆布局： "/>
+        <Border Grid.Row="2" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+            <StackPanel Orientation="Horizontal">
+                <Grid Width="150" RowDefinitions="Auto *">
+                    <Grid ColumnDefinitions="* Auto">
+                        <TextBlock Text="布局配置： "/>
+                    </Grid>
 
-                <StackPanel>
-                    <TextBlock Text="上： "/>
-                    <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="0"/>
-                </StackPanel>
-                <StackPanel>
-                    <TextBlock Text="下： "/>
-                    <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="1"/>
-                </StackPanel>
-                <StackPanel>
-                    <TextBlock Text="左： "/>
-                    <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="2"/>
-                </StackPanel>
-                <StackPanel>
-                    <TextBlock Text="右： "/>
-                    <uc:KeyModifier DataContext="{Binding Path=FloatDpadLayout}" ModifyIndex="3"/>
-                </StackPanel>
-            </StackPanel>
-        </StackPanel>
-
-        <StackPanel Grid.Row="2" Orientation="Horizontal" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
-            <Grid Width="150" RowDefinitions="Auto *">
-                <Grid ColumnDefinitions="* Auto">
-                    <TextBlock Text="布局配置： "/>
+                    <ListBox x:Name="List_MapLayout" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding MouseMapLayouts}" DisplayMemberPath="Name"/>
                 </Grid>
-                
-                <ListBox x:Name="List_MapLayout" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding MouseMapLayouts}" DisplayMemberPath="Name"/>
-            </Grid>
-            
-            <StackPanel Visibility="{Binding ElementName=List_MapLayout, Path=SelectedItem, Converter={StaticResource Cvt_BoolToVisible}}">
-                <StackPanel Style="{StaticResource Style_OneRow}">
-                    <TextBlock Text="当前布局名称： "/>
-                    <TextBox Text="{Binding ElementName=List_MapLayout, Path=SelectedItem.Name}"/>
-                </StackPanel>
-                
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}">
-                    <TextBlock Text="热键 - 释放摇杆： "/>
-                    
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton x:Name="Check_ReleaseStick_Off" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_ReleaseStick_Off_Click"/>
-                        <RadioButton x:Name="Check_ReleaseStick_On" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_ReleaseStick_On_Click"/>
+
+                <StackPanel Visibility="{Binding ElementName=List_MapLayout, Path=SelectedItem, Converter={StaticResource Cvt_BoolToVisible}}">
+                    <StackPanel Style="{StaticResource Style_OneRow}">
+                        <TextBlock Text="当前布局名称： "/>
+                        <TextBox Text="{Binding ElementName=List_MapLayout, Path=SelectedItem.Name}"/>
                     </StackPanel>
-                    
-                    <ComboBox Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}" ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
-                </StackPanel>
-                
-                <StackPanel Style="{StaticResource Style_OneRow}">
-                    <TextBlock Text="摇杆工作模式： "/>
-                    <CheckBox Content="常闭模式" IsChecked="{Binding ElementName=List_MapLayout, Path=SelectedItem.IsStickModeAlwaysOff}"/>
-                </StackPanel>
 
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.LeftButtonMap}">
-                    <TextBlock Text="映射 - 左键： "/>
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}">
+                        <TextBlock Text="热键 - 释放摇杆： "/>
 
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton x:Name="Check_ReleaseStick_Off" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_ReleaseStick_Off_Click"/>
+                            <RadioButton x:Name="Check_ReleaseStick_On" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_ReleaseStick_On_Click"/>
+                        </StackPanel>
+
+                        <ComboBox Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}" ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
                     </StackPanel>
-                    
-                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
-                </StackPanel>
 
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.MiddleButtonMap}">
-                    <TextBlock Text="映射 - 中键： "/>
-
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                    <StackPanel Style="{StaticResource Style_OneRow}">
+                        <TextBlock Text="摇杆工作模式： "/>
+                        <CheckBox Content="常闭模式" IsChecked="{Binding ElementName=List_MapLayout, Path=SelectedItem.IsStickModeAlwaysOff}"/>
                     </StackPanel>
-                    
-                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
-                </StackPanel>
 
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.RightButtonMap}">
-                    <TextBlock Text="映射 - 右键： "/>
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.LeftButtonMap}">
+                        <TextBlock Text="映射 - 左键： "/>
 
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        </StackPanel>
+
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
                     </StackPanel>
-                    
-                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
-                </StackPanel>
 
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideUpButtonMap}">
-                    <TextBlock Text="映射 - 侧键-上： "/>
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.MiddleButtonMap}">
+                        <TextBlock Text="映射 - 中键： "/>
 
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        </StackPanel>
+
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
                     </StackPanel>
-                    
-                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
-                </StackPanel>
 
-                <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideDownButtonMap}">
-                    <TextBlock Text="映射 - 侧键-下： "/>
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.RightButtonMap}">
+                        <TextBlock Text="映射 - 右键： "/>
 
-                    <StackPanel Style="{StaticResource Style_OptionsContainer}">
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
-                        <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        </StackPanel>
+
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
                     </StackPanel>
-                    
-                    <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideUpButtonMap}">
+                        <TextBlock Text="映射 - 侧键-上： "/>
+
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        </StackPanel>
+
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                    </StackPanel>
+
+                    <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideDownButtonMap}">
+                        <TextBlock Text="映射 - 侧键-下： "/>
+
+                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
+                            <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
+                        </StackPanel>
+
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                    </StackPanel>
                 </StackPanel>
             </StackPanel>
-        </StackPanel>
+        </Border>
     </Grid>
 </UserControl>
