@@ -133,26 +133,19 @@
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}" Visibility="{Binding ElementName=List_Keys, Path=SelectedItem.Type, Mode=OneWay, Converter={StaticResource Cvt_EnumToBool}, ConverterParameter=Dpad, FallbackValue={x:Static Visibility.Collapsed}}">
-                        <StackPanel.Resources>
-                            <Style TargetType="StackPanel">
-                                <Setter Property="Orientation" Value="Horizontal"/>
-                                <Setter Property="Margin" Value="0,0,4,0"/>
-                            </Style>
-                        </StackPanel.Resources>
-
-                        <StackPanel>
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <TextBlock Text="上： "/>
                             <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="0"/>
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <TextBlock Text="下： "/>
                             <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="1"/>
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <TextBlock Text="左： "/>
                             <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="2"/>
                         </StackPanel>
-                        <StackPanel>
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <TextBlock Text="右： "/>
                             <uc:KeyModifier DataContext="{Binding ElementName=List_Keys, Path=SelectedItem}" ModifyIndex="3"/>
                         </StackPanel>
