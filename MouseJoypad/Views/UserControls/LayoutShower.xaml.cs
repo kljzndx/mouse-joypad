@@ -34,23 +34,49 @@ namespace MouseJoypad.Views.UserControls
     public partial class LayoutShower : UserControl
     {
         private GlobalSettings _settings;
+        private LayoutInfo? _lastInfo;
 
         public LayoutShower()
         {
             _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+            _settings.PropertyChanged += Settings_PropertyChanged;
 
             InitializeComponent();
         }
 
         public event EventHandler<LayoutBuildedEventArgs>? LayoutBuilded;
 
-        public Size BuildLayout(LayoutInfo info)
+        private Size ResizeLayout(LayoutInfo info)
         {
             Size sz = new(0, 0);
 
             var keyWidth = _settings.KeyUiWidth;
             var keyHeight = _settings.KeyUiHeight;
 
+            foreach (var item in info.Items)
+            {
+                switch (item.Type)
+                {
+                    case ContainerType.List:
+                        sz.Width += keyWidth;
+                        sz.Height = Math.Max(sz.Height, keyHeight * item.Items.Count);
+                        break;
+                    case ContainerType.Dpad:
+                        sz.Width += keyWidth * 3;
+                        sz.Height = Math.Max(sz.Height, keyHeight * 3);
+                        break;
+                    default:
+                        throw new NotImplementedException("未知的 KeyInfo 类型");
+                }
+            }
+
+            LayoutBuilded?.Invoke(this, new(sz));
+            return sz;
+        }
+
+        public Size BuildLayout(LayoutInfo info)
+        {
+            _lastInfo = info;
             Box_Root.Children.Clear();
 
             foreach (var item in info.Items)
@@ -79,24 +105,15 @@ namespace MouseJoypad.Views.UserControls
                 }
 
                 Box_Root.Children.Add(stackBox);
-
-                switch (item.Type)
-                {
-                    case ContainerType.List:
-                        sz.Width += keyWidth;
-                        sz.Height = Math.Max(sz.Height, keyHeight * item.Items.Count);
-                        break;
-                    case ContainerType.Dpad:
-                        sz.Width += keyWidth * 3;
-                        sz.Height = Math.Max(sz.Height, keyHeight * 3);
-                        break;
-                    default:
-                        throw new NotImplementedException("未知的 KeyInfo 类型");
-                }
             }
 
-            LayoutBuilded?.Invoke(this, new(sz));
-            return sz;
+            return ResizeLayout(info);
+        }
+
+        private void Settings_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if ((e.PropertyName ?? "").Contains("KeyUi") && _lastInfo != null)
+                ResizeLayout(_lastInfo);
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
