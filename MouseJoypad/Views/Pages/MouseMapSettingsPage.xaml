@@ -30,12 +30,6 @@
                 <Setter Property="Orientation" Value="Horizontal"/>
                 <Setter Property="Margin" Value="0,0,4,0"/>
             </Style>
-
-            <Style x:Key="Style_OneClass" TargetType="Border">
-                <Setter Property="BorderBrush" Value="Black"/>
-                <Setter Property="BorderThickness" Value="1"/>
-                <Setter Property="Padding" Value="8"/>
-            </Style>
         </ResourceDictionary>
     </UserControl.Resources>
 
@@ -79,7 +73,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="2" Style="{StaticResource Style_OneClass}" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+        <Border Grid.Row="2" Style="{StaticResource Style_OneClass}" Margin="0" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
             <StackPanel Orientation="Horizontal">
                 <Grid Width="150" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
