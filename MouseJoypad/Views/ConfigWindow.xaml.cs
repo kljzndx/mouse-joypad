@@ -23,6 +23,18 @@ namespace MouseJoypad.Views
         {
             DataContext = settings;
             InitializeComponent();
+
+            string[] mainMenu = ["游戏键盘", "鼠标映射"];
+            List_MainMenu.ItemsSource = mainMenu;
+            List_MainMenu.SelectedIndex = 0;
+        }
+
+        private void List_MainMenu_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            for (int i = 0; i < Grid_Pages.Children.Count; i++)
+            {
+                Grid_Pages.Children[i].Visibility = List_MainMenu.SelectedIndex == i ? Visibility.Visible : Visibility.Collapsed;
+            }
         }
     }
 }

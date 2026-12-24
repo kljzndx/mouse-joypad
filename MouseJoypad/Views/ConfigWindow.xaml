@@ -9,8 +9,24 @@
         Title="ConfigWindow" Height="450" Width="800"
         
         d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
-    
-    <Grid>
-        <page:KeyboardLayoutSettingsPage DataContext="{Binding}"/>
+
+    <Grid ColumnDefinitions="Auto *">
+        <ListBox x:Name="List_MainMenu" Width="100" SelectionChanged="List_MainMenu_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate>
+                    <TextBlock Text="{Binding}" FontSize="15"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+            <ListBox.ItemContainerStyle>
+                <Style TargetType="ListBoxItem">
+                    <Setter Property="Padding" Value="8"/>
+                </Style>
+            </ListBox.ItemContainerStyle>
+        </ListBox>
+        
+        <Grid x:Name="Grid_Pages" Grid.Column="1">
+            <page:KeyboardLayoutSettingsPage DataContext="{Binding}"/>
+            <page:MouseMapSettingsPage DataContext="{Binding}"/>
+        </Grid>
     </Grid>
 </Window>
