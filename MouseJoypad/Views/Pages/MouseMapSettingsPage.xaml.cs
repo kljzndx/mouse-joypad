@@ -39,6 +39,20 @@ namespace MouseJoypad.Views.Pages
 
         private MouseMapInfo GetMapInfo() => (MouseMapInfo)List_MapLayout.SelectedItem;
 
+        private void Btn_AddMapLayout_Click(object sender, RoutedEventArgs e)
+        {
+            (List_MapLayout.ItemsSource as IList<MouseMapInfo>)?.Add(new() { Name = "新映射配置" });
+        }
+
+        private void Btn_RemoveMapLayout_Click(object sender, RoutedEventArgs e)
+        {
+            var list = List_MapLayout.ItemsSource as IList<MouseMapInfo>;
+            if (list == null || list.Count < 2 || List_MapLayout.SelectedIndex == -1)
+                return;
+
+            list.RemoveAt(List_MapLayout.SelectedIndex);
+        }
+
         private void Check_ReleaseStick_Off_Click(object sender, RoutedEventArgs e)
         {
             GetMapInfo().ReleaseStickKey = null;

@@ -83,7 +83,11 @@
             <StackPanel Orientation="Horizontal">
                 <Grid Width="150" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
-                        <TextBlock Text="布局配置： "/>
+                        <TextBlock Text="映射配置： "/>
+                        <StackPanel Grid.Column="1" Orientation="Horizontal">
+                            <Button x:Name="Btn_AddMapLayout" Content="&#xE710;" Style="{StaticResource Style_IconButton}" Click="Btn_AddMapLayout_Click"/>
+                            <Button x:Name="Btn_RemoveMapLayout" Content="&#xE738;" Style="{StaticResource Style_IconButton}" Click="Btn_RemoveMapLayout_Click"/>
+                        </StackPanel>
                     </Grid>
 
                     <ListBox x:Name="List_MapLayout" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding MouseMapLayouts}" DisplayMemberPath="Name"/>
