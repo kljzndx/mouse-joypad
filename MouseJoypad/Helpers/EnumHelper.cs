@@ -19,7 +19,7 @@ namespace MouseJoypad.Helpers
 
             if (value is bool bv)
                 result = bv ? Visibility.Visible : Visibility.Collapsed;
-            if (value is not null)
+            else if (value is not null)
                 result = Visibility.Visible;
 
             if (targetType == typeof(bool))
