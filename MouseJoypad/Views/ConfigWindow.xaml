@@ -11,6 +11,6 @@
         d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
     
     <Grid>
-        <page:LayoutSettingsPage DataContext="{Binding}"/>
+        <page:KeyboardLayoutSettingsPage DataContext="{Binding}"/>
     </Grid>
 </Window>

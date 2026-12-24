@@ -18,9 +18,9 @@ namespace MouseJoypad.Views.Pages
     /// <summary>
     /// LayoutSettingsPage.xaml 的交互逻辑
     /// </summary>
-    public partial class LayoutSettingsPage : UserControl
+    public partial class KeyboardLayoutSettingsPage : UserControl
     {
-        public LayoutSettingsPage()
+        public KeyboardLayoutSettingsPage()
         {
             InitializeComponent();
         }
