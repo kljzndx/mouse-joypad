@@ -169,6 +169,8 @@
 
                         <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
                     </StackPanel>
+                    
+                    <Button x:Name="Btn_SaveSettings" Content="保存配置" Margin="0,4" Click="Btn_SaveSettings_Click"/>
                 </StackPanel>
             </StackPanel>
         </Border>

@@ -78,5 +78,10 @@ namespace MouseJoypad.Views.Pages
 
             typeof(MouseMapInfo).GetProperty(propName)?.SetValue(GetMapInfo(), KeyInfo.CreateSingle());
         }
+
+        private void Btn_SaveSettings_Click(object sender, RoutedEventArgs e)
+        {
+            ((GlobalSettings)DataContext).Save();
+        }
     }
 }
