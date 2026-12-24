@@ -79,7 +79,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="2" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+        <Border Grid.Row="2" Style="{StaticResource Style_OneClass}" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
             <StackPanel Orientation="Horizontal">
                 <Grid Width="150" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
