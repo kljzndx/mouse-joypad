@@ -157,10 +157,13 @@ namespace MouseJoypad.Views
 
         private void _hook_MouseReleased(object? sender, MouseHookEventArgs e)
         {
+            if (this.Visibility != Visibility.Visible)
+                return;
+
+            e.SuppressEvent = true;
+
             if (e.Data.Button == _settings.FloatDpadWakeKey)
             {
-                e.SuppressEvent = true;
-
                 foreach (var item in _mapCache)
                 {
                     item.Value.ReleaseKey();
@@ -178,21 +181,16 @@ namespace MouseJoypad.Views
                 });
             }
 
-            if (this.Visibility == Visibility.Visible)
+            var mapLayout = GetMapLayout();
+            if (e.Data.Button == mapLayout.ReleaseStickKey)
             {
-                e.SuppressEvent = true;
+                this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(mapLayout.IsStickModeAlwaysOff));
+            }
 
-                var mapLayout = GetMapLayout();
-                if (e.Data.Button == mapLayout.ReleaseStickKey)
-                {
-                    this.Dispatcher.BeginInvoke(() => Box_Disable.Visibility = ShowOrHide(mapLayout.IsStickModeAlwaysOff));
-                }
-
-                if (_mapCache.ContainsKey(e.Data.Button))
-                {
-                    _mapCache[e.Data.Button].ReleaseKey();
-                    _mapCache.Remove(e.Data.Button);
-                }
+            if (_mapCache.ContainsKey(e.Data.Button))
+            {
+                _mapCache[e.Data.Button].ReleaseKey();
+                _mapCache.Remove(e.Data.Button);
             }
         }
 
