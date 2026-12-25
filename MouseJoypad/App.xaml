@@ -2,8 +2,13 @@
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:local="clr-namespace:MouseJoypad"
+             xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
+        <hp:BooleanToVisibilityConverter x:Key="Cvt_BoolToVisible"/>
+        <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
+        <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
+
         <Style x:Key="Style_IconButton" TargetType="Button">
             <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
             <Setter Property="Padding" Value="4" />

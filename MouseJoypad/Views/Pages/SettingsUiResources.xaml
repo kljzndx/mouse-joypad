@@ -2,10 +2,6 @@
                     xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
                     xmlns:hp="clr-namespace:MouseJoypad.Helpers">
 
-    <hp:BooleanToVisibilityConverter x:Key="Cvt_BoolToVisible"/>
-    <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
-    <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
-
     <Style TargetType="TextBlock">
         <Setter Property="VerticalAlignment" Value="Center"/>
         <Setter Property="Margin" Value="4,0"/>
