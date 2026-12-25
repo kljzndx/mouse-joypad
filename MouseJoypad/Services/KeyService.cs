@@ -13,11 +13,17 @@ namespace MouseJoypad.Services
 {
     public class KeyService
     {
+        private class KeyPressState
+        {
+            public bool IsRunning { get; set; } = true;
+            public Timer? TheTimer { get; set; }
+        }
+
         private static EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
         private static List<Action> ServiceCache = new();
 
         private GlobalSettings _settings;
-        private Timer? _timerPress;
+        private KeyPressState? _state;
         private KeyInfo _info;
         private Action _disableThis;
 
@@ -32,7 +38,7 @@ namespace MouseJoypad.Services
 
         public void PressKey()
         {
-            if (_settings.DisableAllService == false && _timerPress == null)
+            if (_settings.DisableAllService == false && _state == null)
             {
                 ServiceCache.Add(_disableThis);
 
@@ -47,22 +53,30 @@ namespace MouseJoypad.Services
                 });
                 td.Start();
 
-                _timerPress = new Timer(s =>
+                _state = new();
+                _state.TheTimer = new Timer(s =>
                 {
+                    var st = s as KeyPressState;
+                    if (st != null && st.IsRunning == false)
+                    {
+                        st.TheTimer?.Dispose();
+                        return;
+                    }
+
 					foreach (var key in _info.Keys)
 						KeySimulator.SimulateKeyPress(key);
-                }, null, _settings.KeyLongPressDelay, _settings.KeyPressTick);
+                }, _state, _settings.KeyLongPressDelay, _settings.KeyPressTick);
             }
         }
 
         public void ReleaseKey()
         {
-            if (_timerPress != null)
+            if (_state != null)
             {
                 ServiceCache.Remove(_disableThis);
 
-                _timerPress?.Dispose();
-                _timerPress = null;
+                _state.IsRunning = false;
+                _state = null;
 
 				var td = new Thread(() =>
 				{
