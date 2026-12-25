@@ -114,7 +114,7 @@ namespace MouseJoypad.Views
             if (_settings.DisableAllService)
                 return;
 
-            if (e.Data.Button == _settings.FloatDpadWakeKey)
+            if (e.Data.Button == _settings.FloatDpadWakeKey && e.Data.Button != SharpHook.Data.MouseButton.Button1)
             {
                 e.SuppressEvent = true;
 
