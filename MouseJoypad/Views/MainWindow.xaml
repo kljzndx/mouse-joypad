@@ -10,7 +10,6 @@
         d:DataContext="{d:DesignInstance Type=model:GlobalSettings}"
         
         Title="Mouse Joypad"
-        ResizeMode="CanMinimize"
         ShowActivated="False"
         Topmost="True"
         Loaded="Window_Loaded">
