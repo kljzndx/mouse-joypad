@@ -40,7 +40,7 @@
             <StackPanel>
                 <StackPanel Style="{StaticResource Style_OneRow}">
                     <TextBlock Text="热键 - 打开浮动摇杆： "/>
-                    <ComboBox ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding FloatDpadWakeKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
+                    <ComboBox x:Name="DropDown_OpenStickKey" SelectedItem="{Binding FloatDpadWakeKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
                 </StackPanel>
 
                 <StackPanel Style="{StaticResource Style_OneRow}">

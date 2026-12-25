@@ -35,6 +35,16 @@ namespace MouseJoypad.Views.Pages
         public MouseMapSettingsPage()
         {
             InitializeComponent();
+
+            List<SharpHook.Data.MouseButton> list =
+            [
+                SharpHook.Data.MouseButton.Button3,
+                SharpHook.Data.MouseButton.Button2,
+                SharpHook.Data.MouseButton.Button5,
+                SharpHook.Data.MouseButton.Button4,
+            ];
+
+            DropDown_OpenStickKey.ItemsSource = list;
         }
 
         private MouseMapInfo GetMapInfo() => (MouseMapInfo)List_MapLayout.SelectedItem;
