@@ -27,6 +27,9 @@ namespace MouseJoypad.Views
             string[] mainMenu = ["游戏键盘", "鼠标映射"];
             List_MainMenu.ItemsSource = mainMenu;
             List_MainMenu.SelectedIndex = 0;
+
+            Loaded += (s, e) => settings.DisableAllService = true;
+            Closed += (s, e) => settings.DisableAllService = false;
         }
 
         private void List_MainMenu_SelectionChanged(object sender, SelectionChangedEventArgs e)
