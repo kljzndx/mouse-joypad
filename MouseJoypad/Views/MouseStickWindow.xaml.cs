@@ -111,6 +111,9 @@ namespace MouseJoypad.Views
 
         private void _hook_MousePressed(object? sender, MouseHookEventArgs e)
         {
+            if (_settings.DisableAllService)
+                return;
+
             if (e.Data.Button == _settings.FloatDpadWakeKey)
             {
                 e.SuppressEvent = true;

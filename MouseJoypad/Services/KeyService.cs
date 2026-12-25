@@ -14,22 +14,28 @@ namespace MouseJoypad.Services
     public class KeyService
     {
         private static EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
+        private static List<Action> ServiceCache = new();
 
         private GlobalSettings _settings;
         private Timer? _timerPress;
         private KeyInfo _info;
+        private Action _disableThis;
 
         public KeyService(KeyInfo info)
         {
             _info = info;
 
             _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+            _settings.PropertyChanged += Settings_PropertyChanged;
+            _disableThis = ReleaseKey;
         }
 
         public void PressKey()
         {
-            if (_timerPress == null)
+            if (_settings.DisableAllService == false && _timerPress == null)
             {
+                ServiceCache.Add(_disableThis);
+
                 var td = new Thread(() =>
                 {
                     foreach (var key in _info.Keys)
@@ -53,6 +59,8 @@ namespace MouseJoypad.Services
         {
             if (_timerPress != null)
             {
+                ServiceCache.Remove(_disableThis);
+
                 _timerPress?.Dispose();
                 _timerPress = null;
 
@@ -68,5 +76,15 @@ namespace MouseJoypad.Services
             }
         }
 
+        private void Settings_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
+        {
+            if (e.PropertyName == nameof(_settings.DisableAllService))
+            {
+                while (ServiceCache.Count != 0)
+                {
+                    ServiceCache[0]();
+                }
+            }
+        }
     }
 }

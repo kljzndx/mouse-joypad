@@ -75,6 +75,10 @@ namespace MouseJoypad.Models
             return st;
         }
 
+        [JsonIgnore]
+        [ObservableProperty]
+        public partial bool DisableAllService { get; set; }
+
         [ObservableProperty]
         public partial int KeyPressTick { get; set; }
         [ObservableProperty]
