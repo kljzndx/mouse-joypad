@@ -69,6 +69,10 @@ namespace MouseJoypad.Helpers
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
+            if (value is KeyCode key)
+                return key.ToNameString();
+            if (value is IEnumerable<KeyCode> keys)
+                return keys.ToAllNameString();
             if (value is MouseButton mb)
                 return mb.ToNameString();
 

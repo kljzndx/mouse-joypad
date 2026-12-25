@@ -13,14 +13,13 @@
              DataContextChanged="UserControl_DataContextChanged">
 
     <UserControl.Resources>
-        <hp:KeyListToStringCoverter x:Key="cvt"/>
         <SolidColorBrush x:Key="RecBrush" Color="#FF00FF00"/>
         <SolidColorBrush x:Key="UnRecBrush" Color="White"/>
     </UserControl.Resources>
     
     <Grid ColumnDefinitions="* Auto">
         <Border x:Name="Box_Text" Background="{StaticResource UnRecBrush}" BorderBrush="Black" BorderThickness="1" MinWidth="50">
-            <TextBlock TextAlignment="Center" VerticalAlignment="Center" d:Text="W+D" Text="{Binding Keys, Converter={StaticResource cvt}}"/>
+            <TextBlock TextAlignment="Center" VerticalAlignment="Center" d:Text="W+D" Text="{Binding Keys, Converter={StaticResource Cvt_EnumToString}}"/>
         </Border>
         <StackPanel Grid.Column="1" Orientation="Horizontal">
             <Button x:Name="Btn_Modify" Content="&#xE70F;" Style="{StaticResource Style_IconButton}" Click="Btn_Modify_Click"/>

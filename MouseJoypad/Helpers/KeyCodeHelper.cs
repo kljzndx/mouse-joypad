@@ -30,23 +30,6 @@ namespace MouseJoypad.Helpers
         }
     }
 
-    public class KeyListToStringCoverter : IValueConverter
-    {
-        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            if (value is KeyCode key)
-                return key.ToNameString();
-            if (value is IEnumerable<KeyCode> keys)
-                return keys.ToAllNameString();
-            return "";
-        }
-
-        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
-        {
-            throw new NotImplementedException();
-        }
-    }
-
     public class KeyInfoListToStringConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
