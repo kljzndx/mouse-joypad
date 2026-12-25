@@ -112,8 +112,16 @@ namespace MouseJoypad.Views.UserControls
 
         private void Settings_PropertyChanged(object? sender, System.ComponentModel.PropertyChangedEventArgs e)
         {
-            if ((e.PropertyName ?? "").Contains("KeyUi") && _lastInfo != null)
+            if (_lastInfo == null)
+                return;
+
+            string prop = e.PropertyName ?? "";
+
+            if (prop.Contains("KeyUi"))
                 ResizeLayout(_lastInfo);
+
+            if (prop == nameof(_settings.KeyboardLayouts))
+                BuildLayout(_lastInfo);
         }
 
         private void UserControl_DataContextChanged(object sender, DependencyPropertyChangedEventArgs e)
