@@ -117,6 +117,8 @@ namespace MouseJoypad.Models
         [ObservableProperty]
         public partial ObservableCollection<LayoutInfo> KeyboardLayouts { get; set; } = new();
 
+        public void NotifyUi_KeyboardLayouts() => OnPropertyChanged(nameof(KeyboardLayouts));
+
         private int GetId<T>(int val, ObservableCollection<T> list)
         {
             int rs = val;

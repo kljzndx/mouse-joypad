@@ -94,8 +94,9 @@ namespace MouseJoypad.Views.Pages
 
         private void Btn_Save_Click(object sender, RoutedEventArgs e)
         {
-            Shower.BuildLayout((LayoutInfo)List_Layouts.SelectedItem);
-            ((GlobalSettings)DataContext).Save();
+            var settings = (GlobalSettings)DataContext;
+            settings.NotifyUi_KeyboardLayouts();
+            settings.Save();
         }
     }
 }
