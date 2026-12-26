@@ -36,7 +36,7 @@
     <Grid RowDefinitions="Auto Auto *" Margin="8">
         <CheckBox x:Name="Check_EnableFloatDpad" Content="启用鼠标映射" Margin="8" IsChecked="{Binding EnableFloatDpad}"/>
         
-        <Border Grid.Row="1" Style="{StaticResource Style_OneClass}" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+        <Border Grid.Row="1" Style="{StaticResource Style_OneClass}" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_TrueToVisible}}">
             <StackPanel>
                 <StackPanel Style="{StaticResource Style_OneRow}">
                     <TextBlock Text="热键 - 打开浮动摇杆： "/>
@@ -66,7 +66,7 @@
             </StackPanel>
         </Border>
 
-        <Border Grid.Row="2" Style="{StaticResource Style_OneClass}" Margin="0" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_BoolToVisible}}">
+        <Border Grid.Row="2" Style="{StaticResource Style_OneClass}" Margin="0" Visibility="{Binding EnableFloatDpad, Mode=OneWay, Converter={StaticResource Cvt_TrueToVisible}}">
             <StackPanel Orientation="Horizontal">
                 <Grid Width="150" RowDefinitions="Auto *">
                     <Grid ColumnDefinitions="* Auto">
@@ -80,7 +80,7 @@
                     <ListBox x:Name="List_MapLayout" Grid.Row="1" SelectedIndex="0" ItemsSource="{Binding MouseMapLayouts}" DisplayMemberPath="Name"/>
                 </Grid>
 
-                <StackPanel Visibility="{Binding ElementName=List_MapLayout, Path=SelectedItem, Converter={StaticResource Cvt_BoolToVisible}}">
+                <StackPanel Visibility="{Binding ElementName=List_MapLayout, Path=SelectedItem, Converter={StaticResource Cvt_TrueToVisible}}">
                     <StackPanel Style="{StaticResource Style_OneRow}">
                         <TextBlock Text="当前布局名称： "/>
                         <TextBox Text="{Binding ElementName=List_MapLayout, Path=SelectedItem.Name}"/>
@@ -94,7 +94,7 @@
                             <RadioButton x:Name="Check_ReleaseStick_On" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_ReleaseStick_On_Click"/>
                         </StackPanel>
 
-                        <ComboBox Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}" ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
+                        <ComboBox Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}" ItemsSource="{x:Static hp:MouseKeyHelper.MouseKeys}" SelectedItem="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}" ItemTemplate="{StaticResource Temp_MouseKey}"/>
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}">
@@ -110,7 +110,7 @@
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
 
-                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.MiddleButtonMap}">
@@ -121,7 +121,7 @@
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
 
-                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.RightButtonMap}">
@@ -132,7 +132,7 @@
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
 
-                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideUpButtonMap}">
@@ -143,7 +143,7 @@
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
 
-                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
                     </StackPanel>
 
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideDownButtonMap}">
@@ -154,7 +154,7 @@
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
 
-                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_BoolToVisible}}"/>
+                        <uc:KeyListRecorder DataContext="{Binding}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
                     </StackPanel>
                     
                     <Button x:Name="Btn_SaveSettings" Content="保存配置" Margin="0,4" Click="Btn_SaveSettings_Click"/>
