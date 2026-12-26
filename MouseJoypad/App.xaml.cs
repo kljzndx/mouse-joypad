@@ -18,8 +18,6 @@ namespace MouseJoypad
     /// </summary>
     public partial class App : Application
     {
-        private MainWindow? _mainWindow;
-
         protected override void OnStartup(StartupEventArgs e)
         {
             var st = GlobalSettings.Load();
@@ -32,10 +30,9 @@ namespace MouseJoypad
 
                 .BuildServiceProvider());
 
-            _mainWindow = new(st);
-            _mainWindow.Show();
-            _mainWindow.Closed += (s, e) => { hook.Stop(); this.Shutdown(); };
-            this.MainWindow = _mainWindow;
+            MainWindow = new MainWindow(st);
+            MainWindow.Show();
+            MainWindow.Closed += (s, e) => { hook.Stop(); this.Shutdown(); };
         }
     }
 
