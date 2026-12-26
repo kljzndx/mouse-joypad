@@ -19,9 +19,10 @@
         
         <Border Grid.Row="1" Margin="0,10">
             <StackPanel Orientation="Horizontal">
-                <ComboBox MinWidth="50" HorizontalAlignment="Center" Margin="4,0" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name"/>
+                <TextBlock Text="键盘布局：" VerticalAlignment="Center" Margin="8,0"/>
+                <ComboBox MinWidth="50" HorizontalAlignment="Center" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name"/>
                 
-                <Button x:Name="Btn_Config" Click="Btn_Config_Click">设置</Button>
+                <Button x:Name="Btn_Config" Margin="8,0" Click="Btn_Config_Click">设置</Button>
             </StackPanel>
         </Border>
     </Grid>
