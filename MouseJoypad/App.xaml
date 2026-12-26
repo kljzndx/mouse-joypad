@@ -6,6 +6,7 @@
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
         <hp:TrueToVisibleConverter x:Key="Cvt_TrueToVisible"/>
+        <hp:FalseToVisibleConverter x:Key="Cvt_FalseToVisible"/>
         <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
         <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
 

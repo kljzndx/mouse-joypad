@@ -32,6 +32,26 @@ namespace MouseJoypad.Helpers
         }
     }
 
+    public class FalseToVisibleConverter : IValueConverter
+    {
+        public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            var result = Visibility.Collapsed;
+
+            if (value is bool bv)
+                result = bv == false ? Visibility.Visible : Visibility.Collapsed;
+            else if (value is null)
+                result = Visibility.Visible;
+
+            return result;
+        }
+
+        public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
+        {
+            throw new NotImplementedException();
+        }
+    }
+
     public class EnumToBooleanConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
