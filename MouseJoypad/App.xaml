@@ -5,7 +5,7 @@
              xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <hp:TrueTuVisibleConverter x:Key="Cvt_TrueToVisible"/>
+        <hp:TrueToVisibleConverter x:Key="Cvt_TrueToVisible"/>
         <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
         <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
 

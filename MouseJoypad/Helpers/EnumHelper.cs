@@ -12,8 +12,7 @@ using System.Windows.Data;
 
 namespace MouseJoypad.Helpers
 {
-
-    public class TrueTuVisibleConverter : IValueConverter
+    public class TrueToVisibleConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
@@ -32,6 +31,7 @@ namespace MouseJoypad.Helpers
             throw new NotImplementedException();
         }
     }
+
     public class EnumToBooleanConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
