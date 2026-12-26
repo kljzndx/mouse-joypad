@@ -24,8 +24,6 @@ namespace MouseJoypad.Views
     /// </summary>
     public partial class MainWindow : Window
     {
-        private MouseStickWindow? _mouseStickWindow;
-
         public MainWindow(GlobalSettings settings)
         {
             this.DataContext = settings;
