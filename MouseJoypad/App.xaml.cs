@@ -18,6 +18,8 @@ namespace MouseJoypad
     /// </summary>
     public partial class App : Application
     {
+        private MouseStickWindow? _mouseWd;
+
         protected override void OnStartup(StartupEventArgs e)
         {
             var st = GlobalSettings.Load();
@@ -33,6 +35,36 @@ namespace MouseJoypad
             MainWindow = new MainWindow(st);
             MainWindow.Show();
             MainWindow.Closed += (s, e) => { hook.Stop(); this.Shutdown(); };
+
+            if (st.EnableFloatDpad)
+                ShowMouseWd();
+
+            st.PropertyChanged += (s, e) =>
+            {
+                if (e.PropertyName == nameof(st.EnableFloatDpad))
+                {
+                    if (st.EnableFloatDpad)
+                        ShowMouseWd();
+                    else
+                        CloseMouseWd();
+                }
+            };
+        }
+
+        private void ShowMouseWd()
+        {
+            if (_mouseWd != null)
+                return;
+
+            _mouseWd = new();
+            _mouseWd.Show();
+            _mouseWd.Hide();
+        }
+
+        private void CloseMouseWd()
+        {
+            _mouseWd?.Close();
+            _mouseWd = null;
         }
     }
 

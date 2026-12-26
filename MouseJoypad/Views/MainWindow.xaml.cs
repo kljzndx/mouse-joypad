@@ -44,23 +44,6 @@ namespace MouseJoypad.Views
             this.Height = e.LayoutSize.Height + 72;
         }
 
-        private void Option_HoverMode_Checked(object sender, RoutedEventArgs e)
-        {
-            if (_mouseStickWindow != null)
-                return;
-
-
-            _mouseStickWindow = new();
-            _mouseStickWindow.Show();
-            _mouseStickWindow.Hide();
-        }
-
-        private void Option_HoverMode_Unchecked(object sender, RoutedEventArgs e)
-        {
-            _mouseStickWindow?.Close();
-            _mouseStickWindow = null;
-        }
-
         private void Btn_Config_Click(object sender, RoutedEventArgs e)
         {
             this.Topmost = false;
