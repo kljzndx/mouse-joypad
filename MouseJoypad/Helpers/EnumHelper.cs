@@ -1,4 +1,6 @@
-﻿using SharpHook.Data;
+﻿using MouseJoypad.Models;
+
+using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
@@ -75,6 +77,11 @@ namespace MouseJoypad.Helpers
                 return keys.ToAllNameString();
             if (value is MouseButton mb)
                 return mb.ToNameString();
+
+            if (value is ContainerType ct)
+                return ct.ToNameString();
+            if (value is KeyType kt)
+                return kt.ToNameString();
 
             return value?.ToString() ?? "";
         }
