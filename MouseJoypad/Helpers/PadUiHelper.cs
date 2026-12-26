@@ -67,7 +67,7 @@ namespace MouseJoypad.Helpers
                 }
             }
 
-            return rs.TrimEnd('$').Replace("$", "] + [") + "]";
+            return rs.TrimEnd('$').Replace("$", "]+[") + "]";
         }
 
         public object ConvertBack(object value, Type targetType, object parameter, CultureInfo culture)
