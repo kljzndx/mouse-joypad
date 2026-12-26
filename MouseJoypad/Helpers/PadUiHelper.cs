@@ -63,7 +63,7 @@ namespace MouseJoypad.Helpers
                         rs += item.Keys.ToAllNameString() + add;
                         break;
                     default:
-                        throw new NotImplementedException("未知的KeyInfo类型");
+                        throw new NotImplementedException("未知的 KeyInfo 类型");
                 }
             }
 
