@@ -13,7 +13,7 @@ using System.Windows.Data;
 namespace MouseJoypad.Helpers
 {
 
-    public class BooleanToVisibilityConverter : IValueConverter
+    public class TrueTuVisibleConverter : IValueConverter
     {
         public object Convert(object value, Type targetType, object parameter, CultureInfo culture)
         {
