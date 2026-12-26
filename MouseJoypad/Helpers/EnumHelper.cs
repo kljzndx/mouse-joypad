@@ -24,8 +24,6 @@ namespace MouseJoypad.Helpers
             else if (value is not null)
                 result = Visibility.Visible;
 
-            if (targetType == typeof(bool))
-                return result == Visibility.Visible;
             return result;
         }
 
