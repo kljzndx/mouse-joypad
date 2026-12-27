@@ -11,14 +11,6 @@
         
              d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
 
-    <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
-        </ResourceDictionary>
-    </UserControl.Resources>
-    
     <Grid RowDefinitions="Auto *" Margin="8">
         <Border Style="{StaticResource Style_OneClass}">
             <Grid RowDefinitions="Auto *">

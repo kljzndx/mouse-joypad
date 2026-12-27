@@ -5,14 +5,15 @@
              xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <hp:TrueToVisibleConverter x:Key="Cvt_TrueToVisible"/>
-        <hp:FalseToVisibleConverter x:Key="Cvt_FalseToVisible"/>
-        <hp:EnumToBooleanConverter x:Key="Cvt_EnumToBool"/>
-        <hp:EnumToStringConverter x:Key="Cvt_EnumToString"/>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
 
-        <Style x:Key="Style_IconButton" TargetType="Button">
-            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-            <Setter Property="Padding" Value="4" />
-        </Style>
+            <Style x:Key="Style_IconButton" TargetType="Button">
+                <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+                <Setter Property="Padding" Value="4" />
+            </Style>
+        </ResourceDictionary>
     </Application.Resources>
 </Application>

@@ -14,23 +14,9 @@
              d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
 
     <UserControl.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
-
-            <hp:ObjectToTrueConverter x:Key="Cvt_ObjToTrue"/>
-            <hp:NullToTrueConverter x:Key="Cvt_NullToTrue"/>
-            
-            <DataTemplate x:Key="Temp_MouseKey">
-                <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
-            </DataTemplate>
-
-            <Style x:Key="Style_OptionsContainer" TargetType="StackPanel">
-                <Setter Property="Orientation" Value="Horizontal"/>
-                <Setter Property="Margin" Value="0,0,4,0"/>
-            </Style>
-        </ResourceDictionary>
+        <DataTemplate x:Key="Temp_MouseKey">
+            <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
+        </DataTemplate>
     </UserControl.Resources>
 
     <Grid RowDefinitions="Auto Auto *" Margin="8">
@@ -89,7 +75,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.ReleaseStickKey}">
                         <TextBlock Text="热键 - 释放摇杆： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton x:Name="Check_ReleaseStick_Off" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_ReleaseStick_Off_Click"/>
                             <RadioButton x:Name="Check_ReleaseStick_On" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_ReleaseStick_On_Click"/>
                         </StackPanel>
@@ -105,7 +91,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.LeftButtonMap}">
                         <TextBlock Text="映射 - 左键： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Left}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
@@ -116,7 +102,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.MiddleButtonMap}">
                         <TextBlock Text="映射 - 中键： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Middle}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
@@ -127,7 +113,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.RightButtonMap}">
                         <TextBlock Text="映射 - 右键： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.Right}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
@@ -138,7 +124,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideUpButtonMap}">
                         <TextBlock Text="映射 - 侧键-上： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideUp}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
@@ -149,7 +135,7 @@
                     <StackPanel Style="{StaticResource Style_OneRow}" DataContext="{Binding ElementName=List_MapLayout, Path=SelectedItem.SideDownButtonMap}">
                         <TextBlock Text="映射 - 侧键-下： "/>
 
-                        <StackPanel Style="{StaticResource Style_OptionsContainer}">
+                        <StackPanel Style="{StaticResource Style_OneOption}">
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="关闭" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_NullToTrue}}" Click="Check_MouseMap_Off_Click"/>
                             <RadioButton Tag="{x:Static local:MouseMapPropNames.SideDown}" Content="开启" IsChecked="{Binding Mode=OneWay, Converter={StaticResource Cvt_ObjToTrue}}" Click="Check_MouseMap_On_Click"/>
                         </StackPanel>
