@@ -15,7 +15,7 @@ namespace MouseJoypad.Helpers
             switch (val)
             {
                 case ContainerType.List:
-                    return "键位列表";
+                    return "键位列";
                 case ContainerType.Dpad:
                     return "方向键";
                 default:
