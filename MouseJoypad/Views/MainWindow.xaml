@@ -26,6 +26,17 @@
 
                 <Button x:Name="Btn_Config" Content="设置" Margin="4,0" Click="Btn_Config_Click"/>
             </StackPanel>
+
+            <StackPanel Style="{StaticResource Style_OneRow}">
+                <TextBlock Text="鼠标映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding EnableFloatDpad, Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Visibility="{Binding EnableFloatDpad, Converter={StaticResource Cvt_TrueToVisible}}">
+                    <Run Text="开启"/>
+                    <Run Text="（"/>
+                    <Run Text="{Binding FloatDpadWakeKey, Converter={StaticResource Cvt_EnumToString}}"/>
+                    <Run Text="）"/>
+                </TextBlock>
+            </StackPanel>
         </StackPanel>
     </Grid>
 </Window>

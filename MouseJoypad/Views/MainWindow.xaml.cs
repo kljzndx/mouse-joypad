@@ -39,7 +39,7 @@ namespace MouseJoypad.Views
         private void MainLayoutShower_LayoutBuilded(object sender, LayoutBuildedEventArgs e)
         {
             this.Width = e.LayoutSize.Width + 12;
-            this.Height = e.LayoutSize.Height + 72;
+            this.Height = e.LayoutSize.Height + 100;
         }
 
         private void Btn_Config_Click(object sender, RoutedEventArgs e)
