@@ -42,6 +42,11 @@ namespace MouseJoypad.Views
             this.Height = e.LayoutSize.Height + 100;
         }
 
+        private void Select_Layout_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ((GlobalSettings)DataContext).Save();
+        }
+
         private void Btn_Config_Click(object sender, RoutedEventArgs e)
         {
             this.Topmost = false;

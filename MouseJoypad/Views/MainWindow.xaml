@@ -29,7 +29,7 @@
             <StackPanel Style="{StaticResource Style_OneRow}">
                 <StackPanel Style="{StaticResource Style_OneOption}">
                     <TextBlock Text="键盘布局：" VerticalAlignment="Center"/>
-                    <ComboBox MinWidth="50" HorizontalAlignment="Center" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name"/>
+                    <ComboBox MinWidth="50" HorizontalAlignment="Center" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name" SelectionChanged="Select_Layout_SelectionChanged"/>
                 </StackPanel>
 
                 <Button x:Name="Btn_Config" Content="设置" Padding="4,0" Margin="4,0" Click="Btn_Config_Click"/>
