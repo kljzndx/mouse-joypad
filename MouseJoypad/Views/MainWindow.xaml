@@ -12,6 +12,8 @@
         Title="Mouse Joypad"
         ShowActivated="False"
         Topmost="True"
+        SizeToContent="WidthAndHeight"
+
         Loaded="Window_Loaded">
 
     <Window.Resources>
@@ -23,7 +25,7 @@
     </Window.Resources>
 
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
-        <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentKeyboardId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
+        <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentKeyboardId}"/>
 
         <StackPanel Grid.Row="1" Margin="4">
             <StackPanel Style="{StaticResource Style_OneRow}">

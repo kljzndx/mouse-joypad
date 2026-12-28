@@ -36,12 +36,6 @@ namespace MouseJoypad.Views
             WindowHelper.ApplyNoFocusStyle(this);
         }
 
-        private void MainLayoutShower_LayoutBuilded(object sender, LayoutBuildedEventArgs e)
-        {
-            this.Width = e.LayoutSize.Width + 12;
-            this.Height = e.LayoutSize.Height + 100;
-        }
-
         private void Select_Layout_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
             ((GlobalSettings)DataContext).Save();
