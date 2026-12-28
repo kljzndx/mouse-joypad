@@ -44,7 +44,6 @@ namespace MouseJoypad.Views
         {
             _settings = Ioc.Default.GetRequiredService<GlobalSettings>();
             _settings.PropertyChanged += Settings_PropertyChanged;
-            ApplySize();
 
             _mapGetters = new();
             _mapGetters[SharpHook.Data.MouseButton.Button1] = () => GetMapLayout().LeftButtonMap;
@@ -61,12 +60,6 @@ namespace MouseJoypad.Views
             _hook.MousePressed += _hook_MousePressed;
             _hook.MouseReleased += _hook_MouseReleased;
             _hook.MouseWheel += _hook_MouseWheel;
-        }
-
-        private void ApplySize()
-        {
-            this.Width = _settings.KeyUiWidth * 3;
-            this.Height = _settings.KeyUiHeight * 3;
         }
 
         private void ShowDpad(Point mousePosition)
@@ -89,8 +82,6 @@ namespace MouseJoypad.Views
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(_settings.KeyUiWidth) || e.PropertyName == nameof(_settings.KeyUiHeight))
-                ApplySize();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
