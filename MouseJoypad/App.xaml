@@ -5,15 +5,9 @@
              xmlns:hp="clr-namespace:MouseJoypad.Helpers"
              ShutdownMode="OnExplicitShutdown">
     <Application.Resources>
-        <ResourceDictionary>
-            <ResourceDictionary.MergedDictionaries>
-                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
-            </ResourceDictionary.MergedDictionaries>
-
-            <Style x:Key="Style_IconButton" TargetType="Button">
-                <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
-                <Setter Property="Padding" Value="4" />
-            </Style>
-        </ResourceDictionary>
+        <Style x:Key="Style_IconButton" TargetType="Button">
+            <Setter Property="FontFamily" Value="Segoe MDL2 Assets"/>
+            <Setter Property="Padding" Value="4" />
+        </Style>
     </Application.Resources>
 </Application>

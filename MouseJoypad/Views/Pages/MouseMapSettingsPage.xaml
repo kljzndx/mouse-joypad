@@ -14,9 +14,15 @@
              d:DataContext="{d:DesignInstance Type=model:GlobalSettings}">
 
     <UserControl.Resources>
-        <DataTemplate x:Key="Temp_MouseKey">
-            <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
-        </DataTemplate>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+            
+            <DataTemplate x:Key="Temp_MouseKey">
+                <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}"/>
+            </DataTemplate>
+        </ResourceDictionary>
     </UserControl.Resources>
 
     <Grid RowDefinitions="Auto Auto *" Margin="8">

@@ -14,6 +14,14 @@
         Topmost="True"
         Loaded="Window_Loaded">
 
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
     <Grid HorizontalAlignment="Left" VerticalAlignment="Top" RowDefinitions="Auto Auto">
         <uc:LayoutShower x:Name="MainLayoutShower" DataContext="{Binding CurrentKeyboardId}" LayoutBuilded="MainLayoutShower_LayoutBuilded"/>
 
@@ -24,7 +32,7 @@
                     <ComboBox MinWidth="50" HorizontalAlignment="Center" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name"/>
                 </StackPanel>
 
-                <Button x:Name="Btn_Config" Content="设置" Margin="4,0" Click="Btn_Config_Click"/>
+                <Button x:Name="Btn_Config" Content="设置" Padding="4,0" Margin="4,0" Click="Btn_Config_Click"/>
             </StackPanel>
 
             <StackPanel Style="{StaticResource Style_OneRow}">
