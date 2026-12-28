@@ -25,15 +25,15 @@
                 <StackPanel Orientation="Horizontal" Margin="0,0,0,8">
                     <StackPanel Style="{StaticResource Style_OneOption}">
                         <TextBlock Text="单键宽度： "/>
-                        <TextBox Text="{Binding KeyUiWidth}"/>
+                        <TextBox Text="{Binding KeyUiWidth}" KeyUp="Input_KeyUi_KeyUp"/>
                     </StackPanel>
                     <StackPanel Style="{StaticResource Style_OneOption}">
                         <TextBlock Text="单键高度： "/>
-                        <TextBox Text="{Binding KeyUiHeight}"/>
+                        <TextBox Text="{Binding KeyUiHeight}" KeyUp="Input_KeyUi_KeyUp"/>
                     </StackPanel>
                     <StackPanel Style="{StaticResource Style_OneOption}">
                         <TextBlock Text="单键字体大小： "/>
-                        <TextBox Text="{Binding KeyUiFontSize}"/>
+                        <TextBox Text="{Binding KeyUiFontSize}" KeyUp="Input_KeyUi_KeyUp"/>
                     </StackPanel>
                 </StackPanel>
                 

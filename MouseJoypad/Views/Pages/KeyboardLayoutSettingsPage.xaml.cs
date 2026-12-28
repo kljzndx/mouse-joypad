@@ -25,6 +25,15 @@ namespace MouseJoypad.Views.Pages
             InitializeComponent();
         }
 
+        private void Input_KeyUi_KeyUp(object sender, KeyEventArgs e)
+        {
+            if (e.Key == Key.Enter)
+            {
+                var sd = (TextBox)sender;
+                sd.GetBindingExpression(TextBox.TextProperty).UpdateSource();
+            }
+        }
+
         private void Btn_AddLayout_Click(object sender, RoutedEventArgs e)
         {
             (List_Layouts.ItemsSource as IList<LayoutInfo>)?.Add(new("新布局", [KeysContainer.CreateEmpty()]));
