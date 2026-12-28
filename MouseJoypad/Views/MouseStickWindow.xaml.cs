@@ -36,6 +36,8 @@ namespace MouseJoypad.Views
         private bool _canBeHide;
         private Timer? _hideTimer;
 
+        private MouseMapInfo _lastMapInfo;
+        private bool _isMapInfoChanged;
         private MouseMapInfo GetMapLayout() => _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
         private Dictionary<SharpHook.Data.MouseButton, Func<KeyInfo?>> _mapGetters;
@@ -56,6 +58,7 @@ namespace MouseJoypad.Views
 
             Dpad_Main.DataContext = _settings.FloatDpadLayout;
             Panel_MapInfo.DataContext = GetMapLayout();
+            _lastMapInfo = GetMapLayout();
 
             _hook = Ioc.Default.GetRequiredService<SimpleGlobalHook>();
             _hook.MousePressed += _hook_MousePressed;
@@ -83,8 +86,12 @@ namespace MouseJoypad.Views
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
-            if (e.PropertyName == nameof(_settings.CurrentMouseMapId))
+            if (e.PropertyName == nameof(_settings.CurrentMouseMapId) && GetMapLayout() != _lastMapInfo)
+            {
+                _lastMapInfo = GetMapLayout();
+                _isMapInfoChanged = true;
                 Panel_MapInfo.DataContext = GetMapLayout();
+            }
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
@@ -170,7 +177,10 @@ namespace MouseJoypad.Views
                     {
                         HideDpad();
                         _canBeHide = false;
-                        _settings.Save();
+
+                        if (_isMapInfoChanged)
+                            _settings.Save();
+                        _isMapInfoChanged = false;
                     }
                 });
             }
