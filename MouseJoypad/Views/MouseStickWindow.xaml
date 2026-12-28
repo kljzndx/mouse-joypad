@@ -73,6 +73,10 @@
                 <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
                 <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
             </StackPanel>
+
+            <StackPanel Margin="0,4"/>
+
+            <TextBlock Text="提示：滑动滚轮可以切换映射方案"/>
         </StackPanel>
     </Grid>
 </Window>
