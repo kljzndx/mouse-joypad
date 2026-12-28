@@ -4,6 +4,7 @@
         xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:uc="clr-namespace:MouseJoypad.Views.UserControls"
+        xmlns:model="clr-namespace:MouseJoypad.Models"
         mc:Ignorable="d"
         Title="MouseStickWindow"
         Topmost="True"
@@ -14,8 +15,64 @@
         SizeToContent="WidthAndHeight"
         
         Loaded="Window_Loaded" Closing="Window_Closing">
-    <Grid Background="Transparent">
-        <uc:DpadZone x:Name="Dpad_Main"/>
-        <Border x:Name="Box_Disable" Background="Transparent" Visibility="Collapsed"/>
+
+    <Window.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="/Views/Pages/SettingsUiResources.xaml"/>
+            </ResourceDictionary.MergedDictionaries>
+        </ResourceDictionary>
+    </Window.Resources>
+
+    <Grid ColumnDefinitions="Auto Auto">
+        <Grid VerticalAlignment="Top">
+            <uc:DpadZone x:Name="Dpad_Main"/>
+            <Border x:Name="Box_Disable" Background="Transparent" Visibility="Collapsed"/>
+        </Grid>
+
+        <StackPanel x:Name="Panel_MapInfo" Grid.Column="1" Margin="4" d:DataContext="{d:DesignInstance Type=model:MouseMapInfo}">
+            <StackPanel Orientation="Horizontal">
+                <TextBlock Text="映射方案名称："/>
+                <TextBlock Text="{Binding Name}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding ReleaseStickKey}">
+                <TextBlock Text="释放摇杆热键："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Converter={StaticResource Cvt_EnumToString}}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding IsStickModeAlwaysOff}">
+                <TextBlock Text="常闭模式："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="开启" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+
+            <StackPanel Margin="0,4"/>
+
+            <StackPanel Orientation="Horizontal" DataContext="{Binding LeftButtonMap}">
+                <TextBlock Text="左键映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding MiddleButtonMap}">
+                <TextBlock Text="中键映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding RightButtonMap}">
+                <TextBlock Text="右键映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding SideUpButtonMap}">
+                <TextBlock Text="侧键-上 映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+            <StackPanel Orientation="Horizontal" DataContext="{Binding SideDownButtonMap}">
+                <TextBlock Text="侧键-下 映射："/>
+                <TextBlock Text="关闭" Visibility="{Binding Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock Text="{Binding Name}" Visibility="{Binding Converter={StaticResource Cvt_TrueToVisible}}"/>
+            </StackPanel>
+        </StackPanel>
     </Grid>
 </Window>

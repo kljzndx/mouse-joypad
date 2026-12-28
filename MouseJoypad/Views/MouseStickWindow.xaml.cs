@@ -55,6 +55,7 @@ namespace MouseJoypad.Views
             InitializeComponent();
 
             Dpad_Main.DataContext = _settings.FloatDpadLayout;
+            Panel_MapInfo.DataContext = GetMapLayout();
 
             _hook = Ioc.Default.GetRequiredService<SimpleGlobalHook>();
             _hook.MousePressed += _hook_MousePressed;
@@ -82,6 +83,8 @@ namespace MouseJoypad.Views
 
         private void Settings_PropertyChanged(object? sender, PropertyChangedEventArgs e)
         {
+            if (e.PropertyName == nameof(_settings.CurrentMouseMapId))
+                Panel_MapInfo.DataContext = GetMapLayout();
         }
 
         private void Window_Loaded(object sender, RoutedEventArgs e)
