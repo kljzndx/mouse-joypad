@@ -15,8 +15,32 @@ namespace MouseJoypad.Services
     {
         private class KeyPressState
         {
-            public bool IsRunning { get; set; } = true;
-            public Timer? TheTimer { get; set; }
+            public KeyPressState(IList<KeyCode> keys)
+            {
+                IsRunning = true;
+                Keys = keys;
+
+                var settings = Ioc.Default.GetRequiredService<GlobalSettings>();
+
+                TheTimer = new Timer(s =>
+                {
+                    if (s is not KeyPressState st)
+                        return;
+
+                    if (st.IsRunning == false)
+                    {
+                        st.TheTimer.Dispose();
+                        return;
+                    }
+
+                    foreach (var key in st.Keys)
+                        KeySimulator.SimulateKeyPress(key);
+                }, this, settings.KeyLongPressDelay, settings.KeyPressTick);
+            }
+
+            public bool IsRunning { get; set; }
+            public IList<KeyCode> Keys { get; }
+            public Timer TheTimer { get; }
         }
 
         private static EventSimulator KeySimulator = EventSimulator.Create("MouseJoyPad");
@@ -49,23 +73,10 @@ namespace MouseJoypad.Services
                         KeySimulator.SimulateKeyPress(key);
                         Thread.Sleep(_settings.KeyPressTick);
                     }
-
                 });
                 td.Start();
 
-                _state = new();
-                _state.TheTimer = new Timer(s =>
-                {
-                    var st = s as KeyPressState;
-                    if (st != null && st.IsRunning == false)
-                    {
-                        st.TheTimer?.Dispose();
-                        return;
-                    }
-
-					foreach (var key in _info.Keys)
-						KeySimulator.SimulateKeyPress(key);
-                }, _state, _settings.KeyLongPressDelay, _settings.KeyPressTick);
+                _state = new(_info.Keys);
             }
         }
 
