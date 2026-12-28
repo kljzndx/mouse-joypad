@@ -35,7 +35,7 @@ namespace MouseJoypad.Services
 
                     foreach (var key in st.Keys)
                         KeySimulator.SimulateKeyPress(key);
-                }, this, settings.KeyLongPressDelay, settings.KeyPressTick);
+                }, this, settings.KeyLongPressDelay + (settings.KeyPressTick * keys.Count), settings.KeyPressTick);
             }
 
             public bool IsRunning { get; set; }
