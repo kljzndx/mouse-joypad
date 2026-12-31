@@ -37,7 +37,6 @@ namespace MouseJoypad.Views
         private Timer? _hideTimer;
 
         private MouseMapInfo _lastMapInfo;
-        private bool _isMapInfoChanged;
         private MouseMapInfo GetMapLayout() => _settings.MouseMapLayouts[_settings.CurrentMouseMapId];
         private Dictionary<SharpHook.Data.MouseButton, KeyService> _mapCache = new();
         private Dictionary<SharpHook.Data.MouseButton, Func<KeyInfo?>> _mapGetters;
@@ -88,8 +87,6 @@ namespace MouseJoypad.Views
         {
             if (e.PropertyName == nameof(_settings.CurrentMouseMapId) && GetMapLayout() != _lastMapInfo)
             {
-                _lastMapInfo = GetMapLayout();
-                _isMapInfoChanged = true;
                 Panel_MapInfo.DataContext = GetMapLayout();
             }
         }
@@ -129,6 +126,7 @@ namespace MouseJoypad.Views
 						_hideTimer?.Dispose();
 
                         ShowDpad(new(e.Data.X, e.Data.Y));
+                        _lastMapInfo = GetMapLayout();
                         _hideTimer = new((s) => this.Dispatcher.BeginInvoke(() => _canBeHide = true), null, _settings.KeyLongPressDelay, Timeout.Infinite);
                     }
                 });
@@ -178,9 +176,8 @@ namespace MouseJoypad.Views
                         HideDpad();
                         _canBeHide = false;
 
-                        if (_isMapInfoChanged)
+                        if (GetMapLayout() != _lastMapInfo)
                             _settings.Save();
-                        _isMapInfoChanged = false;
                     }
                 });
             }
