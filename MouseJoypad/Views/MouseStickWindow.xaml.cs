@@ -171,7 +171,7 @@ namespace MouseJoypad.Views
 
                 this.Dispatcher.BeginInvoke(() =>
                 {
-                    if (this.Visibility == Visibility.Visible && _canBeHide)
+                    if (_canBeHide)
                     {
                         HideDpad();
                         _canBeHide = false;
