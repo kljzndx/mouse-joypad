@@ -30,21 +30,20 @@
         <StackPanel Grid.Row="1" Margin="4">
             <StackPanel Style="{StaticResource Style_OneRow}">
                 <StackPanel Style="{StaticResource Style_OneOption}">
-                    <TextBlock Text="键盘布局：" VerticalAlignment="Center"/>
+                    <TextBlock hp:UwpX.Uid="/MainWdStrings/Text_PadLayout" d:Text="键盘布局：" VerticalAlignment="Center"/>
                     <ComboBox MinWidth="50" HorizontalAlignment="Center" SelectedIndex="{Binding CurrentKeyboardId}" ItemsSource="{Binding Path=KeyboardLayouts}" DisplayMemberPath="Name" SelectionChanged="Select_Layout_SelectionChanged"/>
                 </StackPanel>
 
-                <Button x:Name="Btn_Config" Content="设置" Padding="4,0" Margin="4,0" Click="Btn_Config_Click"/>
+                <Button x:Name="Btn_Config" hp:UwpX.Uid="/MainWdStrings/Btn_Config" d:Content="设置" Padding="4,0" Margin="4,0" Click="Btn_Config_Click"/>
             </StackPanel>
 
             <StackPanel Style="{StaticResource Style_OneRow}">
-                <TextBlock Text="鼠标映射："/>
-                <TextBlock Text="关闭" Visibility="{Binding EnableFloatDpad, Converter={StaticResource Cvt_FalseToVisible}}"/>
+                <TextBlock hp:UwpX.Uid="/MainWdStrings/Text_MouseMap_Info" d:Text="鼠标映射："/>
+                <TextBlock hp:UwpX.Uid="/MainWdStrings/Text_MouseMap_Off" d:Text="关闭" Visibility="{Binding EnableFloatDpad, Converter={StaticResource Cvt_FalseToVisible}}"/>
                 <TextBlock Visibility="{Binding EnableFloatDpad, Converter={StaticResource Cvt_TrueToVisible}}">
-                    <Run Text="开启"/>
-                    <Run Text="（"/>
+                    <Run hp:UwpX.Uid="/MainWdStrings/Text_MouseMap_On_L" d:Text="开启（"/>
                     <Run Text="{Binding FloatDpadWakeKey, Converter={StaticResource Cvt_EnumToString}}"/>
-                    <Run Text="）"/>
+                    <Run hp:UwpX.Uid="/MainWdStrings/Text_MouseMap_On_R" d:Text="）"/>
                 </TextBlock>
             </StackPanel>
         </StackPanel>

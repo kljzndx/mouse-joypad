@@ -25,12 +25,21 @@
       <AutoGen>True</AutoGen>
       <DependentUpon>EnumStrings.resx</DependentUpon>
     </Compile>
+    <Compile Update="Strings\MainWdStrings.Designer.cs">
+      <DesignTime>True</DesignTime>
+      <AutoGen>True</AutoGen>
+      <DependentUpon>MainWdStrings.resx</DependentUpon>
+    </Compile>
   </ItemGroup>
   
   <ItemGroup>
     <EmbeddedResource Update="Strings\EnumStrings.resx">
       <Generator>ResXFileCodeGenerator</Generator>
       <LastGenOutput>EnumStrings.Designer.cs</LastGenOutput>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Strings\MainWdStrings.resx">
+      <Generator>ResXFileCodeGenerator</Generator>
+      <LastGenOutput>MainWdStrings.Designer.cs</LastGenOutput>
     </EmbeddedResource>
   </ItemGroup>
   
