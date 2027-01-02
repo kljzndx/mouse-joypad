@@ -1,4 +1,5 @@
 ﻿using MouseJoypad.Models;
+using MouseJoypad.Strings;
 
 using System;
 using System.Collections.Generic;
@@ -15,9 +16,9 @@ namespace MouseJoypad.Helpers
             switch (val)
             {
                 case ContainerType.List:
-                    return "键位列";
+                    return EnumStrings.ContainerType_List;
                 case ContainerType.Dpad:
-                    return "方向键";
+                    return EnumStrings.ContainerType_Dpad;
                 default:
                     throw new NotImplementedException("未知的 Container 类型");
             }
@@ -28,11 +29,11 @@ namespace MouseJoypad.Helpers
             switch (val)
             {
                 case KeyType.Empty:
-                    return "空白";
+                    return EnumStrings.KeyType_Empty;
                 case KeyType.Single:
-                    return "按键";
+                    return EnumStrings.KeyType_Single;
                 case KeyType.Dpad:
-                    return "方向键";
+                    return EnumStrings.KeyType_Dpad;
                 default:
                     throw new NotImplementedException("未知的 KeyInfo 类型");
             }

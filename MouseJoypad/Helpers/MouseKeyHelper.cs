@@ -1,4 +1,6 @@
-﻿using SharpHook.Data;
+﻿using MouseJoypad.Strings;
+
+using SharpHook.Data;
 
 using System;
 using System.Collections.Generic;
@@ -17,15 +19,15 @@ namespace MouseJoypad.Helpers
             switch (button)
             {
                 case MouseButton.Button1:
-                    return "左键";
+                    return EnumStrings.MouseButton_1;
                 case MouseButton.Button2:
-                    return "右键";
+                    return EnumStrings.MouseButton_2;
                 case MouseButton.Button3:
-                    return "中键";
+                    return EnumStrings.MouseButton_3;
                 case MouseButton.Button4:
-                    return "侧键-下";
+                    return EnumStrings.MouseButton_4;
                 case MouseButton.Button5:
-                    return "侧键-上";
+                    return EnumStrings.MouseButton_5;
             }
 
             return "";
