@@ -2,6 +2,7 @@
 
 using Microsoft.Extensions.DependencyInjection;
 
+using MouseJoypad.Helpers;
 using MouseJoypad.Models;
 using MouseJoypad.Views;
 
@@ -22,8 +23,10 @@ namespace MouseJoypad
 
         protected override void OnStartup(StartupEventArgs e)
         {
+            UwpX.Init();
+
             var st = GlobalSettings.Load();
-			var hook = new SimpleGlobalHook();
+            var hook = new SimpleGlobalHook();
 			hook.RunAsync();
 			
             Ioc.Default.ConfigureServices(new ServiceCollection()
